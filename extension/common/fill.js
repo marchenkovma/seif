@@ -35,3 +35,15 @@ export function fillForm(origin, username, password) {
   }
   return 'none';
 }
+
+// fillTab заполняет запись на вкладке. Только основной документ:
+// во встроенные рамки пароль не попадает.
+export async function fillTab(call, tabId, tabUrl, entry) {
+  const r = await call({ op: 'fill', entry, tabUrl });
+  const [res] = await chrome.scripting.executeScript({
+    target: { tabId },
+    func: fillForm,
+    args: [new URL(tabUrl).origin, r.username ?? '', r.password ?? ''],
+  });
+  return res.result;
+}

@@ -23,7 +23,7 @@ go test ./...
 ./build-ext.sh && PLAYWRIGHT_FROM=/путь/к/проекту tests/e2e/run.sh
 ```
 
-Браузерным сценариям нужны Node, `xvfb-run`, Chromium от Playwright и любой проект, где установлен `playwright-core`.
+Браузерным сценариям нужны Node 22, `xvfb-run`, `libXtst`, Chromium от Playwright и любой проект, где установлен `playwright-core`.
 
 ## Автосборка и выпуск
 

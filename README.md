@@ -32,7 +32,11 @@ The extension needs the Seif program on the same computer: the vault and the key
 2. Open `chrome://extensions`, turn on developer mode, click “Load unpacked” and select the `extension` folder. After installation it is `%LOCALAPPDATA%\Programs\Seif\extension`: paste this path into the folder window.
 3. After updating Seif, click the reload button on the extension's card.
 
-A password is filled in only when you click the button, and only if the website address fully matches the address of the entry. Subdomains do not match, an `https://` entry is not filled in on `http://`, and embedded frames never receive a password.
+**Shortcut.** Ctrl+Shift+Y (Command+Shift+Y on a Mac) fills in the form on the open page. If the vault is locked or several entries match, the Seif window opens instead. You can change the shortcut at `chrome://extensions/shortcuts`.
+
+**Sign-in window of the browser itself** (HTTP Basic, for example from `.htaccess`). When it appears, press the shortcut or click the Seif icon and choose “Sign in automatically”. Chrome will ask for access to this one site, and from then on Seif answers instead of you: with the vault locked it asks for the master password, with several entries it asks which one to use. A wrong password is sent only once, then the usual Chrome window appears. The list of sites is on the Seif setup page (“About Seif”), where access can be turned off. Chrome itself remembers such a sign-in until the browser is closed, even if the vault is locked.
+
+A password is filled into a page only when you click the button or press the shortcut, and only if the website address fully matches the address of the entry. Subdomains do not match, an `https://` entry is not filled in on `http://`, and embedded frames never receive a password.
 
 ## Where the vault is
 

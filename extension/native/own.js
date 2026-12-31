@@ -5,7 +5,36 @@ import { call } from './backend.js';
 
 const $ = (id) => document.getElementById(id);
 
-export function init() {}
+// Сочетание клавиш и сайты, на которых Сейф отвечает на окошко браузера.
+async function drawQuick() {
+  const [fill] = (await chrome.commands.getAll()).filter((c) => c.name === 'fill');
+  $('shortcut').textContent = fill?.shortcut
+    ? t('{0} заполняет форму входа на открытой странице. Изменить сочетание можно здесь: chrome://extensions/shortcuts', fill.shortcut)
+    : t('Сочетание клавиш для заполнения не назначено. Задать его можно здесь: chrome://extensions/shortcuts');
+  const { origins = [] } = await chrome.permissions.getAll();
+  $('sites-note').textContent = origins.length
+    ? t('Сайты, на которых Сейф сам отвечает на окошко входа браузера:')
+    : t('Сейф может сам отвечать на окошко входа, которое показывает браузер. Закройте это окошко, нажмите на значок Сейфа и выберите «Входить автоматически».');
+  $('sites').replaceChildren(...origins.map((origin) => {
+    const li = document.createElement('li');
+    li.className = 'row';
+    const name = document.createElement('span');
+    name.textContent = origin.replace(/\/\*$/, '');
+    const off = document.createElement('button');
+    off.type = 'button';
+    off.textContent = t('Выключить');
+    off.addEventListener('click', () => chrome.permissions.remove({ origins: [origin] }));
+    li.append(name, off);
+    return li;
+  }));
+  $('quick').hidden = false;
+}
+
+export function init() {
+  drawQuick();
+  chrome.permissions.onAdded.addListener(drawQuick);
+  chrome.permissions.onRemoved.addListener(drawQuick);
+}
 export async function beforeCreate() {}
 
 export async function refresh() {

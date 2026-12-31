@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "description": "__MSG_description__",
   "default_locale": "en",
-  "minimum_chrome_version": "122",
+  "minimum_chrome_version": "127",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+/o+EKXLk1EDZthdl7xe9CDoLasLstcDO3Rmi3adNtpKM5X68JWpDSd8eGGlnzwDFuXx14Xy917xuctYC19UEoi03lYvey8dw5YychOnSksJSuzLOLFS6xVqOuxiZI6q8HMyn3nzVizLcfovHBbiT38P/I1YvU/5QceNy30zc1NNbCM9QBncjArPYV8c30eRx5TXA/ua1VR2ak1STvEg7rQ3VRITXHxYTrGxx9+v8ba5WXwoJ7rmiR4TGfb7b2D/4Ls9iqPEXHp/VmFgnvb5VZNmJk1Pa6D1bQYdsPzREcd84O0GpHyoRWD685qJxY6D54Uk54JvC0SK0zm5gZZFGQIDAQAB",
   "icons": {
     "16": "icon16.png",
@@ -18,8 +18,23 @@
   "permissions": [
     "activeTab",
     "scripting",
-    "nativeMessaging"
+    "nativeMessaging",
+    "webRequest",
+    "webRequestAuthProvider"
   ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "commands": {
+    "fill": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "__MSG_fill__"
+    }
+  },
   "background": {
     "service_worker": "sw.js",
     "type": "module"

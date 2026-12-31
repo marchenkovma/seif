@@ -13,11 +13,11 @@ export CHROMIUM="${CHROMIUM:-$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chr
 w="$(mktemp -d)"
 [ -n "${KEEP:-}" ] && echo "$w"
 trap 'kill $(jobs -p) 2>/dev/null || true; [ -n "${KEEP:-}" ] || rm -rf "$w"' EXIT
-cp "$here"/*.mjs "$w/"
+cp "$here"/*.mjs "$here/keys.py" "$w/"
 for f in "$here"/*.csv.txt; do cp "$f" "$w/$(basename "$f" .txt)"; done
-mkdir -p "$w"/{bin,app,app2,app3,app4}
+mkdir -p "$w"/{bin,app,app2,app3,app4,app5}
 # Базы сценариев лежат рядом с программой; настоящую базу тесты не трогают.
-for d in app app2 app3 app4; do : > "$w/$d/portable"; done
+for d in app app2 app3 app4 app5; do : > "$w/$d/portable"; done
 export XDG_DATA_HOME="$w/data"
 # Сценарии ищут русские надписи; другие языки проверяет lang.mjs.
 export SEIF_LANG=ru LANGUAGE=ru
@@ -31,7 +31,7 @@ chmod +x "$w/bin/xclip"
 
 cd "$SEIF"
 go build -o "$w/app/seif" .
-for d in app2 app3 app4; do cp "$w/app/seif" "$w/$d/"; done
+for d in app2 app3 app4 app5; do cp "$w/app/seif" "$w/$d/"; done
 SEIF_PAGE="$w/page.html" go test -count=1 ./internal/window
 for l in en de pt-BR ja; do SEIF_PAGE="$w/page-$l.html" SEIF_PAGE_LANG=$l go test -count=1 ./internal/window; done
 
@@ -62,7 +62,7 @@ cd "$w"
 node server.mjs &
 sleep .5
 pids=()
-for run in "fill a" "fill b" "variant-a c" "variant-b d" "window w" "lang l"; do
+for run in "fill a" "fill b" "variant-a c" "variant-b d" "window w" "lang l" "auth h"; do
   set -- $run
   timeout 90 xvfb-run -a node "$1.mjs" "$2" > "$2.log" 2>&1 & pids+=($!)
 done

@@ -27,6 +27,9 @@ var manifest = map[string][2]string{
 	},
 }
 
+// Подпись сочетания клавиш в chrome://extensions/shortcuts.
+const shortcut = "Заполнить форму входа"
+
 // Подбор языка повторяет i18n.Match.
 const choose = `
 const ui = (globalThis.chrome?.i18n?.getUILanguage?.() ?? navigator.language).toLowerCase().split('-')[0];
@@ -81,10 +84,11 @@ func main() {
 		}
 		dir := filepath.Join(*out, "_locales", strings.ReplaceAll(l.Code, "-", "_"))
 		check(os.MkdirAll(dir, 0o755))
-		write(filepath.Join(dir, "messages.json"), marshal(map[string]any{
-			"name":        message(names[0]),
-			"description": message(names[1]),
-		}))
+		messages := map[string]any{"name": message(names[0]), "description": message(names[1])}
+		if *variant == "native" {
+			messages["fill"] = message(shortcut)
+		}
+		write(filepath.Join(dir, "messages.json"), marshal(messages))
 	}
 	write(filepath.Join(*out, "i18n.js"), i18n.Script+"\nconst catalogs = "+marshal(catalogs)+";\n"+choose)
 }
