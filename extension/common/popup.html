@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Сейф</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+<form id="unlock" hidden>
+  <label for="master">Мастер-пароль</label>
+  <input id="master" type="password" autocomplete="off">
+  <button class="main">Открыть</button>
+</form>
+<main id="vault" hidden>
+  <header>
+    <input id="query" type="search" placeholder="Поиск" aria-label="Поиск" autocomplete="off">
+    <button id="add" type="button">Добавить</button>
+    <button id="lock" type="button">Закрыть базу</button>
+  </header>
+  <p id="copy" class="notice" hidden>Есть изменения без копии. <button type="button">Сохранить копию</button></p>
+  <select id="folders" aria-label="Папка" hidden></select>
+  <ul id="list"></ul>
+</main>
+<footer>
+  <p id="status" role="status"></p>
+  <button id="about" class="link" type="button">О Сейфе</button>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

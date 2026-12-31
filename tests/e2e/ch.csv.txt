@@ -1,0 +1,3 @@
+name,url,username,password,note
+Почта,https://mail.example.by,ivanov,другой,
+git.example.by,https://git.example.by/,dev,p3,

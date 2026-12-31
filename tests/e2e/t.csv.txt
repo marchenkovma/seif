@@ -1,0 +1,4 @@
+title;username;password;url;folder;notes
+Тестовый вход;ivanov;Pw-one#1;localhost:8791;Веб;note-secret
+Сервер;postgres;Pw-two#2;10.0.0.5;Серверы;
+Чужой;eve;Pw-three#3;https://other.example;Веб;

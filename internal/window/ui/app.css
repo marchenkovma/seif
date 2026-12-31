@@ -1,0 +1,63 @@
+:root { color-scheme: light dark; --bg: light-dark(#fff, #1b1f24); --side: light-dark(#f4f6f5, #15181c); --fg: light-dark(#1b1f24, #e8ebee); --line: light-dark(#d5d9de, #3a4048); --dim: light-dark(#5b6470, #9aa4b0); --accent: light-dark(#1f6b52, #2f8a6a); --accent-text: light-dark(#1f6b52, #78d6aa); --sel: light-dark(#dcebe4, #24382f); --error: light-dark(#b3261e, #ff8a80); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* Страница ведёт себя как окно программы: не прокручивается целиком,
+   не «пружинит» за край и не выделяется, если тянуть мышью. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { user-select: none; }
+input, textarea { user-select: text; }
+#lock, #list, #detail, #warnings, dialog { overscroll-behavior: none; }
+body { margin: 0; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+h1 { margin: 0; font-size: 26px; }
+h2 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+p { margin: 0; }
+input, textarea, select { width: 100%; min-width: 0; padding: 7px 9px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+/* Глазок Edge ставит курсор в поле; вместо него своя кнопка «Показать». */
+input::-ms-reveal { display: none; }
+textarea { min-height: 90px; resize: vertical; }
+button { padding: 7px 12px; font: inherit; color: inherit; white-space: nowrap; background: transparent; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+button:hover:enabled { border-color: var(--accent); }
+button.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.link { padding: 0; border: 0; color: var(--accent-text); text-decoration: underline; }
+/* Ключ из мастер-пароля намеренно считается медленно. */
+button[aria-busy="true"]::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: turn .8s linear infinite; }
+button[aria-busy="true"]:disabled { opacity: .8; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { button[aria-busy="true"]::before { animation-duration: 4s; } }
+.row { display: flex; gap: 8px; }
+.danger { margin-left: auto; color: var(--error); }
+.error { color: var(--error) !important; }
+
+#lock { height: 100%; display: grid; place-items: safe center; overflow-y: auto; }
+#unlock { width: 340px; display: grid; gap: 10px; }
+#unlock p { color: var(--dim); overflow-wrap: anywhere; }
+#again { display: grid; gap: 10px; }
+#lock-status { min-height: 1.4em; }
+
+#vault { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(240px, 38%) minmax(0, 1fr); }
+header { grid-column: 1 / -1; display: flex; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+#side { display: flex; flex-direction: column; min-height: 0; background: var(--side); border-right: 1px solid var(--line); }
+#folders { width: auto; margin: 8px 10px 0; }
+#list { flex: 1; margin: 0; padding: 6px; overflow-y: auto; list-style: none; }
+#list button { display: block; width: 100%; padding: 7px 10px; text-align: left; white-space: normal; border-color: transparent; }
+#list button[aria-current="true"] { background: var(--sel); }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.sub { color: var(--dim); font-size: 12px; overflow-wrap: anywhere; }
+#count { padding: 6px 16px; color: var(--dim); font-size: 12px; border-top: 1px solid var(--line); }
+#detail { padding: 16px 20px; overflow-y: auto; }
+#empty { color: var(--dim); }
+#form { display: grid; gap: 7px; max-width: 620px; }
+#form label { margin-top: 4px; color: var(--dim); font-size: 12px; }
+#form h2, #copies { margin-bottom: 4px; }
+#form > .row:last-child { margin-top: 10px; }
+footer { grid-column: 1 / -1; min-height: 34px; padding: 7px 16px; border-top: 1px solid var(--line); color: var(--dim); }
+
+dialog { width: min(560px, 92vw); padding: 20px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+#about[open] { display: grid; gap: 12px; justify-items: start; }
+#unlock .link { justify-self: center; }
+#import-form { display: grid; gap: 10px; }
+#warnings { max-height: 180px; margin: 0; padding-left: 18px; overflow-y: auto; color: var(--dim); }
+#warnings:empty { display: none; }

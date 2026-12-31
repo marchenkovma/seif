@@ -1,0 +1,3 @@
+"Group","Title","Username","Password","URL","Notes","TOTP","Icon","Last Modified","Created"
+"Root/Почта","Почта","ivanov","p,1""x","https://mail.example.by","","otpauth://totp/x?secret=ABC","0","2026-01-02T03:04:05Z","2025-01-02T03:04:05Z"
+"Root","Wi-Fi","","p2","","","","0","2026-01-02T03:04:05Z","2025-01-02T03:04:05Z"

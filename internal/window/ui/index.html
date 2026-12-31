@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="seif-key" content="{{KEY}}">
+<title>Сейф</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<main id="lock" hidden>
+  <form id="unlock" autocomplete="off">
+    <h1>Сейф</h1>
+    <p id="path"></p>
+    <label for="pw1">Мастер-пароль</label>
+    <div class="row">
+      <input id="pw1" type="password" autocomplete="off">
+      <button id="show-master" type="button">Показать</button>
+    </div>
+    <div id="again" hidden>
+      <label for="pw2">Ещё раз</label>
+      <input id="pw2" type="password" autocomplete="off">
+      <p>Не короче 12 символов, удобно взять 4–5 случайных слов. Забытый мастер-пароль восстановить нельзя.</p>
+    </div>
+    <button id="open" class="main">Открыть</button>
+    <p id="lock-status" role="status"></p>
+    <button class="about link" type="button">О Сейфе</button>
+  </form>
+</main>
+
+<main id="vault" hidden>
+  <header>
+    <input id="query" type="search" placeholder="Поиск: название, логин, адрес, папка" aria-label="Поиск" autocomplete="off">
+    <button id="new" type="button">Новая запись</button>
+    <button id="import" type="button">Импорт</button>
+    <button id="close" type="button">Закрыть базу</button>
+    <button class="about" type="button">О Сейфе</button>
+  </header>
+  <section id="side">
+    <select id="folders" aria-label="Папка" hidden></select>
+    <ul id="list"></ul>
+    <p id="count"></p>
+  </section>
+  <section id="detail">
+    <p id="empty">Выберите запись слева или создайте новую.</p>
+    <form id="form" autocomplete="off" hidden>
+      <h2 id="heading"></h2>
+      <div id="copies" class="row">
+        <button id="copy-password" class="main" type="button">Копировать пароль</button>
+        <button id="copy-username" type="button">Копировать логин</button>
+      </div>
+      <label for="title">Название</label>
+      <input id="title">
+      <label for="username">Логин</label>
+      <input id="username" autocomplete="off">
+      <label for="password">Пароль</label>
+      <div class="row">
+        <input id="password" type="password" autocomplete="off">
+        <button id="show" type="button">Показать</button>
+        <button id="generate" type="button">Сгенерировать</button>
+      </div>
+      <label for="url">Адрес сайта</label>
+      <input id="url">
+      <label for="folder">Папка</label>
+      <input id="folder" list="folder-names">
+      <datalist id="folder-names"></datalist>
+      <label for="notes">Заметки</label>
+      <textarea id="notes"></textarea>
+      <div class="row">
+        <button id="save" class="main" disabled>Сохранить</button>
+        <button id="delete" class="danger" type="button">Удалить</button>
+      </div>
+    </form>
+  </section>
+  <footer><p id="status" role="status"></p></footer>
+</main>
+
+<dialog id="import-dialog" aria-labelledby="import-title">
+  <form id="import-form">
+    <h2 id="import-title">Импорт паролей</h2>
+    <p><b>Google Chrome:</b> chrome://password-manager/settings → «Экспорт паролей» → «Скачать файл»</p>
+    <p><b>KeePassXC:</b> меню «База данных» → «Экспорт» → «Файл CSV»</p>
+    <p>Записи с тем же названием, логином и адресом пропускаются.</p>
+    <input id="csv" type="file" accept=".csv,.txt" aria-label="Файл CSV">
+    <p id="import-status" role="status"></p>
+    <ul id="warnings"></ul>
+    <div class="row">
+      <button class="main">Импортировать</button>
+      <button id="import-close" type="button">Закрыть</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <h2 id="about-title">Сейф</h2>
+  <p><span>Версия</span> {{VERSION}}</p>
+  <p>Личный менеджер паролей. Все записи лежат в одном зашифрованном файле, сеть для работы не нужна.</p>
+  <p><span>Исходный код:</span> <button id="site" class="link" type="button">github.com/marchenkovma/seif</button></p>
+  <form method="dialog"><button class="main">Закрыть</button></form>
+</dialog>
+<script type="application/json" id="words">{{WORDS}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

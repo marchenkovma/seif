@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Сейф: база паролей</title>
+<link rel="stylesheet" href="popup.css">
+<body class="page">
+<h1>База паролей</h1>
+<p id="current"></p>
+<div class="row">
+  <button id="copy" class="main" type="button" hidden>Сохранить копию</button>
+  <button id="backup" type="button" hidden>Сохранить предыдущую версию</button>
+</div>
+<p id="status" role="status"></p>
+
+<section id="load-section" hidden>
+  <h2>Загрузить базу из файла</h2>
+  <p>Подойдёт копия Сейфа или notes.dat из программы Сейф. Сам файл не меняется.</p>
+  <form id="load">
+    <input id="file" type="file" aria-label="Файл базы" required>
+    <button>Загрузить</button>
+    <p id="load-status" role="status"></p>
+  </form>
+</section>
+
+<section id="create-section">
+  <h2>Новая база</h2>
+  <form id="create">
+    <label for="pw1">Мастер-пароль, не короче 12 символов. Удобно взять 4–5 случайных слов</label>
+    <input id="pw1" type="password" autocomplete="new-password" required>
+    <label for="pw2">Ещё раз</label>
+    <input id="pw2" type="password" autocomplete="new-password" required>
+    <p>Забытый мастер-пароль восстановить нельзя.</p>
+    <button>Создать базу</button>
+    <p id="create-status" role="status"></p>
+  </form>
+</section>
+
+<section>
+  <h2>Импорт из Chrome и KeePassXC</h2>
+  <ul class="steps">
+    <li><b>Google Chrome:</b> chrome://password-manager/settings → «Экспорт паролей» → «Скачать файл»</li>
+    <li><b>KeePassXC:</b> меню «База данных» → «Экспорт» → «Файл CSV»</li>
+    <li><b>Своя таблица:</b> CSV с заголовком название;логин;пароль;адрес;папка;заметки.</li>
+  </ul>
+  <p>Записи с тем же названием, логином и адресом пропускаются.</p>
+  <form id="import">
+    <input id="csv" type="file" accept=".csv,.txt" aria-label="Файл CSV" required>
+    <button>Импортировать</button>
+    <p id="import-status" role="status"></p>
+    <ul id="warnings"></ul>
+  </form>
+</section>
+<section id="about">
+  <h2>О Сейфе</h2>
+  <p><span>Версия</span> <span id="version"></span></p>
+  <p>Все записи лежат в зашифрованной базе, сеть не используется.</p>
+  <p><span>Исходный код:</span> <a href="https://github.com/marchenkovma/seif" target="_blank" rel="noopener noreferrer">github.com/marchenkovma/seif</a></p>
+</section>
+<script type="module" src="setup.js"></script>
+</body>
+</html>

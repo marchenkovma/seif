@@ -1,0 +1,9 @@
+{
+  "name": "by.seif.host",
+  "description": "Seif",
+  "path": "seif.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/"
+  ]
+}

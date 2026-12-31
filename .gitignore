@@ -1,0 +1,16 @@
+/dist/
+*.test.exe
+# Базы паролей и выгрузки никогда не должны попасть в репозиторий
+*.seif
+# Файл базы по умолчанию (notes.dat) и его резервная/временная копии
+notes.dat
+notes.dat.bak
+notes.dat.tmp*
+*.seif.bak
+*.seif.tmp*
+*.csv
+# Создаётся build.sh из tools/genres
+rsrc_windows_amd64.syso
+
+# Рабочие заметки автора
+/docs/handoffs/
