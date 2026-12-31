@@ -12,7 +12,15 @@ A small offline password manager. All passwords are kept in one encrypted file, 
 
 ## Installation
 
-Ready-made builds will appear on the [Releases](https://github.com/marchenkovma/seif/releases) page. Until then, build Seif from source: see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (in Russian).
+Windows 10 and 11, 64-bit. The first release is being prepared; its files will be on the [Releases](https://github.com/marchenkovma/seif/releases) page:
+
+- **`Seif-Setup-….exe`**: the installer. It installs Seif for the current user and does not ask for administrator rights. Uninstalling Seif does not delete your passwords.
+- **`Seif-…-portable.zip`**: a folder that works without installation, for example from a USB stick. The vault is kept in the same folder.
+- **`seif-extension-….zip`**: the Chrome extension on its own. Both files above already contain it.
+
+The files are not signed yet, so Windows SmartScreen may warn about an unknown publisher. They are built by [GitHub Actions](https://github.com/marchenkovma/seif/actions) from the code in this repository; compare the checksum of your file with `SHA256SUMS.txt`: `Get-FileHash file.exe` in PowerShell.
+
+On Linux and macOS there is only the console program for now, and it has to be built from source: see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (in Russian).
 
 The Windows window requires Microsoft Edge WebView2 Runtime, which Windows 11 usually already has. On Linux the console program needs `wl-copy`, `xclip` or `xsel` for the clipboard.
 
@@ -20,8 +28,9 @@ The Windows window requires Microsoft Edge WebView2 Runtime, which Windows 11 us
 
 The extension needs the Seif program on the same computer: the vault and the key stay in the program, not in the browser.
 
-1. Run `install.cmd` from the program folder. It adds one registry value for the current user, so that Chrome can find Seif. `uninstall.cmd` removes it.
-2. Open `chrome://extensions`, turn on developer mode, click “Load unpacked” and select the `extension` folder.
+1. Leave “Connect to Google Chrome” ticked in the installer. In the portable version, run `install.cmd` instead. Either way, one registry value is added for the current user, so that Chrome can find Seif.
+2. Open `chrome://extensions`, turn on developer mode, click “Load unpacked” and select the `extension` folder. After installation it is `%LOCALAPPDATA%\Programs\Seif\extension`: paste this path into the folder window.
+3. After updating Seif, click the reload button on the extension's card.
 
 A password is filled in only when you click the button, and only if the website address fully matches the address of the entry. Subdomains do not match, an `https://` entry is not filled in on `http://`, and embedded frames never receive a password.
 
@@ -34,6 +43,8 @@ A password is filled in only when you click the button, and only if the website 
 | macOS | `~/Library/Application Support/Seif` |
 
 If `notes.dat` or an empty file named `portable` is next to the program, Seif keeps the vault there instead. That way it can live on a USB stick. `-f path` opens any other file.
+
+To move from the portable version to the installed one, close Seif and Chrome and copy `notes.dat` to `%APPDATA%\Seif`. If Chrome was connected to the portable version, tick “Connect Chrome to this copy” in the installer.
 
 **A forgotten master password cannot be recovered, and a lost file cannot either.** Copy `notes.dat` to another disk or to the cloud: without the master password it is useless to others.
 

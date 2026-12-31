@@ -5,11 +5,14 @@
 Нужен Go 1.26. Если его нет в `PATH`, скрипты ищут его в `~/.local/go`.
 
 ```bash
-./build.sh 1.0.0         # проверки, тесты и dist/seif.exe
-./build-window.sh 1.0.0  # окно для Windows: dist/window
-./build-ext.sh 1.0.0     # расширения Chrome: dist/variant-a и dist/variant-b
+./build.sh               # проверки, тесты и dist/seif.exe
+./build-window.sh        # окно для Windows: dist/window
+./build-ext.sh           # расширения Chrome: dist/variant-a и dist/variant-b
+./package.sh             # окно, расширения и файлы выпуска: dist/release
 go build -o seif .       # консольная программа для своей системы
 ```
+
+Версия записана в файле `VERSION`.
 
 `WebView2Loader.dll` должен лежать рядом с `seif-window.exe`.
 
@@ -21,6 +24,12 @@ go test ./...
 ```
 
 Браузерным сценариям нужны Node, `xvfb-run`, Chromium от Playwright и любой проект, где установлен `playwright-core`.
+
+## Автосборка и выпуск
+
+GitHub Actions (`.github/workflows/build.yml`) при каждой отправке кода запускает тесты в Windows, macOS и Linux, собирает установщик (`installer/seif.iss`, Inno Setup 6) и проверяет его на чистой Windows: установка, запуск окна, обновление, удаление (`installer/test.ps1`). Готовые файлы лежат в артефакте `release`, снимки экрана — в `screenshots`.
+
+Выпуск: поменяйте `VERSION`, отправьте код, затем метку `v<версия>`. Появится черновик на странице Releases, публикуется он вручную.
 
 ## Структура
 
@@ -43,6 +52,8 @@ internal/importer        импорт CSV
 internal/i18n            переводы
 tools/genres             значок и сведения о файле для Windows
 tools/genlocales         переводы для расширений
+tools/notices            лицензии библиотек для готовой сборки
+installer                установщик для Windows и его проверка
 ```
 
 Автономное расширение хранит базу в IndexedDB. При удалении расширения или профиля Chrome она пропадает, остаётся только сохранённая копия.

@@ -28,7 +28,7 @@ try {
   await s.setInputFiles('#csv', S + '/kp.csv'); await s.click('#import button'); ok('keepassxc import', await has(s, '#import-status', 'Добавлено: 2')); ok('totp warning', await has(s, '#warnings', 'TOTP'));
   await s.setInputFiles('#csv', S + '/ch.csv'); await s.click('#import button'); ok('chrome import', await has(s, '#import-status', 'Добавлено: 1, пропущено повторов: 1')); ok('password differs warning', await has(s, '#warnings', 'другой'));
   await s.screenshot({ path: S + '/setup-b.png', fullPage: true });
-  await s.goto(U + 'setup.html#about'); await s.reload(); await has(s, '#current', '^База: '); ok('about version', await s.textContent('#version') === '0.9.0' && await s.getAttribute('#about a', 'href') === 'https://github.com/marchenkovma/seif'); ok('create hidden when vault exists', await s.isHidden('#create-section'));
+  await s.goto(U + 'setup.html#about'); await s.reload(); await has(s, '#current', '^База: '); ok('about version', await s.textContent('#version') === fs.readFileSync(process.env.SEIF + '/VERSION', 'utf8').trim() && await s.getAttribute('#about a', 'href') === 'https://github.com/marchenkovma/seif'); ok('create hidden when vault exists', await s.isHidden('#create-section'));
   let e = await page('edit.html?url=http%3A%2F%2Flocalhost%3A8791&title=localhost'); await e.fill('#username', 'petrov'); await e.fill('#password', 'pw-новый'); await e.click('text=Сохранить'); ok('added from browser', await has(e, '#heading', 'Сохранено')); await e.close();
   let r = other({ id: 1, op: 'list' }); ok('on disk', r[0].total === 4); const id = r[0].items.find(x => x.title === 'localhost').id;
   // другая программа добавила запись — видно без переоткрытия

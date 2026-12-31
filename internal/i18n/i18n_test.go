@@ -38,7 +38,7 @@ func sources(t *testing.T) map[string]string {
 		}
 		rel, _ := filepath.Rel(root, path)
 		if d.IsDir() {
-			if slices.Contains([]string{"dist", "tests", "docs", ".git", "genres"}, d.Name()) {
+			if slices.Contains([]string{"dist", "tests", "docs", ".git", "genres", "notices"}, d.Name()) {
 				return filepath.SkipDir
 			}
 			return nil

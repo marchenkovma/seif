@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -x "$HOME/.local/go/bin/go" ] && export PATH="$HOME/.local/go/bin:$PATH"
-version="${1:-0.9.0}"
+version="${1:-$(cat VERSION)}"
 out=dist/window
 mkdir -p "$out"
 go run ./tools/genres -version "$version" -exe seif-window.exe -o cmd/seifwindow/rsrc_windows_amd64.syso

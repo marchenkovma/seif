@@ -8,7 +8,7 @@ if ! command -v go >/dev/null && [ -x "$HOME/.local/go/bin/go" ]; then
   export PATH="$HOME/.local/go/bin:$PATH"
 fi
 
-version="${1:-$(date +%Y.%m.%d)}"
+version="${1:-$(cat VERSION)}"
 
 echo "→ gofmt"
 unformatted=$(gofmt -l .)

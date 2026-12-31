@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -x "$HOME/.local/go/bin/go" ] && export PATH="$HOME/.local/go/bin:$PATH"
-version="${1:-0.9.0}"
+version="${1:-$(cat VERSION)}"
 a=dist/variant-a b=dist/variant-b
 # Только папки расширений: рядом с seif.exe может лежать notes.dat.
 rm -rf "$a/extension" "$b/extension"
@@ -19,6 +19,9 @@ for v in "$a:standalone" "$b:native"; do
 done
 cp extension/native-install/* "$b/"
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" "$a/extension/"
+
+# В исходных manifest.json версия условная: настоящая записана в файле VERSION.
+sed -i "s/\"version\": \"0.0.0\"/\"version\": \"$version\"/" "$a/extension/manifest.json" "$b/extension/manifest.json"
 
 go run ./tools/genlocales -variant standalone -o "$a/extension"
 go run ./tools/genlocales -variant native -o "$b/extension"
