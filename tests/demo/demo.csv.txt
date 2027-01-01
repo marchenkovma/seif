@@ -1,0 +1,8 @@
+title;username;password;url;folder;notes
+GitHub;alex@example.com;k7Rm-vT2q-Xp9w-Zd4h;https://github.com;{work};{ghnote}
+{shop};alex@example.com;wQ9f-Lm3x-Tb6n-Ys2k;https://shop.example.com;{personal};
+{mail};alex;Hn4v-Rk8c-Pd2z-Gt7j;https://mail.example.com;{personal};
+{server};admin;Bx6m-Jw3s-Vf9h-Kc5r;ssh.example.com;{work};{srvnote}
+NAS;alex;Zt5g-Nq7d-Ma4y-Xe8p;http://nas.local:5000;{home};
+Wi-Fi;;Cf3k-Wv6b-Hj9t-Lr2m;;{home};
+Figma;alex@example.com;Ps8n-Dy4x-Qg7v-Tm3w;https://figma.com;{work};
