@@ -2,7 +2,7 @@ package tui
 
 import "github.com/charmbracelet/lipgloss"
 
-// Цвета как в прототипе; для светлой темы терминала — более тёмные варианты.
+// Цвета как в прототипе; для светлой темы терминала — более тёмные цвета.
 var (
 	cAcc  = lipgloss.AdaptiveColor{Light: "#1C7553", Dark: "#78D6AA"}
 	cDim  = lipgloss.AdaptiveColor{Light: "#5E6B63", Dark: "#76847B"}

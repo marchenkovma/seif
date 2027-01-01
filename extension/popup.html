@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<title>app.name</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+<form id="unlock" hidden>
+  <label for="master">master.label</label>
+  <input id="master" type="password" autocomplete="off">
+  <button class="main">action.open</button>
+</form>
+<main id="vault" hidden>
+  <header>
+    <input id="query" type="search" placeholder="list.search" aria-label="list.search" autocomplete="off">
+    <button id="add" type="button">action.add</button>
+    <button id="lock" class="square" type="button" aria-label="action.close_vault"><svg><use href="#i-lock"/></svg></button>
+  </header>
+  <p id="auto" class="notice" hidden><span></span> <button type="button"></button></p>
+  <section id="empty" hidden>
+    <h2>popup.empty_title</h2>
+    <p>popup.empty_info</p>
+    <button id="first" class="main" type="button"></button>
+    <button id="import" type="button">action.import_passwords</button>
+  </section>
+  <div id="entries">
+    <section id="here" hidden>
+      <p id="here-title"></p>
+      <ul id="matches"></ul>
+    </section>
+    <p id="rest" hidden>popup.others</p>
+    <ul id="list"></ul>
+  </div>
+</main>
+<footer>
+  <p id="status" role="status"></p>
+  <button id="settings" class="link" type="button">settings.title</button>
+  <button id="about" class="link" type="button">about.title</button>
+</footer>
+<svg id="icons" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-password" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-username" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+</svg>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

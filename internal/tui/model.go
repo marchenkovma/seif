@@ -75,6 +75,7 @@ type Model struct {
 	sel, top  int
 	reveal    bool
 	confirmID string
+	help      bool // показан список клавиш
 
 	form form
 	imp  importForm
@@ -220,7 +221,7 @@ func (m *Model) resetLock(msg string) {
 func (m *Model) lock(msg string) {
 	m.Shutdown()
 	m.query, m.view, m.sel, m.top = "", nil, 0, 0
-	m.reveal, m.confirmID = false, ""
+	m.reveal, m.help, m.confirmID = false, false, ""
 	m.form = form{}
 	m.imp = importForm{}
 	m.status = ""
@@ -403,7 +404,16 @@ func (m *Model) keyList(msg tea.KeyMsg) tea.Cmd {
 		return nil
 	}
 
+	if m.help {
+		if s := msg.String(); s == "esc" || s == "f1" || s == "enter" {
+			m.help = false
+		}
+		return nil
+	}
+
 	switch msg.String() {
+	case "f1":
+		m.help = true
 	case "up":
 		m.move(-1)
 	case "down":

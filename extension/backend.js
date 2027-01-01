@@ -3,10 +3,9 @@ import { check } from './check.js';
 import { lang } from './i18n.js';
 import { openSetup } from './nav.js';
 
-export { openEditor, openSetup } from './nav.js';
+export { openAbout, openEditor, openSetup } from './nav.js';
 
 export const call = async (req) => check(await chrome.runtime.sendMessage({ ...req, lang }));
-export const needsCopy = async () => false; // база и так в файле
 
 export async function prepare() {
   if (!(await call({ op: 'status' })).noVault) return true;

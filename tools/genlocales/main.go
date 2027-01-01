@@ -1,7 +1,7 @@
 // Команда genlocales добавляет переводы в собранное расширение: i18n.js для
 // страниц и _locales для названия и описания в Chrome.
 //
-//	go run ./tools/genlocales -variant native -o dist/variant-b/extension
+//	go run ./tools/genlocales -o dist/chrome/extension
 package main
 
 import (
@@ -15,20 +15,13 @@ import (
 	"seif/internal/i18n"
 )
 
-// Название и описание, которые видны в Chrome и в магазине.
-var manifest = map[string][2]string{
-	"native": {
-		"app.full_name",
-		"manifest.native.description",
-	},
-	"standalone": {
-		"manifest.standalone.name",
-		"manifest.standalone.description",
-	},
-}
-
-// Подпись сочетания клавиш в chrome://extensions/shortcuts.
-const shortcut = "fill.shortcut_name"
+const (
+	// Название и описание, которые видны в Chrome и в магазине.
+	name        = "app.full_name"
+	description = "manifest.description"
+	// Подпись сочетания клавиш в chrome://extensions/shortcuts.
+	shortcut = "fill.shortcut_name"
+)
 
 // Подбор языка повторяет i18n.Match.
 const choose = `
@@ -42,12 +35,10 @@ export { lang, t };
 `
 
 func main() {
-	variant := flag.String("variant", "native", "native или standalone")
 	out := flag.String("o", "", "папка собранного расширения")
 	flag.Parse()
-	names, ok := manifest[*variant]
-	if !ok || *out == "" {
-		log.Fatal("укажите -variant и -o")
+	if *out == "" {
+		log.Fatal("укажите -o")
 	}
 
 	// В расширение попадают только строки, которые есть в его файлах.
@@ -79,10 +70,7 @@ func main() {
 		message := func(key string) map[string]string { return map[string]string{"message": all[key]} }
 		dir := filepath.Join(*out, "_locales", strings.ReplaceAll(l.Code, "-", "_"))
 		check(os.MkdirAll(dir, 0o755))
-		messages := map[string]any{"name": message(names[0]), "description": message(names[1])}
-		if *variant == "native" {
-			messages["fill"] = message(shortcut)
-		}
+		messages := map[string]any{"name": message(name), "description": message(description), "fill": message(shortcut)}
 		write(filepath.Join(dir, "messages.json"), marshal(messages))
 	}
 	write(filepath.Join(*out, "i18n.js"), i18n.Script+"\nconst catalogs = "+marshal(catalogs)+";\n"+choose)

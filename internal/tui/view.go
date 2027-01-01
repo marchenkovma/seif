@@ -32,6 +32,9 @@ func (m *Model) View() string {
 	case screenImport:
 		return m.viewImport()
 	}
+	if m.help {
+		return m.viewHelp()
+	}
 	return m.viewList()
 }
 
@@ -86,17 +89,57 @@ func humanSize(n int64) string {
 
 // ---------- список ----------
 
+// Внизу только частые клавиши, остальные показывает F1.
 func (m *Model) listKeys() []keyHint {
-	show := i18n.T("action.show")
-	if m.reveal {
-		show = i18n.T("action.hide")
+	return []keyHint{
+		{"Enter", i18n.T("field.password")}, {"Ctrl+B", i18n.T("field.username")}, {"Ctrl+A", i18n.T("editor.new_title")},
+		{"Ctrl+E", i18n.T("action.edit")}, {"F1", i18n.T("keys.all")},
 	}
-	keys := []keyHint{
-		{"Enter", i18n.T("field.password")}, {"Ctrl+B", i18n.T("field.username")}, {"Ctrl+O", show},
-		{"Ctrl+A", i18n.T("editor.new_title")}, {"Ctrl+E", i18n.T("action.edit")}, {"Ctrl+D", i18n.T("action.delete")},
-		{"Ctrl+P", i18n.T("action.import")}, {"Ctrl+L", i18n.T("action.lock")},
+}
+
+func (m *Model) viewHelp() string {
+	groups := []struct {
+		title string
+		keys  []keyHint
+	}{
+		{i18n.T("keys.entry"), []keyHint{
+			{"Enter", i18n.T("action.copy_password")}, {"Ctrl+B", i18n.T("action.copy_username")}, {"Ctrl+O", i18n.T("action.show_password")},
+			{"Ctrl+E", i18n.T("action.edit")}, {"Ctrl+D", i18n.T("action.delete")},
+		}},
+		{i18n.T("keys.vault"), []keyHint{
+			{"Ctrl+A", i18n.T("editor.new_title")}, {"Ctrl+P", i18n.T("action.import")},
+			{"Ctrl+L", i18n.T("action.lock")}, {"Ctrl+Q", i18n.T("action.quit")},
+		}},
+		{i18n.T("list.search"), []keyHint{
+			{i18n.T("keys.letters"), i18n.T("keys.type")}, {"↑ ↓", i18n.T("keys.choose")}, {"Esc", i18n.T("keys.reset")},
+		}},
 	}
-	return append(keys, keyHint{"Ctrl+Q", i18n.T("action.quit")})
+	foot := keysBar([]keyHint{{"Esc", i18n.T("action.back_to_list")}}, m.w)
+	rows := max(1, m.h-3-len(foot)) // строка заголовка и рамка
+	inner := max(10, m.w-4)
+	columns := 1
+	if inner >= 90 {
+		columns = len(groups)
+	}
+	width := inner / columns
+	var blocks []string
+	for _, g := range groups {
+		lines := []string{sBrand.Render(g.title)}
+		for _, k := range g.keys {
+			lines = append(lines, sHi.Render(padRight(k.key, 9))+sDim.Render(ansi.Truncate(k.label, max(1, width-10), "…")))
+		}
+		blocks = append(blocks, lipgloss.NewStyle().Width(width).Render(strings.Join(lines, "\n")))
+	}
+	body := lipgloss.JoinHorizontal(lipgloss.Top, blocks...)
+	if columns == 1 {
+		gap := "\n"
+		if rows >= 17 { // хватает места на пустые строки между группами
+			gap = "\n\n"
+		}
+		body = strings.Join(blocks, gap)
+	}
+	box := sBox.Width(m.w - 2).Render(fitLines(strings.Split(body, "\n"), rows))
+	return strings.Join([]string{m.header(), box, strings.Join(foot, "\n")}, "\n")
 }
 
 type listLayout struct {
@@ -256,28 +299,36 @@ func (m *Model) renderDetails(w, h int) string {
 	}
 	lines := []string{sBrand.Render(ansi.Truncate(e.Title, inner, "…")), ""}
 	lw := labelWidth(9, i18n.T("field.username"), i18n.T("field.password"), i18n.T("field.url"), i18n.T("field.folder"), i18n.T("field.updated"))
-	field := func(label, value string, st lipgloss.Style) {
-		if value == "" {
-			value, st = "—", sDim
+	// Клавиша, которая копирует поле, подписана справа от него.
+	add := func(label, value, key string) {
+		room := max(1, inner-lw)
+		if key != "" && room > len(key)+8 {
+			lines = append(lines, spread(sDim.Render(padRight(label, lw))+ansi.Truncate(value, room-len(key)-1, "…"), sAcc.Render(key), inner))
+			return
 		}
-		lines = append(lines, sDim.Render(padRight(label, lw))+st.Render(ansi.Truncate(value, max(1, inner-lw), "…")))
+		lines = append(lines, sDim.Render(padRight(label, lw))+ansi.Truncate(value, room, "…"))
 	}
-	field(i18n.T("field.username"), e.Username, sFg)
+	field := func(label, value, key string, st lipgloss.Style) {
+		if value == "" {
+			value, key, st = "—", "", sDim
+		}
+		add(label, st.Render(value), key)
+	}
+	field(i18n.T("field.username"), e.Username, "Ctrl+B", sFg)
 	if m.reveal {
-		field(i18n.T("field.password"), e.Password, sWarn)
+		field(i18n.T("field.password"), e.Password, "Enter", sWarn)
 	} else if e.Password == "" {
-		field(i18n.T("field.password"), "", sFg)
+		field(i18n.T("field.password"), "", "", sFg)
 	} else {
-		lines = append(lines, sDim.Render(padRight(i18n.T("field.password"), lw))+sFg.Render("••••••••••••")+
-			sDim.Render("  "+i18n.T("editor.length", len([]rune(e.Password)))))
+		add(i18n.T("field.password"), sFg.Render("••••••••••••"), "Enter")
 	}
-	field(i18n.T("field.url"), e.URL, sFg)
-	field(i18n.T("field.folder"), e.Folder, sFg)
+	field(i18n.T("field.url"), e.URL, "", sFg)
+	field(i18n.T("field.folder"), e.Folder, "", sFg)
 	updated := ""
 	if !e.Updated.IsZero() {
 		updated = formatTime(e.Updated.Local())
 	}
-	field(i18n.T("field.updated"), updated, sFg)
+	field(i18n.T("field.updated"), updated, "", sFg)
 	if e.Notes != "" {
 		lines = append(lines, "", sDim.Render(i18n.T("field.notes")))
 		lines = append(lines, strings.Split(sFg.Width(inner).Render(e.Notes), "\n")...)

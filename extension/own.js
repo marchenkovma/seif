@@ -1,5 +1,5 @@
-// Часть страницы настройки, своя у варианта с seif.exe: база в файле
-// рядом с программой, создать новую можно, только если файла ещё нет.
+// Часть страницы настройки: где лежит база и на каких сайтах Сейф отвечает сам.
+// База — в файле программы, создать новую можно, только если файла ещё нет.
 import { t } from './i18n.js';
 import { call } from './backend.js';
 
@@ -36,7 +36,6 @@ export function init() {
   chrome.permissions.onAdded.addListener(drawQuick);
   chrome.permissions.onRemoved.addListener(drawQuick);
 }
-export async function beforeCreate() {}
 
 export async function refresh() {
   const r = await call({ op: 'status' });

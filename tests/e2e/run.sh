@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Проверяет расширения и страницу окна в настоящем Chromium под Linux.
-# Перед запуском собрать расширения: ./build-ext.sh
+# Проверяет расширение и страницу окна в настоящем Chromium под Linux.
+# Перед запуском собрать расширение: ./build-ext.sh
 # Нужны node, xvfb-run, python3 и Chromium от Playwright. Сам playwright-core
 # берётся из проекта PLAYWRIGHT_FROM (там должен быть node_modules).
 # seif.exe не запускается: вместо него собирается версия для Linux.
@@ -62,7 +62,7 @@ cd "$w"
 node server.mjs &
 sleep .5
 pids=()
-for run in "fill a" "fill b" "variant-a c" "variant-b d" "window w" "lang l" "auth h"; do
+for run in "fill f" "native d" "window w" "lang l" "auth h"; do
   set -- $run
   timeout 90 xvfb-run -a node "$1.mjs" "$2" > "$2.log" 2>&1 & pids+=($!)
 done

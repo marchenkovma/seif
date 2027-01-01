@@ -1,5 +1,5 @@
 // Команда notices собирает лицензии библиотек, которые попадают в программы
-// для Windows. Их тексты нужно передавать вместе с готовой сборкой.
+// для Windows, Linux или macOS. Их тексты нужно передавать вместе с готовой сборкой.
 //
 //	go run ./tools/notices -o THIRD-PARTY-NOTICES.txt
 package main
@@ -40,8 +40,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 `
 
+var goos string
+
 func main() {
 	out := flag.String("o", "THIRD-PARTY-NOTICES.txt", "куда записать лицензии")
+	flag.StringVar(&goos, "os", "windows", "windows, linux или darwin")
 	flag.Parse()
 
 	var b bytes.Buffer
@@ -82,14 +85,16 @@ func main() {
 				read(filepath.Join(f[2], "webviewloader", "sdk", "LICENSE.txt")))
 		}
 	}
-	// Блокнот в старых Windows понимает только CRLF.
-	text := strings.ReplaceAll(strings.ReplaceAll(b.String(), "\r\n", "\n"), "\n", "\r\n")
+	text := strings.ReplaceAll(b.String(), "\r\n", "\n")
+	if goos == "windows" { // Блокнот в старых Windows понимает только CRLF
+		text = strings.ReplaceAll(text, "\n", "\r\n")
+	}
 	check(os.WriteFile(*out, []byte(text), 0o644))
 }
 
 func run(args ...string) string {
 	cmd := exec.Command("go", args...)
-	cmd.Env = append(os.Environ(), "GOOS=windows", "GOARCH=amd64", "CGO_ENABLED=0")
+	cmd.Env = append(os.Environ(), "GOOS="+goos, "GOARCH=amd64", "CGO_ENABLED=0")
 	cmd.Stderr = os.Stderr
 	text, err := cmd.Output()
 	check(err)

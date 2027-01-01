@@ -1,13 +1,13 @@
 import { t } from './i18n.js';
-import { call, copy, needsCopy, openEditor, openSetup, prepare } from './backend.js';
+import { call, copy, openAbout, openEditor, openSetup, prepare } from './backend.js';
 import { fillTab } from './fill.js';
 import { pattern } from './site.js';
 
 const $ = (id) => document.getElementById(id);
 const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 const tabUrl = tab?.url ?? '';
+const site = /^https?:/.test(tabUrl) ? new URL(tabUrl) : null;
 let items = [];
-let folder = null; // выбранная папка; null — все
 let lastList = 0;
 
 function say(text, error = false) {
@@ -33,31 +33,22 @@ async function run(action) {
 
 async function refresh() {
   const n = ++lastList;
-  const r = await call({ op: 'list', query: $('query').value, folder: folder ?? undefined, tabUrl });
-  $('copy').hidden = !(await needsCopy());
+  const r = await call({ op: 'list', query: $('query').value, tabUrl });
   if (n !== lastList) return; // уже пришёл ответ на более новый запрос
-  if (!drawFolders(r.folders ?? [])) return refresh();
   items = r.items ?? [];
-  $('list').replaceChildren(...items.map(row));
+  // Записи для открытого сайта ядро ставит первыми.
+  const rest = items.findIndex((it) => !it.match);
+  const here = rest < 0 ? items : items.slice(0, rest);
+  const others = items.slice(here.length);
+  $('matches').replaceChildren(...here.map((it, i) => (i ? row(it) : card(it))));
+  $('list').replaceChildren(...others.map(row));
+  $('here').hidden = !here.length;
+  $('rest').hidden = !here.length || !others.length;
+  $('empty').hidden = Boolean((r.folders ?? []).length); // папок нет, только когда нет записей
   const total = r.total ?? 0;
-  if (!total) say($('query').value || folder !== null ? t('list.no_match') : t('popup.empty'));
+  if (!$('empty').hidden) say('');
+  else if (!total) say(t('list.no_match'));
   else say(total > items.length ? t('list.shown_of', items.length, total) : t('list.count', total));
-}
-
-// drawFolders обновляет выбор папки. Возвращает false, если выбранной папки
-// больше нет: выбор сброшен, список нужно запросить заново.
-function drawFolders(list) {
-  const named = list.some((f) => f.name);
-  const all = list.reduce((sum, f) => sum + f.count, 0);
-  $('folders').replaceChildren(
-    new Option(t('folder.all', all), '*'),
-    ...list.map((f) => new Option(`${f.name || t('folder.none')} (${f.count})`, `=${f.name}`)),
-  );
-  $('folders').hidden = !named;
-  const found = folder === null || (named && list.some((f) => f.name === folder));
-  if (!found) folder = null;
-  $('folders').value = folder === null ? '*' : `=${folder}`;
-  return found;
 }
 
 // drawAuto предлагает отвечать на окошко входа, которое рисует сам Chrome.
@@ -97,28 +88,56 @@ async function asksInWindow() {
   }
 }
 
+function element(parent, tag, cls, text) {
+  const el = document.createElement(tag);
+  el.className = cls;
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+function button(parent, text, cls, action) {
+  const b = element(parent, 'button', cls, text);
+  b.type = 'button';
+  b.addEventListener('click', () => run(action));
+  return b;
+}
+
+function iconButton(parent, name, label, action) {
+  const b = button(parent, '', 'icon', action);
+  b.ariaLabel = b.title = label;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.append(document.createElementNS(svg.namespaceURI, 'use'));
+  svg.firstChild.setAttribute('href', `#i-${name}`);
+  b.append(svg);
+}
+
+// card — первая запись для открытого сайта, крупно.
+function card(it) {
+  const li = document.createElement('li');
+  li.className = 'card';
+  const head = element(li, 'div', 'head', '');
+  const name = element(head, 'div', 'name', '');
+  element(name, 'div', 'title', it.title);
+  element(name, 'div', 'sub', [it.username, it.folder].filter(Boolean).join(' · '));
+  iconButton(head, 'edit', t('action.edit'), () => openEditor({ id: it.id }));
+  button(li, t('action.fill'), 'main', () => fill(it));
+  const copies = element(li, 'div', 'row', '');
+  button(copies, t('action.copy_password'), '', () => copyField(it, 'password'));
+  button(copies, t('action.copy_username'), '', () => copyField(it, 'username'));
+  return li;
+}
+
 function row(it) {
   const li = document.createElement('li');
-  const add = (parent, tag, cls, text) => {
-    const el = document.createElement(tag);
-    el.className = cls;
-    el.textContent = text;
-    parent.append(el);
-    return el;
-  };
-  add(li, 'div', 'title', it.title);
-  add(li, 'div', 'sub', [it.username, it.url, it.folder].filter(Boolean).join(' · '));
-  const actions = add(li, 'div', 'actions', '');
-  const button = (text, cls, action, title = text) => {
-    const b = add(actions, 'button', cls, text);
-    b.type = 'button';
-    b.title = title;
-    b.addEventListener('click', () => run(action));
-  };
-  if (it.match) button(t('action.fill'), 'main', () => fill(it));
-  button(t('field.password'), '', () => copyField(it, 'password'), t('action.copy_password'));
-  button(t('field.username'), '', () => copyField(it, 'username'), t('action.copy_username'));
-  button(t('action.edit'), '', () => openEditor({ id: it.id }));
+  const name = element(li, 'div', 'name', '');
+  element(name, 'span', 'title', it.title);
+  element(name, 'span', 'sub', it.username);
+  name.title = [it.title, it.username, it.url, it.folder].filter(Boolean).join('\n');
+  if (it.match) button(li, t('action.fill'), '', () => fill(it));
+  iconButton(li, 'username', t('action.copy_username'), () => copyField(it, 'username'));
+  iconButton(li, 'password', t('action.copy_password'), () => copyField(it, 'password'));
+  iconButton(li, 'edit', t('action.edit'), () => openEditor({ id: it.id }));
   return li;
 }
 
@@ -154,29 +173,29 @@ $('unlock').addEventListener('submit', (ev) => {
   }).finally(() => { button.disabled = false; button.ariaBusy = 'false'; });
 });
 
-$('folders').addEventListener('change', () => {
-  folder = $('folders').value === '*' ? null : $('folders').value.slice(1);
-  run(refresh);
-});
-$('about').addEventListener('click', () => run(() => openSetup('about')));
+$('settings').addEventListener('click', () => run(() => openSetup()));
+$('about').addEventListener('click', () => run(openAbout));
+$('import').addEventListener('click', () => run(() => openSetup('import')));
 $('query').addEventListener('input', () => run(refresh));
 $('query').addEventListener('keydown', (ev) => {
   if (ev.key !== 'Enter' || !items.length) return;
   ev.preventDefault();
   run(() => (items[0].match ? fill(items[0]) : copyField(items[0], 'password')));
 });
-$('copy').querySelector('button').addEventListener('click', () => run(() => openSetup()));
-$('add').addEventListener('click', () => run(() => openEditor(
-  /^https?:/.test(tabUrl) ? { url: new URL(tabUrl).origin, title: new URL(tabUrl).hostname, folder: folder ?? '' } : { folder: folder ?? '' },
-)));
+const add = () => run(() => openEditor(site ? { url: site.origin, title: site.hostname } : {}));
+$('add').addEventListener('click', add);
+$('first').addEventListener('click', add);
 $('lock').addEventListener('click', () => run(async () => {
   await call({ op: 'lock' });
+  $('matches').replaceChildren();
   $('list').replaceChildren();
   $('query').value = '';
-  folder = null;
   show(false);
   say(t('vault.locked'));
 }));
+
+$('here-title').textContent = t('popup.for_site', site?.hostname ?? '');
+$('first').textContent = site ? t('action.add_site', site.hostname) : t('action.create_entry');
 
 run(async () => {
   if (!(await prepare())) return; // открылась страница настройки

@@ -17,7 +17,7 @@ import (
 )
 
 // Origin — единственное расширение, которому отвечает программа.
-// Идентификатор задан ключом в extension/native/manifest.json.
+// Идентификатор задан ключом в extension/manifest.json.
 const Origin = "chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/"
 
 const (

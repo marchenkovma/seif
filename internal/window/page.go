@@ -26,7 +26,9 @@ var (
 //
 // key — одноразовый ключ, который страница прикладывает к каждому запросу:
 // другая страница, если окно вдруг её откроет, доступа к базе не получит.
-func Page(version, key string) string {
+//
+// chrome — показать в «Настройках» подключение Chrome.
+func Page(version, key string, chrome bool) string {
 	words, _ := json.Marshal(i18n.Catalog(i18n.Lang())) // <, > и & экранируются
 	var langs strings.Builder
 	for _, l := range i18n.Languages {
@@ -36,9 +38,13 @@ func Page(version, key string) string {
 		}
 		fmt.Fprintf(&langs, `<option value="%s" lang="%[1]s"%s>%s</option>`, l.Code, selected, l.Name)
 	}
+	hidden := " hidden"
+	if chrome {
+		hidden = ""
+	}
 	js := i18n.Script + js
 	policy := "default-src 'none'; form-action 'none'; base-uri 'none'; style-src " + hash(css) + "; script-src " + hash(js)
-	return strings.NewReplacer("{{CSP}}", policy, "{{CSS}}", css, "{{JS}}", js, "{{VERSION}}", version, "{{KEY}}", key,
+	return strings.NewReplacer("{{CSP}}", policy, "{{CSS}}", css, "{{JS}}", js, "{{VERSION}}", version, "{{KEY}}", key, "{{CHROME}}", hidden,
 		"{{LANG}}", i18n.Lang(), "{{LANGS}}", langs.String(), "{{WORDS}}", string(words)).Replace(html)
 }
 

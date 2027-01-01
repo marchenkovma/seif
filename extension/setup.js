@@ -28,13 +28,12 @@ function on(id, event, statusId, action) {
 }
 
 const refresh = () => own.refresh().catch((e) => say('status', e.message, true));
-own.init({ on, say, refresh });
+own.init();
 
 on('create', 'submit', 'create-status', async () => {
   const password = $('pw1').value;
   if ([...password].length < MIN_MASTER) throw new Error(t('master.too_short', MIN_MASTER));
   if (password !== $('pw2').value) throw new Error(t('master.mismatch'));
-  await own.beforeCreate();
   say('create-status', t('vault.creating'));
   await call({ op: 'create', password });
   $('create').reset();
@@ -68,5 +67,5 @@ on('import', 'submit', 'import-status', async () => {
   await refresh();
 });
 
-$('version').textContent = chrome.runtime.getManifest().version;
-refresh();
+// Раздел из адреса показываем, когда лишние уже скрыты.
+refresh().then(() => $(location.hash.slice(1))?.scrollIntoView());

@@ -3,13 +3,13 @@
 // нажимает keys.py.
 import { createRequire } from 'module'; import fs from 'fs'; import { execFileSync, spawnSync } from 'child_process';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
-const S = import.meta.dirname, ID = 'baogiofdhfdpegpjfaoehlgcpcijlnbj', ext = `${process.env.SEIF}/dist/variant-b/extension`, prof = S + '/prof-h', MP = 'test master pass';
+const S = import.meta.dirname, ID = 'baogiofdhfdpegpjfaoehlgcpcijlnbj', ext = `${process.env.SEIF}/dist/chrome/extension`, prof = S + '/prof-h', MP = 'test master pass';
 let fails = 0; const ok = (n, c, x = '') => { if (!c) fails++; console.log(`h ${c ? 'ok  ' : 'FAIL'} ${n} ${c ? '' : x}`); };
 const sleep = (n) => new Promise((r) => setTimeout(r, n));
 const until = async (f, ms = 8000) => { for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) { const v = await f().catch(() => null); if (v) return v; } return null; };
 const keys = (...a) => execFileSync('python3', ['-I', S + '/keys.py', ...a]);
 fs.mkdirSync(prof + '/NativeMessagingHosts', { recursive: true });
-const h = JSON.parse(fs.readFileSync(process.env.SEIF + '/dist/variant-b/by.seif.host.json')); h.path = S + '/app5/seif'; fs.writeFileSync(prof + '/NativeMessagingHosts/by.seif.host.json', JSON.stringify(h));
+const h = JSON.parse(fs.readFileSync(process.env.SEIF + '/dist/chrome/by.seif.host.json')); h.path = S + '/app5/seif'; fs.writeFileSync(prof + '/NativeMessagingHosts/by.seif.host.json', JSON.stringify(h));
 fs.copyFileSync(S + '/real.dat', S + '/app5/notes.dat');
 const host = (...reqs) => { const input = Buffer.concat(reqs.flatMap((r) => { const b = Buffer.from(JSON.stringify(r)), l = Buffer.alloc(4); l.writeUInt32LE(b.length); return [l, b]; })); const o = spawnSync(S + '/app5/seif', [`chrome-extension://${ID}/`], { input }).stdout, r = []; for (let i = 0; i < o.length;) { const n = o.readUInt32LE(i); r.push(JSON.parse(o.subarray(i + 4, i + 4 + n))); i += 4 + n; } return r; };
 const env = { ...process.env, PATH: `${S}/bin:${process.env.PATH}`, FAKECLIP: S + '/clip-h' }; delete env.WAYLAND_DISPLAY;

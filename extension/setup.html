@@ -6,21 +6,7 @@
 <body class="page">
 <h1>setup.title</h1>
 <p id="current"></p>
-<div class="row">
-  <button id="copy" class="main" type="button" hidden>action.save_copy</button>
-  <button id="backup" type="button" hidden>action.save_previous</button>
-</div>
 <p id="status" role="status"></p>
-
-<section id="load-section" hidden>
-  <h2>setup.load_title</h2>
-  <p>setup.load_info</p>
-  <form id="load">
-    <input id="file" type="file" aria-label="vault.file" required>
-    <button>action.load</button>
-    <p id="load-status" role="status"></p>
-  </form>
-</section>
 
 <section id="create-section">
   <h2>vault.new</h2>
@@ -35,7 +21,7 @@
   </form>
 </section>
 
-<section>
+<section id="import-section">
   <h2>import.title_browsers</h2>
   <ul class="steps">
     <li><b>Google Chrome:</b> import.chrome_steps</li>
@@ -55,12 +41,6 @@
   <p id="shortcut"></p>
   <p id="sites-note"></p>
   <ul id="sites"></ul>
-</section>
-<section id="about">
-  <h2>about.title</h2>
-  <p><span>about.version</span> <span id="version"></span></p>
-  <p>about.offline</p>
-  <p><span>about.source</span> <a href="https://github.com/marchenkovma/seif" target="_blank" rel="noopener noreferrer">github.com/marchenkovma/seif</a></p>
 </section>
 <script type="module" src="setup.js"></script>
 </body>

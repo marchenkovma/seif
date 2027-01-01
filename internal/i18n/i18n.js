@@ -24,4 +24,6 @@ function localize(lang, words) {
   for (const name of ['placeholder', 'aria-label']) {
     for (const el of document.querySelectorAll(`[${name}]`)) el.setAttribute(name, translate(el.getAttribute(name)));
   }
+  // Кнопкам со значком вместо текста — та же подсказка при наведении.
+  for (const el of document.querySelectorAll('button[aria-label]')) el.title = el.ariaLabel;
 }

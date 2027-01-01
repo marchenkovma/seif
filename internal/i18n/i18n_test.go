@@ -26,7 +26,7 @@ var (
 	keyName  = regexp.MustCompile(`^[a-z]+(\.[a-z0-9_]+)+$`)
 )
 
-// sources собирает все ключи из программ, окна и расширений
+// sources собирает все ключи из программ, окна и расширения
 // и сообщает о русских строках, которые написали прямо в коде.
 func sources(t *testing.T) map[string]string {
 	found := map[string]string{}
@@ -37,7 +37,7 @@ func sources(t *testing.T) map[string]string {
 		}
 		rel, _ := filepath.Rel(root, path)
 		if d.IsDir() {
-			if slices.Contains([]string{"dist", "tests", "docs", ".git", "genres", "notices"}, d.Name()) {
+			if slices.Contains([]string{"dist", "tests", "docs", "site", ".git", "genres", "notices"}, d.Name()) {
 				return filepath.SkipDir
 			}
 			return nil

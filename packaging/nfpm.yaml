@@ -1,0 +1,35 @@
+# Пакеты .deb и .rpm, собирает build-linux.sh.
+name: seif
+arch: ${ARCH}
+version: ${VERSION}
+section: utils
+maintainer: marchenkovma <https://github.com/marchenkovma/seif>
+description: |
+  Offline password manager.
+  All passwords are kept in one encrypted file. Seif never connects to the network.
+homepage: https://github.com/marchenkovma/seif
+license: MIT
+overrides:
+  deb:
+    depends: [libgtk-3-0 | libgtk-3-0t64, libwebkit2gtk-4.1-0 | libwebkit2gtk-4.0-37, xclip, wl-clipboard, xdg-utils]
+  rpm:
+    depends: [gtk3, webkit2gtk4.1, xclip, wl-clipboard, xdg-utils]
+contents:
+  # Папки пакета: без этого .rpm оставит их после удаления.
+  - { dst: /usr/lib/seif, type: dir }
+  - { dst: /usr/share/seif, type: dir }
+  - { dst: /usr/share/doc/seif, type: dir }
+  - { src: "${OUT}/seif", dst: /usr/lib/seif/seif }
+  - { src: "${OUT}/seif-window", dst: /usr/lib/seif/seif-window }
+  - { src: /usr/lib/seif/seif, dst: /usr/bin/seif, type: symlink }
+  - { src: /usr/lib/seif/seif-window, dst: /usr/bin/seif-window, type: symlink }
+  - { src: "${OUT}/extension", dst: /usr/share/seif/extension, type: tree }
+  - { src: packaging/seif.desktop, dst: /usr/share/applications/seif.desktop }
+  - { src: assets/seif-16.png, dst: /usr/share/icons/hicolor/16x16/apps/seif.png }
+  - { src: assets/seif-32.png, dst: /usr/share/icons/hicolor/32x32/apps/seif.png }
+  - { src: assets/seif-256.png, dst: /usr/share/icons/hicolor/256x256/apps/seif.png }
+  # Chrome и Chromium сразу находят программу, нажимать «Подключить» не нужно.
+  - { src: "${OUT}/by.seif.host.json", dst: /etc/opt/chrome/native-messaging-hosts/by.seif.host.json }
+  - { src: "${OUT}/by.seif.host.json", dst: /etc/chromium/native-messaging-hosts/by.seif.host.json }
+  - { src: "${OUT}/LICENSE", dst: /usr/share/doc/seif/copyright }
+  - { src: "${OUT}/THIRD-PARTY-NOTICES.txt", dst: /usr/share/doc/seif/THIRD-PARTY-NOTICES.txt }

@@ -6,6 +6,11 @@ export async function openEditor(params) {
 }
 
 export async function openSetup(section = '') {
-  await chrome.tabs.create({ url: chrome.runtime.getURL(`setup.html${section && `#${section}`}`) });
+  await chrome.tabs.create({ url: chrome.runtime.getURL(`setup.html${section && `#${section}-section`}`) });
+  window.close();
+}
+
+export async function openAbout() {
+  await chrome.tabs.create({ url: chrome.runtime.getURL('about.html') });
   window.close();
 }

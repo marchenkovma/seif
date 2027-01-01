@@ -1,4 +1,4 @@
-# Проверяет код и собирает файлы для Windows. По метке v* готовит черновик
+# Проверяет код и собирает файлы для Windows, Linux и macOS. По метке v* готовит черновик
 # выпуска: опубликовать его можно только вручную.
 name: build
 on:
@@ -34,6 +34,7 @@ jobs:
         run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
       - run: ./build.sh
       - run: ./package.sh
+      - run: ./build-linux.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unpacked
@@ -41,6 +42,51 @@ jobs:
             dist/release
             assets/seif.ico
           retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: extension, path: dist/chrome/extension, retention-days: 3 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: release-linux, path: dist/linux, retention-days: 3 }
+
+  linux:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, arch: amd64, kind: deb }
+          - { os: ubuntu-24.04-arm, arch: arm64, kind: deb }
+          - { os: ubuntu-24.04, arch: amd64, kind: rpm, image: "fedora:latest" }
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version: "1.26.x", check-latest: true }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: release-linux, path: dist/linux }
+      - run: CGO_ENABLED=0 go build -buildvcs=false -o window-test ./tests/window
+      - run: packaging/test-linux.sh dist/linux/*-${{ matrix.arch }}.${{ matrix.kind }} "$(cat VERSION)" ./window-test shots
+        shell: bash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: "screenshots-${{ matrix.kind }}-${{ matrix.arch }}", path: shots, retention-days: 7 }
+
+  mac:
+    needs: package
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version: "1.26.x", check-latest: true }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: extension, path: dist/chrome/extension }
+      - run: ./build-mac.sh
+      - run: packaging/test-mac.sh "$(cat VERSION)" shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: screenshots-mac, path: shots, retention-days: 7 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: release-mac, path: dist/mac/*.dmg, retention-days: 3 }
 
   installer:
     needs: package
@@ -61,19 +107,25 @@ jobs:
         run: installer\test.ps1 -Version $env:VERSION -Shots shots
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
-        with: { name: screenshots, path: shots, retention-days: 7 }
-      - name: Контрольные суммы
-        shell: bash
-        run: |
-          cd dist/release
-          rm -rf app
-          sha256sum -- *.exe *.zip | sed 's/ \*/  /' | tee SHA256SUMS.txt
+        with: { name: screenshots-windows, path: shots, retention-days: 7 }
+      - run: Remove-Item -Recurse dist\release\app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: release, path: dist/release, retention-days: 30 }
+        with: { name: release-windows, path: dist/release, retention-days: 3 }
+
+  release:
+    needs: [installer, linux, mac]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { pattern: release-*, merge-multiple: true, path: release }
+      - name: Контрольные суммы
+        run: cd release && sha256sum -- * | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: release, path: release, retention-days: 30 }
 
   draft:
     if: github.ref_type == 'tag'
-    needs: [test, installer]
+    needs: [test, release]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

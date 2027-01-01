@@ -25,7 +25,7 @@
     <button id="open" class="main">action.open</button>
     <p id="lock-status" role="status"></p>
     <div id="lock-foot">
-      <button class="settings link" type="button">settings.title</button>
+      <button class="about link" type="button">about.title</button>
       <select class="lang" aria-label="settings.language">{{LANGS}}</select>
     </div>
   </form>
@@ -34,47 +34,77 @@
 <main id="vault" hidden>
   <header>
     <input id="query" type="search" placeholder="list.search_hint" aria-label="list.search" autocomplete="off">
-    <button id="new" type="button">editor.new_title</button>
-    <button id="import" type="button">action.import</button>
-    <button id="close" type="button">action.close_vault</button>
-    <button class="settings" type="button">settings.title</button>
+    <button id="new" class="main" type="button">editor.new_title</button>
+    <button id="open-settings" class="square" type="button" aria-label="settings.title"><svg><use href="#i-settings"/></svg></button>
+    <button class="about square" type="button" aria-label="about.title"><svg><use href="#i-about"/></svg></button>
+    <button id="close" class="square" type="button" aria-label="action.close_vault"><svg><use href="#i-lock"/></svg></button>
   </header>
-  <section id="side">
-    <select id="folders" aria-label="field.folder" hidden></select>
-    <ul id="list"></ul>
-    <p id="count"></p>
-  </section>
-  <section id="detail">
-    <p id="empty">window.choose_or_create</p>
-    <form id="form" autocomplete="off" hidden>
-      <h2 id="heading"></h2>
-      <div id="copies" class="row">
-        <button id="copy-password" class="main" type="button">action.copy_password</button>
-        <button id="copy-username" type="button">action.copy_username</button>
+  <div id="body">
+    <nav id="folders" aria-label="folder.title" hidden></nav>
+    <section id="side">
+      <ul id="list"></ul>
+      <p id="count"></p>
+    </section>
+    <section id="detail">
+      <p id="empty">window.choose_or_create</p>
+      <article id="view" hidden>
+        <div id="view-head">
+          <div><h2 id="heading"></h2><p id="meta"></p></div>
+          <button id="edit" type="button">action.edit</button>
+        </div>
+        <div id="fields">
+          <div class="field">
+            <div><span>field.username</span><p id="view-username"></p></div>
+            <button id="copy-username" type="button" aria-label="action.copy_username">action.copy</button>
+          </div>
+          <div class="field">
+            <div><span>field.password</span><p id="view-password"></p></div>
+            <button id="peek" class="square" type="button" aria-label="action.show"><svg><use href="#i-eye"/></svg></button>
+            <button id="copy-password" class="main" type="button" aria-label="action.copy_password">action.copy</button>
+          </div>
+          <div class="field">
+            <div><span>field.url</span><p id="view-url"></p></div>
+            <button id="visit" type="button">action.open</button>
+          </div>
+        </div>
+        <div id="view-notes-box"><span>field.notes</span><p id="view-notes"></p></div>
+      </article>
+      <form id="form" autocomplete="off" hidden>
+        <h2 id="form-title"></h2>
+        <div class="pair">
+          <div><label for="title">field.title</label><input id="title"></div>
+          <div><label for="folder">field.folder</label><input id="folder" list="folder-names"><datalist id="folder-names"></datalist></div>
+        </div>
+        <label for="username">field.username</label>
+        <input id="username" autocomplete="off">
+        <label for="password">field.password</label>
+        <div class="row">
+          <input id="password" type="password" autocomplete="off">
+          <button id="show" class="square" type="button" aria-label="action.show"><svg><use href="#i-eye"/></svg></button>
+          <button id="generate" class="square" type="button" aria-label="action.generate"><svg><use href="#i-generate"/></svg></button>
+        </div>
+        <label for="url">field.website</label>
+        <input id="url">
+        <label for="notes">field.notes</label>
+        <textarea id="notes"></textarea>
+        <div class="row">
+          <button id="save" class="main" disabled>action.save</button>
+          <button id="cancel" type="button">action.cancel</button>
+          <button id="delete" class="danger" type="button">action.delete_entry</button>
+        </div>
+      </form>
+    </section>
+    <section id="welcome" hidden>
+      <div>
+        <h2>window.empty_title</h2>
+        <p>window.empty_info</p>
+        <div class="row">
+          <button class="import main" type="button"><b>action.import_passwords</b><span>import.sources</span></button>
+          <button id="first" type="button"><b>action.create_entry</b><span>window.create_info</span></button>
+        </div>
       </div>
-      <label for="title">field.title</label>
-      <input id="title">
-      <label for="username">field.username</label>
-      <input id="username" autocomplete="off">
-      <label for="password">field.password</label>
-      <div class="row">
-        <input id="password" type="password" autocomplete="off">
-        <button id="show" type="button">action.show</button>
-        <button id="generate" type="button">action.generate</button>
-      </div>
-      <label for="url">field.website</label>
-      <input id="url">
-      <label for="folder">field.folder</label>
-      <input id="folder" list="folder-names">
-      <datalist id="folder-names"></datalist>
-      <label for="notes">field.notes</label>
-      <textarea id="notes"></textarea>
-      <div class="row">
-        <button id="save" class="main" disabled>action.save</button>
-        <button id="delete" class="danger" type="button">action.delete</button>
-      </div>
-    </form>
-  </section>
+    </section>
+  </div>
   <footer><p id="status" role="status"></p></footer>
 </main>
 
@@ -94,14 +124,35 @@
   </form>
 </dialog>
 <dialog id="settings" aria-labelledby="settings-title">
-  <h2 id="settings-title">settings.title</h2>
-  <p class="row"><label for="settings-lang">settings.language</label> <select id="settings-lang" class="lang">{{LANGS}}</select></p>
-  <h3>about.title</h3>
+  <form method="dialog" class="dialog-head"><h2 id="settings-title">settings.title</h2><button>action.close</button></form>
+  <section>
+    <h3><label for="settings-lang">settings.language</label></h3>
+    <select id="settings-lang" class="lang">{{LANGS}}</select>
+  </section>
+  <section>
+    <h3>settings.passwords</h3>
+    <div class="offer"><p>settings.import_info</p><button class="import" type="button">action.import_run</button></div>
+  </section>
+  <section id="chrome"{{CHROME}}>
+    <h3>Google Chrome</h3>
+    <div class="offer"><p>settings.chrome_info</p><button id="connect" type="button">action.connect</button></div>
+    <p id="chrome-status" role="status"></p>
+  </section>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog" class="dialog-head"><h2 id="about-title">about.title</h2><button>action.close</button></form>
   <p><span>about.version</span> {{VERSION}}</p>
   <p>about.description</p>
   <p><span>about.source</span> <button id="site" class="link" type="button">github.com/marchenkovma/seif</button></p>
-  <form method="dialog"><button class="main">action.close</button></form>
 </dialog>
+<svg id="icons" aria-hidden="true">
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-generate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10"/><path d="M3 4v6h6"/><path d="M4 13a8 8 0 0 0 14 4l3-3"/><path d="M21 20v-6h-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+</svg>
 <script type="application/json" id="words">{{WORDS}}</script>
 <script>{{JS}}</script>
 </body>

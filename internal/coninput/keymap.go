@@ -66,6 +66,7 @@ var special = map[uint16]tea.KeyType{
 	0x21: tea.KeyPgUp,
 	0x22: tea.KeyPgDown,
 	0x2E: tea.KeyDelete,
+	0x70: tea.KeyF1,
 }
 
 // Клавиши-модификаторы и переключатели: сами по себе ничего не вводят.

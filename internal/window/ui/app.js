@@ -23,10 +23,18 @@ let creating = false; // базы ещё нет
 let items = [];
 let folder = null; // выбранная папка; null — все
 let current = null; // открытая запись; id пустой у новой
+let editing = false; // запись открыта для изменения
+let empty = false; // в базе нет ни одной записи
 let dirty = false;
 let discard = false; // предупреждение о несохранённом уже показано
 let armed = false; // «Удалить» нажато один раз
 let lists = 0;
+
+// icon меняет значок и подпись кнопки.
+function icon(button, name, label) {
+  button.querySelector('use').setAttribute('href', `#i-${name}`);
+  button.ariaLabel = button.title = label;
+}
 
 function say(text, error = false, id = 'status') {
   $(id).textContent = text;
@@ -64,10 +72,11 @@ async function showLock(message = '') {
   $('count').textContent = '';
   $('query').value = '';
   folder = null;
+  empty = false;
   drawFolders([]);
   $('import-form').reset();
   $('warnings').replaceChildren();
-  if ($('import-dialog').open) $('import-dialog').close();
+  for (const d of document.querySelectorAll('dialog[open]')) d.close();
   say('');
   $('unlock').reset();
   revealMaster(false);
@@ -85,8 +94,8 @@ async function showLock(message = '') {
 async function showVault() {
   $('lock').hidden = true;
   $('vault').hidden = false;
-  $('query').focus();
   await refresh();
+  $(empty ? 'first' : 'query').focus();
 }
 
 $('unlock').addEventListener('submit', (ev) => {
@@ -142,33 +151,60 @@ async function refresh() {
     li.append(b);
     return li;
   }));
+  empty = !(r.folders ?? []).length;
+  arrange();
   mark();
   const total = r.total ?? 0;
   $('count').textContent = !total
-    ? ($('query').value || folder !== null ? t('list.no_match') : t('window.empty'))
+    ? ($('query').value || folder !== null ? t('list.no_match') : '')
     : total > items.length ? t('list.shown_of', items.length, total) : t('list.count', total);
 }
 
-// drawFolders обновляет выбор папки. Возвращает false, если выбранной папки
+// arrange выбирает, что показать справа: приглашение в пустой базе,
+// запись, её изменение или подсказку.
+function arrange() {
+  const welcome = empty && !current;
+  $('welcome').hidden = !welcome;
+  $('side').hidden = $('detail').hidden = welcome;
+  $('view').hidden = !current || editing;
+  $('form').hidden = !editing;
+  $('empty').hidden = Boolean(current);
+}
+
+// drawFolders обновляет колонку папок. Возвращает false, если выбранной папки
 // больше нет: выбор сброшен, список нужно запросить заново.
 function drawFolders(list) {
   const named = list.filter((f) => f.name);
   const all = list.reduce((sum, f) => sum + f.count, 0);
-  $('folders').replaceChildren(
-    new Option(t('folder.all', all), '*'),
-    ...list.map((f) => new Option(`${f.name || t('folder.none')} (${f.count})`, `=${f.name}`)),
-  );
-  $('folder-names').replaceChildren(...named.map((f) => new Option(f.name)));
-  $('folders').hidden = !named.length;
   const found = folder === null || (named.length > 0 && list.some((f) => f.name === folder));
   if (!found) folder = null;
-  $('folders').value = folder === null ? '*' : `=${folder}`;
+  const focused = $('folders').contains(document.activeElement);
+  const button = (name, text, count) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-current', name === folder);
+    for (const part of [text, count]) {
+      const span = document.createElement('span');
+      span.textContent = part;
+      b.append(span);
+    }
+    b.addEventListener('click', () => {
+      folder = name;
+      refresh().catch(failed);
+    });
+    return b;
+  };
+  const title = document.createElement('p');
+  title.textContent = t('folder.title');
+  $('folders').replaceChildren(button(null, t('folder.everything'), all), title,
+    ...list.map((f) => button(f.name, f.name || t('folder.none'), f.count)));
+  $('folder-names').replaceChildren(...named.map((f) => new Option(f.name)));
+  $('folders').hidden = !named.length;
+  if (focused) $('folders').querySelector('[aria-current=true]').focus();
   return found;
 }
-$('folders').addEventListener('change', () => {
-  folder = $('folders').value === '*' ? null : $('folders').value.slice(1);
-  refresh().catch((e) => (e.locked ? showLock(e.message) : say(e.message, true)));
-});
+
+const failed = (e) => (e.locked ? showLock(e.message) : say(e.message, true));
 
 function mark() {
   for (const b of $('list').querySelectorAll('button')) {
@@ -179,7 +215,7 @@ function mark() {
 }
 
 $('query').addEventListener('input', () => {
-  refresh().catch((e) => (e.locked ? showLock(e.message) : say(e.message, true)));
+  refresh().catch(failed);
 });
 $('query').addEventListener('keydown', (ev) => {
   const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
@@ -209,40 +245,73 @@ function setDirty(on) {
   discard = false;
   $('save').disabled = !on;
   armed = false;
-  $('delete').textContent = t('action.delete');
+  $('delete').textContent = t('action.delete_entry');
 }
 
 function reveal(on) {
   $('password').type = on ? 'text' : 'password';
-  $('show').textContent = on ? t('action.hide') : t('action.show');
+  icon($('show'), on ? 'hide' : 'eye', on ? t('action.hide') : t('action.show'));
+}
+
+// peek показывает пароль открытой записи.
+let peeking = false;
+function peek(on) {
+  peeking = on;
+  const password = current?.password ?? '';
+  $('view-password').textContent = !password ? '—' : on ? password : '•'.repeat(12);
+  $('view-password').classList.toggle('code', on);
+  icon($('peek'), on ? 'hide' : 'eye', on ? t('action.hide') : t('action.show'));
 }
 
 function closeForm() {
   current = null;
+  editing = false;
   $('form').reset();
-  $('heading').textContent = '';
-  $('form').hidden = true;
-  $('empty').hidden = false;
+  for (const id of ['heading', 'meta', 'view-username', 'view-url', 'view-notes', 'form-title']) $(id).textContent = '';
   reveal(false);
+  peek(false);
   setDirty(false);
+  arrange();
+  mark();
+}
+
+// openView показывает запись. Изменить её можно только по кнопке.
+function openView(entry) {
+  closeForm();
+  current = entry;
+  $('heading').textContent = entry.title;
+  const day = new Date(entry.updated ?? 0);
+  const changed = day.getFullYear() > 1970 ? t('entry.updated', day.toLocaleDateString(document.documentElement.lang)) : '';
+  $('meta').textContent = [entry.folder, changed].filter(Boolean).join(' · ');
+  $('view-username').textContent = entry.username || '—';
+  $('copy-username').hidden = !entry.username;
+  $('copy-password').hidden = $('peek').hidden = !entry.password;
+  $('view-url').textContent = entry.url || '—';
+  // Что именно можно открыть, решает программа, здесь только вид кнопки.
+  $('visit').hidden = !entry.url || (/^[a-z][a-z0-9+.-]*:\/\//i.test(entry.url) && !/^https?:/i.test(entry.url));
+  $('view-notes').textContent = entry.notes ?? '';
+  $('view-notes-box').hidden = !entry.notes;
+  peek(false);
+  arrange();
   mark();
 }
 
 function openForm(entry) {
+  closeForm();
   current = entry;
+  editing = true;
   for (const f of FIELDS) $(f).value = entry[f] ?? '';
-  $('heading').textContent = entry.id ? entry.title : t('editor.new_title');
-  $('copies').hidden = $('delete').hidden = !entry.id;
-  $('form').hidden = false;
-  $('empty').hidden = true;
-  reveal(false);
-  setDirty(false);
+  $('form-title').textContent = entry.id ? t('editor.edit_title') : t('editor.new_title');
+  $('delete').hidden = !entry.id;
+  arrange();
   mark();
 }
 
+const get = async (id) => (await call({ op: 'get', entry: id })).data;
+
 async function select(id) {
   if (!mayLeave()) return;
-  openForm((await call({ op: 'get', entry: id })).data);
+  openView(await get(id));
   say('');
 }
 
@@ -251,14 +320,29 @@ async function copy(id, field) {
   say(field === 'password' ? t('clipboard.password_copied') : t('clipboard.username_copied'));
 }
 
-$('new').addEventListener('click', () => run(async () => {
+const create = () => run(async () => {
   if (!mayLeave()) return;
   openForm({ id: '', folder: folder ?? '' });
   say('');
   $('title').focus();
+});
+$('new').addEventListener('click', create);
+$('first').addEventListener('click', create);
+$('edit').addEventListener('click', () => run(async () => {
+  openForm(await get(current.id)); // запись могли изменить из браузера
+  say('');
+  $('title').focus();
+}));
+$('cancel').addEventListener('click', () => run(async () => {
+  if (!mayLeave()) return;
+  if (current.id) openView(await get(current.id));
+  else closeForm();
+  say('');
 }));
 $('copy-password').addEventListener('click', () => run(() => copy(current.id, 'password')));
 $('copy-username').addEventListener('click', () => run(() => copy(current.id, 'username')));
+$('peek').addEventListener('click', () => peek(!peeking));
+$('visit').addEventListener('click', () => run(() => ask(window.seifOpen(key, current.id))));
 $('show').addEventListener('click', () => reveal($('password').type === 'password'));
 $('form').addEventListener('input', () => setDirty(true));
 $('generate').addEventListener('click', () => run(async () => {
@@ -277,7 +361,8 @@ $('form').addEventListener('submit', (ev) => {
     const r = await call({ op: 'save', data });
     setDirty(false);
     await refresh();
-    openForm((await call({ op: 'get', entry: r.entry })).data);
+    openView(await get(r.entry));
+    $('edit').focus();
     say(t('editor.saved'));
   });
 });
@@ -297,12 +382,14 @@ $('delete').addEventListener('click', () => run(async () => {
 
 // ---------- импорт ----------
 
-$('import').addEventListener('click', () => {
+const openImport = () => {
+  if ($('settings').open) $('settings').close();
   $('import-form').reset();
   $('warnings').replaceChildren();
   say('', false, 'import-status');
   $('import-dialog').showModal();
-});
+};
+for (const b of document.querySelectorAll('button.import')) b.addEventListener('click', openImport);
 $('import-close').addEventListener('click', () => $('import-dialog').close());
 $('import-form').addEventListener('submit', (ev) => {
   ev.preventDefault();
@@ -330,7 +417,17 @@ $('import-form').addEventListener('submit', (ev) => {
 
 // ---------- настройки ----------
 
-for (const b of document.querySelectorAll('button.settings')) b.addEventListener('click', () => $('settings').showModal());
+// ask переводит отказ программы в обычную ошибку: оболочки передают её по-разному.
+const ask = (promise) => Promise.resolve(promise).catch((e) => { throw new Error(e?.message ?? e); });
+
+$('open-settings').addEventListener('click', () => {
+  say('', false, 'chrome-status');
+  $('settings').showModal();
+});
+for (const b of document.querySelectorAll('button.about')) b.addEventListener('click', () => $('about').showModal());
+$('connect').addEventListener('click', () => run(async () => {
+  say(t('chrome.connected', await ask(window.seifChrome(key))), false, 'chrome-status');
+}, 'chrome-status'));
 // Адрес задан в программе: страница может попросить открыть только его.
 $('site').addEventListener('click', () => window.seifSite(key));
 
@@ -342,7 +439,7 @@ for (const s of document.querySelectorAll('.lang')) {
     $('settings').close();
     run(async () => {
       if (!mayLeave()) return;
-      await window.seifLang(key, lang).catch((e) => { throw new Error(e?.message ?? e); });
+      await ask(window.seifLang(key, lang));
     }, $('vault').hidden ? 'lock-status' : 'status');
   });
 }

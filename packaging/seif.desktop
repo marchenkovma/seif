@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Seif
+Name[ru]=Сейф
+GenericName=Password manager
+GenericName[ru]=Менеджер паролей
+Comment=Offline password manager
+Comment[ru]=Пароли в одном зашифрованном файле, без сети
+Exec=/usr/lib/seif/seif-window
+Icon=seif
+Terminal=false
+Categories=Utility;Security;
+Keywords=password;vault;пароль;
+StartupWMClass=seif
