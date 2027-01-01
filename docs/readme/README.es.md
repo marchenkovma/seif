@@ -16,9 +16,9 @@ Un gestor de contraseñas sin red y sin nube.<br>Todas tus contraseñas están e
 
 <img src="../../docs/images/hero-en.png" width="860" alt="La ventana de Seif y la extensión de Chrome">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="Ver el vídeo (1 minuto, en ruso)"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo-en.webp" width="860" alt="Ver el vídeo (1 minuto, en inglés)"></a>
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video">Ver el vídeo (1 minuto, en ruso)</a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video">Ver el vídeo (1 minuto, en inglés)</a>
 
 </div>
 

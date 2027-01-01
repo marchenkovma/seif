@@ -16,9 +16,9 @@ Menedżer haseł bez sieci i bez chmury.<br>Wszystkie hasła są w jednym zaszyf
 
 <img src="../../docs/images/hero-en.png" width="860" alt="Okno Seif i rozszerzenie Chrome">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="Zobacz film (1 minuta, po rosyjsku)"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo-en.webp" width="860" alt="Zobacz film (1 minuta, po angielsku)"></a>
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video">Zobacz film (1 minuta, po rosyjsku)</a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video">Zobacz film (1 minuta, po angielsku)</a>
 
 </div>
 

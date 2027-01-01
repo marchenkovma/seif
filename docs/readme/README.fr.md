@@ -16,9 +16,9 @@ Un gestionnaire de mots de passe sans réseau ni cloud.<br>Tous vos mots de pass
 
 <img src="../../docs/images/hero-en.png" width="860" alt="La fenêtre de Seif et l’extension Chrome">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="Voir la vidéo (1 minute, en russe)"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo-en.webp" width="860" alt="Voir la vidéo (1 minute, en anglais)"></a>
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video">Voir la vidéo (1 minute, en russe)</a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video">Voir la vidéo (1 minute, en anglais)</a>
 
 </div>
 

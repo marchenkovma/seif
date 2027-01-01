@@ -16,9 +16,9 @@
 
 <img src="../../docs/images/hero-en.png" width="860" alt="Seif 窗口和 Chrome 扩展程序">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="观看演示视频（1 分钟，俄语）"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo-en.webp" width="860" alt="观看演示视频（1 分钟，英语）"></a>
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video">观看演示视频（1 分钟，俄语）</a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video">观看演示视频（1 分钟，英语）</a>
 
 </div>
 

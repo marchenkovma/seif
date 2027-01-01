@@ -16,9 +16,9 @@
 
 <img src="../../docs/images/hero-en.png" width="860" alt="Вікно Seif і розширення Chrome">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="Переглянути ролик (1 хвилина, російською)"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo-en.webp" width="860" alt="Переглянути ролик (1 хвилина, англійською)"></a>
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video">Переглянути ролик (1 хвилина, російською)</a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video">Переглянути ролик (1 хвилина, англійською)</a>
 
 </div>
 
