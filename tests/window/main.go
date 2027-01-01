@@ -28,8 +28,9 @@ func init() { runtime.LockOSThread() }
 // Каждый шаг выполняется на странице; report вызывает testStep.
 const script = `(async () => {
   if (window.testRunning || !document.getElementById('unlock') || document.getElementById('lock').hidden && document.getElementById('vault').hidden) return;
-  window.testRunning = true;
   const $ = (id) => document.getElementById(id);
+  if (!$('lock').hidden && !$('path').textContent) return; // страница ещё не знает, есть ли база
+  window.testRunning = true;
   const until = async (what, check) => { for (let i = 0; i < 300; i++) { if (check()) return; await new Promise((r) => setTimeout(r, 50)); } throw new Error('не дождались: ' + what); };
   try {
     if (document.documentElement.lang === 'ru') {
