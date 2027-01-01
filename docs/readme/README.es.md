@@ -10,7 +10,7 @@ Un gestor de contraseñas sin red y sin nube.<br>Todas tus contraseñas están e
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#descargar">Descargar</a> · <a href="#extensión-de-chrome">Extensión de Chrome</a> · <a href="#seguridad">Seguridad</a> · <a href="../guides/user/guide.en.md">Guía (en inglés)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#descargar">Descargar</a> · <a href="#extensión-de-chrome">Extensión de Chrome</a> · <a href="#seguridad">Seguridad</a> · <a href="../GUIDE.en.md">Guía (en inglés)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -46,7 +46,7 @@ La primera versión está en preparación. Los archivos aparecerán en la págin
 | **Linux** | `seif-…-linux-….deb`, `.rpm`, `.tar.gz` | para amd64 y arm64, necesita WebKitGTK |
 | **macOS** | `Seif-…-macos.dmg` | Apple Silicon e Intel |
 
-Los archivos aún no están firmados, por lo que Windows y macOS avisarán de un desarrollador desconocido. La [guía](../guides/user/guide.en.md#installation) explica qué hacer y cómo comprobar la suma de verificación.
+Los archivos aún no están firmados, por lo que Windows y macOS avisarán de un desarrollador desconocido. La [guía](../GUIDE.en.md#installation) explica qué hacer y cómo comprobar la suma de verificación.
 
 ## Extensión de Chrome
 
@@ -54,7 +54,7 @@ La extensión funciona a través del programa: la base y la clave se quedan en �
 
 1. Conecta Chrome: en Windows con una casilla del instalador y en Mac desde los ajustes. En Linux lo hace el paquete.
 2. Abre `chrome://extensions`, activa el modo de desarrollador y carga la extensión descomprimida.
-3. Elige la carpeta `extension`. La [guía](../guides/user/guide.en.md#chrome-extension) indica dónde está.
+3. Elige la carpeta `extension`. La [guía](../GUIDE.en.md#chrome-extension) indica dónde está.
 
 ## Consola
 
@@ -68,13 +68,13 @@ Para buscar, simplemente escribe. Enter copia la contraseña, Ctrl+B el usuario 
 - La base está cifrada con AES-256-GCM. Si cambia un solo byte del archivo, Seif se niega a abrirlo.
 - La base se bloquea tras 5 minutos de inactividad.
 
-Una contraseña maestra olvidada no se puede recuperar. La [guía](../guides/user/guide.en.md#what-seif-does-not-protect-from) enumera con franqueza de qué no protege Seif.
+Una contraseña maestra olvidada no se puede recuperar. La [guía](../GUIDE.en.md#what-seif-does-not-protect-from) enumera con franqueza de qué no protege Seif.
 
 ¿Has encontrado una vulnerabilidad? [Comunícala en privado](https://github.com/marchenkovma/seif/security/advisories/new).
 
 ## Desarrollo
 
-La compilación, las pruebas y las traducciones se describen en [docs/DEVELOPMENT.md](../DEVELOPMENT.md) (en ruso).
+La compilación, las pruebas y las traducciones se describen en la [guía para desarrolladores](../DEVELOPMENT.md) (en ruso).
 
 ## Licencia
 

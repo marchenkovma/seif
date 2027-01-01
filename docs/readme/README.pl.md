@@ -10,7 +10,7 @@ Menedżer haseł bez sieci i bez chmury.<br>Wszystkie hasła są w jednym zaszyf
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#pobierz">Pobierz</a> · <a href="#rozszerzenie-chrome">Rozszerzenie Chrome</a> · <a href="#bezpieczeństwo">Bezpieczeństwo</a> · <a href="../guides/user/guide.en.md">Przewodnik (ang.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#pobierz">Pobierz</a> · <a href="#rozszerzenie-chrome">Rozszerzenie Chrome</a> · <a href="#bezpieczeństwo">Bezpieczeństwo</a> · <a href="../GUIDE.en.md">Przewodnik (ang.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Polski</b> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -46,7 +46,7 @@ Pierwsze wydanie jest w przygotowaniu. Pliki pojawią się na stronie [Releases]
 | **Linux** | `seif-…-linux-….deb`, `.rpm`, `.tar.gz` | dla amd64 i arm64, wymaga WebKitGTK |
 | **macOS** | `Seif-…-macos.dmg` | Apple Silicon i Intel |
 
-Pliki nie są jeszcze podpisane, więc Windows i macOS ostrzegą przed nieznanym deweloperem. Co wtedy zrobić i jak sprawdzić sumę kontrolną, opisuje [przewodnik](../guides/user/guide.en.md#installation).
+Pliki nie są jeszcze podpisane, więc Windows i macOS ostrzegą przed nieznanym deweloperem. Co wtedy zrobić i jak sprawdzić sumę kontrolną, opisuje [przewodnik](../GUIDE.en.md#installation).
 
 ## Rozszerzenie Chrome
 
@@ -54,7 +54,7 @@ Rozszerzenie działa przez program: baza i klucz zostają w nim, a nie w przegl�
 
 1. Połącz Chrome: w Windows polem wyboru w instalatorze, na Macu w ustawieniach. W Linuksie robi to pakiet.
 2. Otwórz `chrome://extensions`, włącz tryb dewelopera i załaduj rozpakowane rozszerzenie.
-3. Wybierz folder `extension`. Gdzie się znajduje, podaje [przewodnik](../guides/user/guide.en.md#chrome-extension).
+3. Wybierz folder `extension`. Gdzie się znajduje, podaje [przewodnik](../GUIDE.en.md#chrome-extension).
 
 ## Konsola
 
@@ -68,13 +68,13 @@ Aby wyszukać, po prostu pisz. Enter kopiuje hasło, Ctrl+B login, a F1 pokazuje
 - Baza jest zaszyfrowana AES-256-GCM. Jeśli w pliku zmieni się choć jeden bajt, Seif odmówi jego otwarcia.
 - Po 5 minutach bezczynności baza się blokuje.
 
-Zapomnianego hasła głównego nie da się odzyskać. Przed czym Seif nie chroni, uczciwie wymienia [przewodnik](../guides/user/guide.en.md#what-seif-does-not-protect-from).
+Zapomnianego hasła głównego nie da się odzyskać. Przed czym Seif nie chroni, uczciwie wymienia [przewodnik](../GUIDE.en.md#what-seif-does-not-protect-from).
 
 Znasz lukę w zabezpieczeniach? [Zgłoś ją prywatnie](https://github.com/marchenkovma/seif/security/advisories/new).
 
 ## Rozwój
 
-Budowanie, testy i dodawanie tłumaczeń opisuje [docs/DEVELOPMENT.md](../DEVELOPMENT.md) (po rosyjsku).
+Budowanie, testy i dodawanie tłumaczeń opisuje [przewodnik dewelopera](../DEVELOPMENT.md) (po rosyjsku).
 
 ## Licencja
 

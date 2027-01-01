@@ -10,7 +10,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#скачать">Скачать</a> · <a href="#расширение-chrome">Расширение Chrome</a> · <a href="#защита">Защита</a> · <a href="docs/guides/user/guide.md">Руководство</a> · <a href="https://marchenkovma.github.io/seif/">marchenkovma.github.io/seif</a>
+<a href="#скачать">Скачать</a> · <a href="#расширение-chrome">Расширение Chrome</a> · <a href="#защита">Защита</a> · <a href="docs/GUIDE.md">Руководство</a> · <a href="https://marchenkovma.github.io/seif/">marchenkovma.github.io/seif</a>
 
 <sub><b>Русский</b> · <a href="docs/readme/README.en.md">English</a> · <a href="docs/readme/README.uk.md">Українська</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.pl.md">Polski</a> · <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/readme/README.zh-CN.md">简体中文</a> · <a href="docs/readme/README.ja.md">日本語</a></sub>
 
@@ -46,7 +46,7 @@
 | **Linux** | `seif-…-linux-….deb`, `.rpm`, `.tar.gz` | для amd64 и arm64, нужен WebKitGTK |
 | **macOS** | `Seif-…-macos.dmg` | Apple Silicon и Intel |
 
-Файлы пока не подписаны, поэтому Windows и macOS предупредят о неизвестном разработчике. Что с этим делать и как сверить контрольную сумму, написано в [руководстве](docs/guides/user/guide.md#установка).
+Файлы пока не подписаны, поэтому Windows и macOS предупредят о неизвестном разработчике. Что с этим делать и как сверить контрольную сумму, написано в [руководстве](docs/GUIDE.md#установка).
 
 ## Расширение Chrome
 
@@ -54,7 +54,7 @@
 
 1. Подключите Chrome: в Windows галочкой в установщике, на Mac кнопкой «Подключить» в «Настройках». В Linux это делает пакет.
 2. Откройте `chrome://extensions`, включите режим разработчика и нажмите «Загрузить распакованное расширение».
-3. Выберите папку `extension`. Где она лежит, написано в [руководстве](docs/guides/user/guide.md#расширение-chrome).
+3. Выберите папку `extension`. Где она лежит, написано в [руководстве](docs/GUIDE.md#расширение-chrome).
 
 ## Консоль
 
@@ -68,13 +68,13 @@
 - База зашифрована AES-256-GCM. Если в файле изменён хоть один байт, Сейф откажется его открывать.
 - После 5 минут бездействия база закрывается.
 
-Забытый мастер-пароль восстановить нельзя. От чего Сейф не защищает, честно перечислено в [руководстве](docs/guides/user/guide.md#от-чего-сейф-не-защищает).
+Забытый мастер-пароль восстановить нельзя. От чего Сейф не защищает, честно перечислено в [руководстве](docs/GUIDE.md#от-чего-сейф-не-защищает).
 
 Нашли уязвимость? [Сообщите о ней закрыто](https://github.com/marchenkovma/seif/security/advisories/new).
 
 ## Разработка
 
-Сборка, проверки и добавление переводов описаны в [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+Сборка, проверки и добавление переводов описаны в [руководстве разработчика](docs/DEVELOPMENT.md).
 
 ## Лицензия
 

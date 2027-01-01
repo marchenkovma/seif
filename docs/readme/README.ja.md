@@ -10,7 +10,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#ダウンロード">ダウンロード</a> · <a href="#chrome-拡張機能">Chrome 拡張機能</a> · <a href="#セキュリティ">セキュリティ</a> · <a href="../guides/user/guide.en.md">ガイド（英語）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#ダウンロード">ダウンロード</a> · <a href="#chrome-拡張機能">Chrome 拡張機能</a> · <a href="#セキュリティ">セキュリティ</a> · <a href="../GUIDE.en.md">ガイド（英語）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <b>日本語</b></sub>
 
@@ -46,7 +46,7 @@
 | **Linux** | `seif-…-linux-….deb`, `.rpm`, `.tar.gz` | amd64 と arm64 用、WebKitGTK が必要 |
 | **macOS** | `Seif-…-macos.dmg` | Apple Silicon と Intel |
 
-ファイルはまだ署名されていないため、Windows と macOS は開発元が不明だと警告します。対処方法とチェックサムの確認方法は[ガイド](../guides/user/guide.en.md#installation)をご覧ください。
+ファイルはまだ署名されていないため、Windows と macOS は開発元が不明だと警告します。対処方法とチェックサムの確認方法は[ガイド](../GUIDE.en.md#installation)をご覧ください。
 
 ## Chrome 拡張機能
 
@@ -54,7 +54,7 @@
 
 1. Chrome を接続します。Windows ではインストーラーのチェックボックス、Mac では設定から行います。Linux ではパッケージが自動で行います。
 2. `chrome://extensions` を開き、デベロッパーモードをオンにして、パッケージ化されていない拡張機能を読み込みます。
-3. `extension` フォルダーを選びます。場所は[ガイド](../guides/user/guide.en.md#chrome-extension)をご覧ください。
+3. `extension` フォルダーを選びます。場所は[ガイド](../GUIDE.en.md#chrome-extension)をご覧ください。
 
 ## コンソール
 
@@ -68,13 +68,13 @@
 - 保管庫は AES-256-GCM で暗号化されています。1 バイトでも変更されていると、Seif はファイルを開きません。
 - 5 分間操作がないと、保管庫はロックされます。
 
-忘れたマスターパスワードは復元できません。Seif が守れないものは[ガイド](../guides/user/guide.en.md#what-seif-does-not-protect-from)に正直に記載しています。
+忘れたマスターパスワードは復元できません。Seif が守れないものは[ガイド](../GUIDE.en.md#what-seif-does-not-protect-from)に正直に記載しています。
 
 脆弱性を見つけた場合は、[非公開でご報告ください](https://github.com/marchenkovma/seif/security/advisories/new)。
 
 ## 開発
 
-ビルド、テスト、翻訳の追加は [docs/DEVELOPMENT.md](../DEVELOPMENT.md)（ロシア語）で説明しています。
+ビルド、テスト、翻訳の追加は[開発者ガイド](../DEVELOPMENT.md)（ロシア語）で説明しています。
 
 ## ライセンス
 

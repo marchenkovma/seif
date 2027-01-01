@@ -10,7 +10,7 @@ Ein Passwortmanager ohne Netz und ohne Cloud.<br>Alle Passwörter liegen in eine
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#download">Download</a> · <a href="#chrome-erweiterung">Chrome-Erweiterung</a> · <a href="#sicherheit">Sicherheit</a> · <a href="../guides/user/guide.en.md">Anleitung (engl.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#download">Download</a> · <a href="#chrome-erweiterung">Chrome-Erweiterung</a> · <a href="#sicherheit">Sicherheit</a> · <a href="../GUIDE.en.md">Anleitung (engl.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -46,7 +46,7 @@ Die erste Version wird vorbereitet. Die Dateien erscheinen auf der Seite [Releas
 | **Linux** | `seif-…-linux-….deb`, `.rpm`, `.tar.gz` | für amd64 und arm64, benötigt WebKitGTK |
 | **macOS** | `Seif-…-macos.dmg` | Apple Silicon und Intel |
 
-Die Dateien sind noch nicht signiert, deshalb warnen Windows und macOS vor einem unbekannten Entwickler. Was dann zu tun ist und wie Sie die Prüfsumme vergleichen, steht in der [Anleitung](../guides/user/guide.en.md#installation).
+Die Dateien sind noch nicht signiert, deshalb warnen Windows und macOS vor einem unbekannten Entwickler. Was dann zu tun ist und wie Sie die Prüfsumme vergleichen, steht in der [Anleitung](../GUIDE.en.md#installation).
 
 ## Chrome-Erweiterung
 
@@ -54,7 +54,7 @@ Die Erweiterung arbeitet über das Programm: Datenbank und Schlüssel bleiben do
 
 1. Chrome verbinden: unter Windows per Häkchen im Installationsprogramm, auf dem Mac in den Einstellungen. Unter Linux erledigt das das Paket.
 2. `chrome://extensions` öffnen, den Entwicklermodus einschalten und die entpackte Erweiterung laden.
-3. Den Ordner `extension` auswählen. Wo er liegt, steht in der [Anleitung](../guides/user/guide.en.md#chrome-extension).
+3. Den Ordner `extension` auswählen. Wo er liegt, steht in der [Anleitung](../GUIDE.en.md#chrome-extension).
 
 ## Konsole
 
@@ -68,13 +68,13 @@ Zum Suchen einfach tippen. Enter kopiert das Passwort, Strg+B den Benutzernamen,
 - Die Datenbank ist mit AES-256-GCM verschlüsselt. Ist auch nur ein Byte verändert, öffnet Seif die Datei nicht.
 - Nach 5 Minuten ohne Aktivität wird die Datenbank gesperrt.
 
-Ein vergessenes Master-Passwort lässt sich nicht wiederherstellen. Wovor Seif nicht schützt, steht offen in der [Anleitung](../guides/user/guide.en.md#what-seif-does-not-protect-from).
+Ein vergessenes Master-Passwort lässt sich nicht wiederherstellen. Wovor Seif nicht schützt, steht offen in der [Anleitung](../GUIDE.en.md#what-seif-does-not-protect-from).
 
 Sicherheitslücke gefunden? [Bitte vertraulich melden](https://github.com/marchenkovma/seif/security/advisories/new).
 
 ## Entwicklung
 
-Bauen, Testen und neue Übersetzungen sind in [docs/DEVELOPMENT.md](../DEVELOPMENT.md) beschrieben (auf Russisch).
+Bauen, Testen und neue Übersetzungen sind in der [Entwickleranleitung](../DEVELOPMENT.md) beschrieben (auf Russisch).
 
 ## Lizenz
 

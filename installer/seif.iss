@@ -52,14 +52,14 @@ Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
 ConnectChrome=Connect to Google Chrome (for the Seif extension)
 MoveChrome=Connect Chrome to this copy of Seif. Now it uses %1
 ExtensionHelp=How to add the Chrome extension (opens the website)
-ExtensionURL={#Site}/blob/main/docs/guides/user/guide.en.md#chrome-extension
+ExtensionURL={#Site}/blob/main/docs/GUIDE.en.md#chrome-extension
 CloseSeif=Seif is running. Close its window and Google Chrome, then try again.
 VaultKept=Your passwords were not deleted. The vault is still in this folder:
 
 ru.ConnectChrome=Подключить к Google Chrome (для расширения Сейфа)
 ru.MoveChrome=Подключить Chrome к этой копии Сейфа. Сейчас он работает с %1
 ru.ExtensionHelp=Как добавить расширение Chrome (откроется сайт)
-ru.ExtensionURL={#Site}/blob/main/docs/guides/user/guide.md#расширение-chrome
+ru.ExtensionURL={#Site}/blob/main/docs/GUIDE.md#расширение-chrome
 ru.CloseSeif=Сейф запущен. Закройте его окно и Google Chrome, затем повторите.
 ru.VaultKept=Ваши пароли не удалены. База осталась в этой папке:
 

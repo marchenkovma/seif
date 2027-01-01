@@ -10,7 +10,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#下载">下载</a> · <a href="#chrome-扩展程序">Chrome 扩展程序</a> · <a href="#安全性">安全性</a> · <a href="../guides/user/guide.en.md">使用指南（英文）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#下载">下载</a> · <a href="#chrome-扩展程序">Chrome 扩展程序</a> · <a href="#安全性">安全性</a> · <a href="../GUIDE.en.md">使用指南（英文）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a></sub>
 
@@ -46,7 +46,7 @@
 | **Linux** | `seif-…-linux-….deb`, `.rpm`, `.tar.gz` | 支持 amd64 和 arm64，需要 WebKitGTK |
 | **macOS** | `Seif-…-macos.dmg` | Apple Silicon 和 Intel |
 
-文件尚未签名，因此 Windows 和 macOS 会提示开发者未知。如何处理以及如何核对校验和，请参阅[使用指南](../guides/user/guide.en.md#installation)。
+文件尚未签名，因此 Windows 和 macOS 会提示开发者未知。如何处理以及如何核对校验和，请参阅[使用指南](../GUIDE.en.md#installation)。
 
 ## Chrome 扩展程序
 
@@ -54,7 +54,7 @@
 
 1. 连接 Chrome：Windows 在安装程序中勾选，Mac 在设置中连接，Linux 由软件包自动完成。
 2. 打开 `chrome://extensions`，启用开发者模式，然后加载已解压的扩展程序。
-3. 选择 `extension` 文件夹。它的位置请参阅[使用指南](../guides/user/guide.en.md#chrome-extension)。
+3. 选择 `extension` 文件夹。它的位置请参阅[使用指南](../GUIDE.en.md#chrome-extension)。
 
 ## 命令行
 
@@ -68,13 +68,13 @@
 - 密码库使用 AES-256-GCM 加密。文件中只要有一个字节被改动，Seif 就会拒绝打开。
 - 5 分钟无操作后，密码库会自动锁定。
 
-忘记主密码后无法恢复。[使用指南](../guides/user/guide.en.md#what-seif-does-not-protect-from)如实列出了 Seif 不能防范的情况。
+忘记主密码后无法恢复。[使用指南](../GUIDE.en.md#what-seif-does-not-protect-from)如实列出了 Seif 不能防范的情况。
 
 发现漏洞？请[私下报告](https://github.com/marchenkovma/seif/security/advisories/new)。
 
 ## 开发
 
-构建、测试和添加翻译的方法见 [docs/DEVELOPMENT.md](../DEVELOPMENT.md)（俄语）。
+构建、测试和添加翻译的方法见[开发者指南](../DEVELOPMENT.md)（俄语）。
 
 ## 许可证
 

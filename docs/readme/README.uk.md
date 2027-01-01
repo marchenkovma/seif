@@ -10,7 +10,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#завантажити">Завантажити</a> · <a href="#розширення-chrome">Розширення Chrome</a> · <a href="#захист">Захист</a> · <a href="../guides/user/guide.en.md">Посібник (англ.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#завантажити">Завантажити</a> · <a href="#розширення-chrome">Розширення Chrome</a> · <a href="#захист">Захист</a> · <a href="../GUIDE.en.md">Посібник (англ.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <b>Українська</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -46,7 +46,7 @@
 | **Linux** | `seif-…-linux-….deb`, `.rpm`, `.tar.gz` | для amd64 та arm64, потрібен WebKitGTK |
 | **macOS** | `Seif-…-macos.dmg` | Apple Silicon та Intel |
 
-Файли поки не підписані, тому Windows і macOS попередять про невідомого розробника. Що з цим робити та як звірити контрольну суму, написано в [посібнику](../guides/user/guide.en.md#installation).
+Файли поки не підписані, тому Windows і macOS попередять про невідомого розробника. Що з цим робити та як звірити контрольну суму, написано в [посібнику](../GUIDE.en.md#installation).
 
 ## Розширення Chrome
 
@@ -54,7 +54,7 @@
 
 1. Підключіть Chrome: у Windows прапорцем в інсталяторі, на Mac кнопкою підключення в налаштуваннях. У Linux це робить пакет.
 2. Відкрийте `chrome://extensions`, увімкніть режим розробника й завантажте розпаковане розширення.
-3. Виберіть папку `extension`. Де вона лежить, написано в [посібнику](../guides/user/guide.en.md#chrome-extension).
+3. Виберіть папку `extension`. Де вона лежить, написано в [посібнику](../GUIDE.en.md#chrome-extension).
 
 ## Консоль
 
@@ -68,13 +68,13 @@
 - База зашифрована AES-256-GCM. Якщо у файлі змінено хоч один байт, Seif відмовиться його відкривати.
 - Після 5 хвилин бездіяльності база закривається.
 
-Забутий майстер-пароль відновити неможливо. Від чого Seif не захищає, чесно перелічено в [посібнику](../guides/user/guide.en.md#what-seif-does-not-protect-from).
+Забутий майстер-пароль відновити неможливо. Від чого Seif не захищає, чесно перелічено в [посібнику](../GUIDE.en.md#what-seif-does-not-protect-from).
 
 Знайшли вразливість? [Повідомте про неї приватно](https://github.com/marchenkovma/seif/security/advisories/new).
 
 ## Розробка
 
-Збирання, перевірки й додавання перекладів описано в [docs/DEVELOPMENT.md](../DEVELOPMENT.md) (російською).
+Збирання, перевірки й додавання перекладів описано в [посібнику розробника](../DEVELOPMENT.md) (російською).
 
 ## Ліцензія
 

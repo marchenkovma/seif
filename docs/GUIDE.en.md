@@ -1,6 +1,6 @@
 # Seif guide
 
-[About Seif](../../readme/README.en.md) · [Русский](guide.md)
+[About Seif](readme/README.en.md) · [Русский](GUIDE.md)
 
 ## Installation
 
@@ -93,7 +93,7 @@ Delete the CSV afterwards: the passwords in it are not encrypted.
 ## How it is protected
 
 - The key is derived from the master password with Argon2id: 256 MiB of memory, 3 passes, 4 threads.
-- The file is encrypted with AES-256-GCM. If even one byte is changed, Seif refuses to open it. The format is described in [`internal/vault/vault.go`](../../../internal/vault/vault.go).
+- The file is encrypted with AES-256-GCM. If even one byte is changed, Seif refuses to open it. The format is described in [`internal/vault/vault.go`](../internal/vault/vault.go).
 - Every save replaces the file atomically and keeps the previous version in `notes.dat.bak`.
 - The vault locks after 5 minutes of inactivity. A copied password is cleared from the clipboard after 20 seconds and, on Windows, is kept out of the Win+V history.
 
