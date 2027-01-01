@@ -17,11 +17,8 @@
 ## Что подготовить в проекте
 
 - [ ] **Политика конфиденциальности** на открытой странице. Она [обязательна](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), даже если пароли обрабатываются только на компьютере пользователя.
-- [ ] **Картинки** ([требования](https://developer.chrome.com/docs/webstore/images)):
-  - значок 128×128, сам рисунок 96×96 с прозрачными полями: `assets/seif-store.png`, в архив он уже вложен;
-  - от одного до пяти снимков 1280×800 или 640×400;
-  - малая плитка 440×280, по желанию большая 1400×560.
-- [ ] **Описание** на русском и английском. В первых строках напишите, что нужна программа Сейф, и дайте ссылку на неё.
+- [x] **Картинки** ([требования](https://developer.chrome.com/docs/webstore/images)) лежат в `docs/store`, их снимает `tests/demo/run.sh`. Значок магазина — `assets/seif-store.png`.
+- [x] **Описание** на английском и русском: [ниже](#готовые-тексты-для-вкладки-store-listing).
 - [x] **Архив** готовит `./build-store.sh`: `dist/seif-store-<версия>.zip`. Папка из `dist/release` для магазина не подходит: там `manifest.json` лежит не в корне и есть поле `key`.
 
 ## Публикация по шагам
@@ -38,6 +35,66 @@
 6. Нажмите **Submit for Review**. Можно выбрать отложенную публикацию: после проверки есть [30 дней](https://developer.chrome.com/docs/webstore/publish/), чтобы опубликовать расширение вручную.
 
 Для обновления увеличьте `VERSION`, загрузите новый архив на вкладке **Package** и снова отправьте на проверку.
+
+### Готовые тексты для вкладки Store Listing
+
+Категория — «Конфиденциальность и безопасность». Сайт — `https://marchenkovma.github.io/seif/`, поддержка — `https://github.com/marchenkovma/seif/issues`. Название и краткое описание магазин берёт из архива.
+
+**English**
+
+```text
+Seif is an offline password manager. Your passwords are kept in one encrypted file on your own computer, and this extension fills them in on websites.
+
+IMPORTANT: the extension works only together with the free Seif app for Windows, Linux or macOS. Install it first: https://github.com/marchenkovma/seif
+
+WHAT IT DOES
+• Fills in the username and password when you click a button or press Ctrl+Shift+Y (Command+Shift+Y on Mac)
+• Offers an entry only when the site address matches exactly, which helps against look-alike sites
+• Makes up strong passwords and saves new entries
+• Finds entries by title, username, address or folder
+• Copies a username or password and clears the clipboard after 20 seconds
+• Can answer the browser's own sign-in prompt (HTTP Basic) on sites where you turn this on
+• Imports passwords from Chrome, KeePassXC or a CSV table
+
+HOW YOUR PASSWORDS ARE PROTECTED
+• The vault is encrypted with AES-256-GCM, the key is derived from your master password with Argon2id
+• The vault is opened by the Seif app, the extension does not store it in the browser
+• No account, no cloud, no ads, no analytics
+• Nothing is filled in until you ask
+• Open source, MIT license
+
+There is no way to recover a forgotten master password. Keep a backup copy of your vault file.
+
+Available in 10 languages: English, Russian, Ukrainian, German, Spanish, French, Polish, Brazilian Portuguese, Simplified Chinese and Japanese.
+```
+
+**Русский**
+
+```text
+Сейф — менеджер паролей без сети. Пароли хранятся в одном зашифрованном файле на вашем компьютере, а расширение подставляет их на сайтах.
+
+ВАЖНО: расширение работает только вместе с бесплатной программой Сейф для Windows, Linux или macOS. Сначала установите её: https://github.com/marchenkovma/seif
+
+ЧТО УМЕЕТ
+• Подставляет логин и пароль по кнопке или Ctrl+Shift+Y (Command+Shift+Y на Mac)
+• Предлагает запись, только если адрес сайта совпал полностью: это помогает не попасться на поддельный сайт
+• Придумывает надёжные пароли и сохраняет новые записи
+• Ищет по названию, логину, адресу и папке
+• Копирует логин или пароль и очищает буфер обмена через 20 секунд
+• Может отвечать на окошко входа самого браузера (HTTP Basic) на сайтах, где вы это включите
+• Переносит пароли из Chrome, KeePassXC и таблиц CSV
+
+КАК ЗАЩИЩЕНЫ ПАРОЛИ
+• База зашифрована AES-256-GCM, ключ получается из мастер-пароля через Argon2id
+• Базу открывает программа Сейф, в браузере расширение её не хранит
+• Нет учётной записи, облака, рекламы и сбора статистики
+• Ничего не подставляется, пока вы не попросите
+• Открытый исходный код, лицензия MIT
+
+Забытый мастер-пароль восстановить нельзя. Храните резервную копию файла базы.
+
+Интерфейс на 10 языках: русский, английский, украинский, немецкий, испанский, французский, польский, португальский (Бразилия), китайский (упрощённый) и японский.
+```
 
 ### Готовые тексты для вкладки Privacy
 
