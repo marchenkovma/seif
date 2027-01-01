@@ -65,6 +65,11 @@ th, td { padding: 12px 40px 12px 0; text-align: left; vertical-align: top; borde
 th { font-weight: 650; }
 td { color: var(--dim); }
 
+.text { max-width: 46em; margin: auto; padding: clamp(40px, 6vw, 80px) var(--pad); }
+.text h1 { font-size: clamp(32px, 4vw, 48px); }
+.text h2 { margin-top: 40px; font-size: 24px; }
+.text p { margin-top: 14px; }
+
 footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; max-width: 1360px; margin: auto; padding: 32px var(--pad); font-size: 16px; }
 footer p:last-child { display: flex; flex-wrap: wrap; gap: 6px 26px; }
 

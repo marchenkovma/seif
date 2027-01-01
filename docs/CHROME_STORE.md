@@ -16,7 +16,7 @@
 
 ## Что подготовить в проекте
 
-- [ ] **Политика конфиденциальности** на открытой странице. Она [обязательна](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), даже если пароли обрабатываются только на компьютере пользователя.
+- [x] **Политика конфиденциальности:** `https://marchenkovma.github.io/seif/en/privacy.html`, исходник в `site/`. Меняете, какие данные обрабатывает Сейф, — исправьте и её.
 - [x] **Картинки** ([требования](https://developer.chrome.com/docs/webstore/images)) лежат в `docs/store`, их снимает `tests/demo/run.sh`. Значок магазина — `assets/seif-store.png`.
 - [x] **Описание** на английском и русском: [ниже](#готовые-тексты-для-вкладки-store-listing).
 - [x] **Архив** готовит `./build-store.sh`: `dist/seif-store-<версия>.zip`. Папка из `dist/release` для магазина не подходит: там `manifest.json` лежит не в корне и есть поле `key`.
@@ -102,18 +102,22 @@ Available in 10 languages: English, Russian, Ukrainian, German, Spanish, French,
 
 **Single purpose**
 
-> Fills in sign-in forms with passwords from the user's local Seif password vault.
+> Password manager: stores, finds and fills in the user's sign-in details from the local vault of the Seif desktop app.
 
-| Разрешение | Объяснение |
+**Обоснования разрешений**
+
+| Поле | Текст |
 |---|---|
-| `nativeMessaging` | The vault is stored and decrypted by the Seif desktop program. The extension asks it for entries. |
-| `activeTab` | Reads the address of the current tab and fills in its sign-in form after the user clicks a button or presses the shortcut. |
-| `scripting` | Puts the chosen username and password into the form on the current tab. |
-| `webRequest`, `webRequestAuthProvider` | Answers HTTP Basic sign-in prompts on sites where the user has turned this on. |
-| Host permission `https://seif.invalid/*` | A placeholder for a site that does not exist. Chrome requires a host permission to register the sign-in listener. |
-| Optional host permissions | Requested one site at a time, when the user turns on automatic HTTP Basic sign-in for that site. |
+| `activeTab` | Used only after the user opens the popup or presses the keyboard shortcut. Gives the address of the current tab, to find the matching vault entry, and access to fill in the sign-in form on that tab. |
+| `scripting` | Runs a small function bundled with the extension on the current tab, at the user's request, to put the chosen username and password into the sign-in form. It also checks whether the page answered with HTTP status 401, to offer automatic sign-in. No remote code is used. |
+| `nativeMessaging` | The vault is stored and decrypted by the Seif desktop app on the user's computer. The extension asks the app for entries, saves changes and generates passwords through native messaging. It does not work without the app. |
+| `webRequest` | Used only for the onAuthRequired event, to detect that a site is asking for HTTP Basic or Digest sign-in, and for the completed/error events of the same request, to close the sign-in window. Works only on sites where the user has turned on automatic sign-in. Traffic is not read, logged or changed. |
+| `webRequestAuthProvider` | Lets the extension answer the browser's HTTP Basic or Digest sign-in prompt with the username and password from the vault, only on sites where the user has turned this on. |
+| Доступ к хостам | The only required host is https://seif.invalid/*, a reserved address that can never exist. Chrome needs at least one host permission to register the sign-in listener when the service worker starts. Access to real sites is optional: it is requested at runtime for one site at a time (protocol, host and port), when the user clicks the button that turns on automatic HTTP sign-in for that site, and can be withdrawn in the settings. |
 
-**Данные.** Отметьте **Authentication information**: расширение обрабатывает логины и пароли. В политике напишите, что они не покидают компьютер и никому не передаются, кроме сайта, на который входит пользователь.
+**Удалённый код** — не используется.
+
+**Данные.** Отметьте только **«Данные для аутентификации»** и все три подтверждения внизу.
 
 ## Если магазин дал другой идентификатор
 
