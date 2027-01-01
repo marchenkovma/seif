@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"sync/atomic"
 )
@@ -70,8 +71,37 @@ func Match(tag string) string {
 	return "en"
 }
 
-// Detect возвращает язык из SEIF_LANG, а если он не задан, язык системы.
-func Detect() string {
+// choiceFile хранит код языка, который пользователь выбрал в окне.
+const choiceFile = "language"
+
+// Save запоминает выбранный язык в папке dir.
+func Save(dir, code string) error {
+	if !known(code) {
+		return fmt.Errorf("unknown language %q", code)
+	}
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, choiceFile), []byte(code+"\n"), 0o600)
+}
+
+func known(code string) bool {
+	for _, l := range Languages {
+		if l.Code == code {
+			return true
+		}
+	}
+	return false
+}
+
+// Detect возвращает язык, выбранный в окне (его хранит папка dir), затем
+// из SEIF_LANG, затем язык системы. Выбор в окне главнее переменной, иначе
+// при заданной SEIF_LANG он забывался бы после перезапуска.
+func Detect(dir string) string {
+	raw, _ := os.ReadFile(filepath.Join(dir, choiceFile))
+	if code := strings.TrimSpace(string(raw)); known(code) {
+		return code
+	}
 	for _, tag := range []string{os.Getenv("SEIF_LANG"), system()} {
 		if l := Match(tag); l != "" {
 			return l

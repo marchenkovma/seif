@@ -6,6 +6,7 @@ import (
 	_ "embed"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"strings"
 
 	"seif/internal/i18n"
@@ -27,10 +28,18 @@ var (
 // другая страница, если окно вдруг её откроет, доступа к базе не получит.
 func Page(version, key string) string {
 	words, _ := json.Marshal(i18n.Catalog(i18n.Lang())) // <, > и & экранируются
+	var langs strings.Builder
+	for _, l := range i18n.Languages {
+		selected := ""
+		if l.Code == i18n.Lang() {
+			selected = " selected"
+		}
+		fmt.Fprintf(&langs, `<option value="%s" lang="%[1]s"%s>%s</option>`, l.Code, selected, l.Name)
+	}
 	js := i18n.Script + js
 	policy := "default-src 'none'; form-action 'none'; base-uri 'none'; style-src " + hash(css) + "; script-src " + hash(js)
 	return strings.NewReplacer("{{CSP}}", policy, "{{CSS}}", css, "{{JS}}", js, "{{VERSION}}", version, "{{KEY}}", key,
-		"{{LANG}}", i18n.Lang(), "{{WORDS}}", string(words)).Replace(html)
+		"{{LANG}}", i18n.Lang(), "{{LANGS}}", langs.String(), "{{WORDS}}", string(words)).Replace(html)
 }
 
 func hash(text string) string {

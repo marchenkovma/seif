@@ -6,7 +6,7 @@ A small offline password manager. All passwords are kept in one encrypted file, 
 
 - **Window** for Windows, **console program** for Windows, Linux and macOS, and a **Chrome extension** that fills in sign-in forms. All of them work with the same file at the same time.
 - Import from Google Chrome, KeePassXC and any CSV table.
-- Interface in English, Русский, Українська, Deutsch, Español, Français, Polski, Português, 简体中文 and 日本語. The language follows the system; `-lang de` overrides it.
+- Interface in English, Русский, Українська, Deutsch, Español, Français, Polski, Português, 简体中文 and 日本語. The language follows the system. You can choose another one in the window, on the unlock screen or in “About”. The console program uses the same choice, `-lang de` overrides it for one run. The extension follows the language of Chrome.
 
 > Seif has not been audited by independent security experts. Keep a copy of your vault, and decide for yourself whether that is acceptable for your passwords.
 

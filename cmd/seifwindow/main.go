@@ -56,7 +56,8 @@ func wide(s string) *uint16 {
 func init() { runtime.LockOSThread() }
 
 func main() {
-	i18n.Use(i18n.Detect())
+	settings := filepath.Dir(vault.DefaultPath())
+	i18n.Use(i18n.Detect(settings))
 	path := flag.String("f", vault.DefaultPath(), i18n.T("Файл базы"))
 	lang := flag.String("lang", "", i18n.T("язык: en, ru, de и другие"))
 	flag.Parse()
@@ -109,6 +110,23 @@ func main() {
 		if k == key {
 			_ = windows.ShellExecute(0, wide("open"), wide(site), nil, nil, windows.SW_SHOWNORMAL)
 		}
+	}); err != nil {
+		log.Fatal(err)
+	}
+	if err := w.Bind("seifLang", func(k, code string) error {
+		if k != key {
+			return nil
+		}
+		if err := i18n.Save(settings, code); err != nil {
+			return err
+		}
+		i18n.Use(code)
+		// Страница собирается заново, база при этом остаётся открытой.
+		w.Dispatch(func() {
+			w.SetTitle(i18n.T("Сейф"))
+			w.SetHtml(window.Page(version, key))
+		})
+		return nil
 	}); err != nil {
 		log.Fatal(err)
 	}

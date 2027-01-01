@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -23,7 +24,7 @@ import (
 var version = "dev"
 
 func main() {
-	i18n.Use(i18n.Detect())
+	i18n.Use(i18n.Detect(filepath.Dir(vault.DefaultPath())))
 	// Chrome запускает программу с адресом расширения в первом аргументе.
 	if len(os.Args) > 1 && strings.HasPrefix(os.Args[1], "chrome-extension://") {
 		if err := nativehost.Run(os.Args[1], vault.DefaultPath(), os.Stdin, os.Stdout); err != nil {

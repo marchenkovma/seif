@@ -247,5 +247,6 @@
  "файл пустой": "the file is empty",
  "через сколько очищать буфер обмена (не меньше 5s)": "when to clear the clipboard (at least 5s)",
  "эту запись тем временем изменили в другом окне. Откройте её заново": "this entry was changed in another window in the meantime. Open it again",
+ "Язык": "Language",
  "язык: en, ru, de и другие": "language: en, ru, de and others"
 }

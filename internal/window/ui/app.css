@@ -57,7 +57,9 @@ footer { grid-column: 1 / -1; min-height: 34px; padding: 7px 16px; border-top: 1
 dialog { width: min(560px, 92vw); padding: 20px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
 #about[open] { display: grid; gap: 12px; justify-items: start; }
-#unlock .link { justify-self: center; }
+#lock-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+select.lang { width: auto; }
+#about .row { align-items: center; }
 #import-form { display: grid; gap: 10px; }
 #warnings { max-height: 180px; margin: 0; padding-left: 18px; overflow-y: auto; color: var(--dim); }
 #warnings:empty { display: none; }

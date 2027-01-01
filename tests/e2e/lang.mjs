@@ -2,14 +2,14 @@
 import { createRequire } from 'module'; import fs from 'fs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
 const S = import.meta.dirname; let fails = 0; const ok = (n, c, x = '') => { if (!c) fails++; console.log(`l ${c ? 'ok  ' : 'FAIL'} ${n} ${x}`); };
-const russian = (p) => p.evaluate(() => { const s = [document.title]; const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (!/SCRIPT|STYLE/.test(w.currentNode.parentNode.nodeName)) s.push(w.currentNode.data); for (const e of document.querySelectorAll('[placeholder],[aria-label]')) s.push(e.getAttribute('placeholder') ?? '', e.getAttribute('aria-label') ?? ''); return s.filter((x) => /[а-яё]/i.test(x)).join('|'); });
+const russian = (p) => p.evaluate(() => { const s = [document.title]; const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (!/SCRIPT|STYLE|OPTION/.test(w.currentNode.parentNode.nodeName)) s.push(w.currentNode.data); for (const e of document.querySelectorAll('[placeholder],[aria-label]')) s.push(e.getAttribute('placeholder') ?? '', e.getAttribute('aria-label') ?? ''); return s.filter((x) => /[а-яё]/i.test(x)).join('|'); });
 const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
 try {
   const b = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] });
   for (const l of ['en', 'de', 'pt-BR', 'ja']) {
     const p = await b.newPage({ viewport: { width: 720, height: 520 } });
-    await p.exposeFunction('seifCall', (k, r) => { const a = { status: { path: '/x/notes.dat', unlocked: true }, unlock: { unlocked: true }, list: { unlocked: true, total: 1, items: [{ id: '1', title: 'Mail', username: 'dev', folder: 'Work' }], folders: [{ name: 'Work', count: 1 }] }, get: { unlocked: true, data: { id: '1', title: 'Mail', username: 'dev', password: 'x', url: '', folder: 'Work', notes: '' } } }[r.op] ?? { unlocked: true }; p.evaluate(([i, x]) => window.seifAnswer(i, x), [r.id, a]); });
-    await p.setContent(fs.readFileSync(`${S}/page-${l}.html`, 'utf8')); await p.waitForSelector('#lock:visible'); ok(`${l} lock`, !await russian(p), await russian(p)); ok(`${l} lang`, await p.evaluate(() => document.documentElement.lang) === l);
+    let open = false; await p.exposeFunction('seifCall', (k, r) => { open ||= r.op === 'unlock'; const a = { status: { path: '/x/notes.dat', unlocked: open }, unlock: { unlocked: true }, list: { unlocked: true, total: 1, items: [{ id: '1', title: 'Mail', username: 'dev', folder: 'Work' }], folders: [{ name: 'Work', count: 1 }] }, get: { unlocked: true, data: { id: '1', title: 'Mail', username: 'dev', password: 'x', url: '', folder: 'Work', notes: '' } } }[r.op] ?? { unlocked: true }; p.evaluate(([i, x]) => window.seifAnswer(i, x), [r.id, a]); });
+    await p.setContent(fs.readFileSync(`${S}/page-${l}.html`, 'utf8')); await p.waitForSelector('#lock:visible'); ok(`${l} lock`, !await russian(p), await russian(p)); ok(`${l} lang`, await p.evaluate(() => document.documentElement.lang) === l); await p.screenshot({ path: `${S}/lock-${l}.png` });
     await p.fill('#pw1', 'x'); await p.press('#pw1', 'Enter'); await p.click('#list button'); await p.waitForSelector('#form:visible'); ok(`${l} vault`, !await russian(p), await russian(p)); ok(`${l} fits`, !await wide(p)); await p.screenshot({ path: `${S}/lang-${l}.png` }); await p.close();
   }
   await b.close();

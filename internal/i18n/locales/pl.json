@@ -247,5 +247,6 @@
  "файл пустой": "plik jest pusty",
  "через сколько очищать буфер обмена (не меньше 5s)": "po jakim czasie czyścić schowek (co najmniej 5s)",
  "эту запись тем временем изменили в другом окне. Откройте её заново": "ten wpis zmieniono w międzyczasie w innym oknie. Otwórz go ponownie",
+ "Язык": "Język",
  "язык: en, ru, de и другие": "język: en, pl, de i inne"
 }

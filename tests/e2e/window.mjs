@@ -8,7 +8,7 @@ const start = () => { const p = spawn(S + '/app4/seif', ['chrome-extension://bao
 const main = start(), other = start(); let oid = 0; const o = (r) => other.call({ ...r, id: ++oid });
 const b = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] });
 const p = await b.newPage({ viewport: { width: 980, height: 640 } }); p.setDefaultTimeout(12000); const errs = [], net = [];
-p.on('pageerror', e => errs.push(e.message)); p.on('console', c => c.type() === 'error' && errs.push(c.text())); p.on('request', r => net.push(r.url()));
+p.on('pageerror', e => errs.push(e.message)); p.on('console', c => c.type() === 'error' && errs.push(c.text())); p.on('request', r => r.url() !== 'about:blank' && net.push(r.url()));
 await p.exposeFunction('seifSite', (k) => { site.push(k); }); const site = []; let badKey = 0; await p.exposeFunction('seifCall', (k, r) => { if (k !== 'test-key') { badKey++; return; } main.call(r).then((a) => p.evaluate(([i, x]) => window.seifAnswer(i, x), [r.id, a])); });
 const has = (sel, re) => p.waitForFunction(([s, r]) => new RegExp(r).test(document.querySelector(s)?.textContent ?? ''), [sel, re]).then(() => true, async () => { console.log('  was:', await p.textContent(sel)); return false; });
 try {
@@ -36,6 +36,14 @@ try {
   await p.selectOption('#folders', '=Root'); ok('folder filter', await has('#count', 'Записей: 1')); await p.click('#new'); ok('new entry gets folder', await p.inputValue('#folder') === 'Root'); ok('datalist', await p.locator('#folder-names option').count() === 1);
   await p.click('#list button >> nth=0'); await has('#heading', 'Wi-Fi'); await p.fill('#folder', 'Дом'); await p.click('#save'); ok('vanished folder resets filter', await has('#count', 'Записей: 3') && (await opts()).includes('Дом (1)'));
   await p.click('header .about'); ok('about', (await p.textContent('#about')).includes('Версия 1.2.3')); await p.click('#site'); ok('site opens by program', site.join() === 'test-key'); await p.screenshot({ path: S + '/about.png' }); await p.click('#about .main'); ok('keys ok', badKey === 0);
+  // Смена языка: программа загружает страницу заново, база остаётся открытой.
+  const langs = []; await p.exposeFunction('seifLang', (k, l) => { langs.push(k + ':' + l); });
+  const load = async (f) => { await p.goto('about:blank'); await p.setContent(fs.readFileSync(S + f, 'utf8')); };
+  await p.click('#list button >> nth=0'); await p.waitForSelector('#form:visible'); await p.fill('#notes', 'черновик');
+  await p.click('header .about'); await p.selectOption('#about-lang', 'en'); ok('language keeps unsaved', await has('#status', 'несохранённые') && !langs.length && await p.inputValue('#notes') === 'черновик' && await p.inputValue('#about-lang') === 'ru');
+  await p.click('header .about'); await p.selectOption('#about-lang', 'en'); await p.waitForTimeout(200); ok('language sent', langs.join() === 'test-key:en', langs.join());
+  await load('/page-en.html'); ok('still open in English', await has('#count', '3') && await p.textContent('#new') === 'New entry' && !await p.isVisible('#lock')); ok('English selected', await p.inputValue('#about-lang') === 'en');
+  await load('/page.html'); await has('#count', 'Записей: 3');
   await p.click('#close'); ok('closed', await has('#lock-status', 'База закрыта')); await p.screenshot({ path: S + '/window-lock.png' });
   main.p.stdin.end(); await new Promise(r => main.p.on('exit', r)); ok('clipboard cleared on exit', fs.readFileSync(clipf, 'utf8') === '');
 } catch (e) { ok('no exception', false, e.message); }

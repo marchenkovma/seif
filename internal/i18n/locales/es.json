@@ -247,5 +247,6 @@
  "файл пустой": "el archivo está vacío",
  "через сколько очищать буфер обмена (не меньше 5s)": "cuándo borrar el portapapeles (mínimo 5s)",
  "эту запись тем временем изменили в другом окне. Откройте её заново": "esta entrada se modificó mientras tanto en otra ventana. Ábrala de nuevo",
+ "Язык": "Idioma",
  "язык: en, ru, de и другие": "idioma: en, es, de y otros"
 }

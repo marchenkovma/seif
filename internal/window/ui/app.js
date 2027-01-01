@@ -1,7 +1,8 @@
 'use strict';
 // Запрос к программе: seifCall создаёт Go, ответ приходит в seifAnswer.
 const waiting = new Map();
-let calls = 0;
+// После смены языка страница новая: старые ответы не должны совпасть с её запросами.
+let calls = Date.now();
 const key = document.querySelector('meta[name=seif-key]').content;
 window.seifAnswer = (id, r) => { waiting.get(id)?.(r); waiting.delete(id); };
 async function call(req) {
@@ -81,6 +82,13 @@ async function showLock(message = '') {
   $('pw1').focus();
 }
 
+async function showVault() {
+  $('lock').hidden = true;
+  $('vault').hidden = false;
+  $('query').focus();
+  await refresh();
+}
+
 $('unlock').addEventListener('submit', (ev) => {
   ev.preventDefault();
   run(async () => {
@@ -101,10 +109,7 @@ $('unlock').addEventListener('submit', (ev) => {
     }
     $('unlock').reset();
     revealMaster(false);
-    $('lock').hidden = true;
-    $('vault').hidden = false;
-    $('query').focus();
-    await refresh();
+    await showVault();
   }, 'lock-status');
 });
 
@@ -329,6 +334,19 @@ for (const b of document.querySelectorAll('.about')) b.addEventListener('click',
 // Адрес задан в программе: страница может попросить открыть только его.
 $('site').addEventListener('click', () => window.seifSite(key));
 
+// Программа запоминает язык и загружает страницу заново уже на нём.
+for (const s of document.querySelectorAll('.lang')) {
+  s.addEventListener('change', () => {
+    const lang = s.value;
+    s.value = document.documentElement.lang; // новый язык покажет новая страница
+    $('about').close();
+    run(async () => {
+      if (!mayLeave()) return;
+      await window.seifLang(key, lang).catch((e) => { throw new Error(e?.message ?? e); });
+    }, $('vault').hidden ? 'lock-status' : 'status');
+  });
+}
+
 // ---------- фон ----------
 
 // Файл, брошенный мимо поля выбора, окно открыло бы вместо Сейфа.
@@ -359,4 +377,9 @@ addEventListener('focus', () => {
   if (!$('vault').hidden) run(refresh);
 });
 
-showLock().catch((e) => say(e.message, true, 'lock-status'));
+// После смены языка база может быть уже открыта.
+async function start() {
+  if ((await call({ op: 'status' })).unlocked) await showVault();
+  else await showLock();
+}
+start().catch((e) => say(e.message, true, 'lock-status'));

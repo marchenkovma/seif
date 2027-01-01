@@ -183,6 +183,29 @@ func TestMatch(t *testing.T) {
 	}
 }
 
+func TestSavedChoice(t *testing.T) {
+	t.Setenv("SEIF_LANG", "de")
+	dir := filepath.Join(t.TempDir(), "new")
+	if got := Detect(dir); got != "de" {
+		t.Fatalf("без выбора: %q", got)
+	}
+	if err := Save(dir, "pt-BR"); err != nil {
+		t.Fatal(err)
+	}
+	if got := Detect(dir); got != "pt-BR" {
+		t.Fatalf("выбор не запомнился: %q", got)
+	}
+	if Save(dir, "../x") == nil || Detect(dir) != "pt-BR" {
+		t.Fatal("неизвестный язык принят")
+	}
+	if err := os.WriteFile(filepath.Join(dir, choiceFile), []byte("мусор"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := Detect(dir); got != "de" {
+		t.Fatalf("испорченный файл не пропущен: %q", got)
+	}
+}
+
 func TestErrorTranslatesLate(t *testing.T) {
 	defer active.Store(nil)
 	inner := Error("база заблокирована")
