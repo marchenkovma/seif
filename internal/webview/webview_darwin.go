@@ -18,10 +18,16 @@ type (
 		_             structs.HostLayout
 		Width, Height float64
 	}
-	rect struct {
+	// На ARM purego передаёт в регистрах только вложенные структуры одного вида,
+	// поэтому координаты — отдельная структура, как NSPoint.
+	point struct {
 		_    structs.HostLayout
 		X, Y float64
-		Size size
+	}
+	rect struct {
+		_      structs.HostLayout
+		Origin point
+		Size   size
 	}
 )
 
