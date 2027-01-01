@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seif: a password manager with no network and no cloud</title>
+<meta name="description" content="All your passwords in one encrypted file on your computer. For Windows, Linux, macOS and Chrome. Free and open source.">
+<link rel="canonical" href="https://marchenkovma.github.io/seif/en/">
+<link rel="alternate" hreflang="ru" href="https://marchenkovma.github.io/seif/">
+<link rel="alternate" hreflang="en" href="https://marchenkovma.github.io/seif/en/">
+<meta property="og:title" content="Seif: a password manager with no network and no cloud">
+<meta property="og:description" content="All your passwords in one encrypted file on your computer. For Windows, Linux, macOS and Chrome. Free and open source.">
+<meta property="og:image" content="https://marchenkovma.github.io/seif/images/hero-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/seif-32.png">
+<link rel="stylesheet" href="../style.css">
+<body>
+<div class="enamel">
+<header>
+  <a class="brand" href="./"><img src="../images/seif-256.png" width="36" height="36" alt="">Seif</a>
+  <nav><a href="#video">Demo</a><a href="#how">How it works</a><a href="#limits">Limits</a><a href="#get">Download</a><a href="../" lang="ru" hreflang="ru">Русский</a></nav>
+</header>
+<main class="hero">
+  <div>
+    <h1>All your passwords in one file. Only you can open it</h1>
+    <p>Seif is a password manager that works offline. There is no account and no server, so your vault cannot be stolen from someone else’s server.</p>
+    <p class="actions"><a class="brass" href="?play#video">Watch the demo</a><a class="plain" href="https://github.com/marchenkovma/seif">Code on GitHub</a></p>
+  </div>
+  <figure id="file" data-locked="The password file without the master password" data-open="The same file with the master password" data-unlock="Enter the master password" data-lock="Lock the vault">
+    <figcaption aria-live="polite">The password file without the master password</figcaption>
+    <ol>
+<li><span class="bytes">53 45 49 46 01 00 00 00 03 00 04 00</span><span class="entry"><b>Figma</b><span>alex@example.com</span></span></li>
+<li><span class="bytes">00 04 8f fb b2 72 e7 a6 e4 a8 b4 3a</span></li>
+<li><span class="bytes">e8 86 5d a4 ec 15 73 09 ea 57 89 a7</span><span class="entry"><b>GitHub</b><span>alex@example.com</span></span></li>
+<li><span class="bytes">f4 4d 05 53 34 bd 7a c4 cd ac 97 dc</span></li>
+<li><span class="bytes">bd 53 3f bc cb 49 78 10 51 d2 46 bc</span><span class="entry"><b>Mail</b><span>alex</span></span></li>
+<li><span class="bytes">67 36 7f f3 ad 6c 6d 75 54 16 9d 2a</span></li>
+<li><span class="bytes">a5 00 33 a6 ed a4 c9 85 b7 4c 80 3e</span><span class="entry"><b>NAS</b><span>alex</span></span></li>
+<li><span class="bytes">bf d2 e6 d6 25 13 70 97 fb 1a 49 33</span></li>
+<li><span class="bytes">3c db 13 57 ee 7e 62 13 e8 cd 09 45</span><span class="entry"><b>Server</b><span>admin</span></span></li>
+<li><span class="bytes">b6 f4 6f 10 d3 5e 6a e1 ac 01 b8 ac</span></li>
+<li><span class="bytes">a7 73 22 31 0b 04 5b 90 13 26 10 31</span><span class="entry"><b>Shop</b><span>alex@example.com</span></span></li>
+<li><span class="bytes">ca cd 21 27 bc eb db 42 9a e6 34 0b</span></li>
+<li><span class="bytes">bc 30 72 82 84 ac 68 79 9e 67 50 2d</span><span class="entry"><b>Wi-Fi</b><span>Home</span></span></li>
+<li><span class="bytes">c3 c1 7e 1a 14 35 60 04 31 41 4f ef</span></li>
+    </ol>
+    <button type="button" hidden>Enter the master password</button>
+  </figure>
+</main>
+</div>
+
+<section id="video">
+  <h2>Seif in one minute</h2>
+  <p>Opening the vault, finding and copying a password, making up a new one and signing in through Chrome. The video is in Russian.</p>
+  <video controls muted playsinline preload="none" width="1920" height="1080" poster="../images/video.jpg" src="../images/demo.mp4"></video>
+</section>
+
+<section id="how" class="steel">
+  <div>
+  <h2>How Seif works</h2>
+  <dl>
+    <div><dt>One file</dt><dd>Passwords live in a file called <code>notes.dat</code>. Put it on a USB stick or in any cloud: without the master password it is just bytes.</dd></div>
+    <div><dt>Sends nothing</dt><dd>Seif does not go online, collects no statistics and asks for no registration. The pages of its window are forbidden any network access.</dd></div>
+    <div><dt>Fills in only the right site</dt><dd>The Chrome extension fills in a password when the page address fully matches the address of the entry. On a look-alike address there is no “Fill in” button.</dd></div>
+    <div><dt>Cleans up after itself</dt><dd>A copied password is cleared from the clipboard after 20 seconds. After 5 idle minutes the vault locks.</dd></div>
+    <div><dt>Takes over your old passwords</dt><dd>Seif reads exports from Google Chrome and KeePassXC and ordinary CSV tables.</dd></div>
+  </dl>
+  </div>
+</section>
+
+<section id="console">
+  <div>
+    <h2>No mouse needed</h2>
+    <p>The console program uses the same vault. Start typing and only the matching entries stay. Enter copies the password.</p>
+  </div>
+  <img src="../images/console-en.png" width="2040" height="1112" loading="lazy" alt="The console program: a list of entries and the details of the selected one">
+</section>
+
+<section id="limits">
+  <h2>What Seif does not protect from</h2>
+  <div>
+    <ul>
+      <li>Malware on your computer can capture the master password. No password manager can prevent that.</li>
+      <li>A forgotten master password or a lost file cannot be recovered. Keep a copy of <code>notes.dat</code> on another disk.</li>
+      <li>Seif has not been audited by independent security experts yet.</li>
+    </ul>
+    <p><a href="https://github.com/marchenkovma/seif/blob/main/docs/guides/user/guide.en.md#how-it-is-protected">More about security</a></p>
+  </div>
+</section>
+
+<section id="get" class="steel">
+  <div>
+  <h2>Download</h2>
+  <p>The first release is being prepared. The files will appear on the <a href="https://github.com/marchenkovma/seif/releases">releases page</a>; until then you can build Seif from source.</p>
+  <table>
+    <tr><th scope="row">Windows 10 and 11</th><td>installer, or a folder for a USB stick</td></tr>
+    <tr><th scope="row">Linux</th><td>.deb and .rpm packages, an archive; x86-64 and ARM</td></tr>
+    <tr><th scope="row">macOS 12 and later</th><td>Apple Silicon and Intel</td></tr>
+    <tr><th scope="row">Google Chrome</th><td>extension, works together with the program</td></tr>
+  </table>
+  </div>
+</section>
+
+<footer class="enamel"><div><p>Open source, MIT license</p><p><a href="https://github.com/marchenkovma/seif">GitHub</a><a href="https://github.com/marchenkovma/seif/blob/main/docs/guides/user/guide.en.md">Guide</a><a href="https://github.com/marchenkovma/seif/security/advisories/new">Report a vulnerability</a></p></div></footer>
+<script src="../script.js"></script>
+</body>
+</html>
