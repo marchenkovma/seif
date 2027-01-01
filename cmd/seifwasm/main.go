@@ -17,7 +17,7 @@ func main() {
 	// и браузер освобождает всю его память вместе с ключом.
 	s := &bridge.Session{Load: func() ([]byte, error) {
 		if file == nil {
-			return nil, i18n.Error("файл базы не выбран")
+			return nil, i18n.Error("vault.error.not_chosen")
 		}
 		return file, nil
 	}}

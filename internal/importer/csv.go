@@ -38,7 +38,7 @@ var aliases = map[string][]string{
 }
 
 // ErrNoPasswordColumn — в заголовке не нашлось колонки с паролем.
-var ErrNoPasswordColumn = i18n.Error("в первой строке не найдена колонка «пароль»; первая строка должна быть заголовком, например: название;логин;пароль;адрес;папка;заметки")
+var ErrNoPasswordColumn = i18n.Error("import.error.no_password_column")
 
 // Result — что получилось прочитать.
 type Result struct {
@@ -56,7 +56,7 @@ func ParseCSV(r io.Reader) (*Result, error) {
 	if !utf8.Valid(raw) {
 		raw, err = legacyEncoding(i18n.Lang()).NewDecoder().Bytes(raw)
 		if err != nil {
-			return nil, i18n.Error("не удалось определить кодировку файла: {0}", err)
+			return nil, i18n.Error("import.error.encoding", err)
 		}
 	}
 
@@ -68,7 +68,7 @@ func ParseCSV(r io.Reader) (*Result, error) {
 	header, err := cr.Read()
 	if err != nil {
 		if errors.Is(err, io.EOF) {
-			return nil, i18n.Error("файл пустой")
+			return nil, i18n.Error("import.error.empty_file")
 		}
 		return nil, err
 	}
@@ -87,7 +87,7 @@ func ParseCSV(r io.Reader) (*Result, error) {
 		}
 		line++
 		if err != nil {
-			return nil, i18n.Error("строка {0}: {1}", line, err)
+			return nil, i18n.Error("import.line_error", line, err)
 		}
 		get := func(col string) string {
 			i, ok := cols[col]
@@ -113,17 +113,17 @@ func ParseCSV(r io.Reader) (*Result, error) {
 			continue // пустая строка
 		}
 		if e.Title == "" {
-			e.Title = firstNonEmpty(e.URL, e.Username, i18n.T("Без названия (строка {0})", line))
-			res.Warnings = append(res.Warnings, i18n.T("строка {0}: нет названия, взято «{1}»", line, e.Title))
+			e.Title = firstNonEmpty(e.URL, e.Username, i18n.T("import.untitled", line))
+			res.Warnings = append(res.Warnings, i18n.T("import.warn_untitled", line, e.Title))
 		}
 		if e.Password == "" {
-			res.Warnings = append(res.Warnings, i18n.T("строка {0} («{1}»): пустой пароль", line, e.Title))
+			res.Warnings = append(res.Warnings, i18n.T("import.warn_empty_password", line, e.Title))
 		}
 		if strings.TrimSpace(e.Password) != e.Password {
-			res.Warnings = append(res.Warnings, i18n.T("строка {0} («{1}»): в начале или в конце пароля пробел", line, e.Title))
+			res.Warnings = append(res.Warnings, i18n.T("import.warn_spaces", line, e.Title))
 		}
 		if get("totp") != "" {
-			res.Warnings = append(res.Warnings, i18n.T("строка {0} («{1}»): одноразовые коды (TOTP) не переносятся, оставьте их в прежней программе", line, e.Title))
+			res.Warnings = append(res.Warnings, i18n.T("import.warn_totp", line, e.Title))
 		}
 		e.ID = vault.NewID()
 		e.Created, e.Updated = now, now
@@ -203,7 +203,7 @@ func Merge(d *vault.Data, entries []vault.Entry) (added, dup int, warnings []str
 		if old, ok := seen[k]; ok {
 			dup++
 			if old != e.Password {
-				warnings = append(warnings, i18n.T("«{0}» ({1}): запись уже есть, но пароль в ней другой; оставлен прежний", e.Title, e.Username))
+				warnings = append(warnings, i18n.T("import.warn_conflict", e.Title, e.Username))
 			}
 			continue
 		}

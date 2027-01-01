@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="ru">
+<html>
 <meta charset="utf-8">
-<title>Сейф: запись</title>
+<title>editor.page_title</title>
 <link rel="stylesheet" href="popup.css">
 <body class="page">
-<h1 id="heading">Новая запись</h1>
+<h1 id="heading">editor.new_title</h1>
 <form id="form" autocomplete="off">
-  <label for="title">Название</label>
+  <label for="title">field.title</label>
   <input id="title" required>
-  <label for="username">Логин</label>
+  <label for="username">field.username</label>
   <input id="username">
-  <label for="password">Пароль</label>
+  <label for="password">field.password</label>
   <div class="row">
     <input id="password" type="password" autocomplete="new-password">
-    <button id="show" type="button">Показать</button>
-    <button id="generate" type="button">Сгенерировать</button>
+    <button id="show" type="button">action.show</button>
+    <button id="generate" type="button">action.generate</button>
   </div>
-  <label for="url">Адрес сайта</label>
+  <label for="url">field.website</label>
   <input id="url">
-  <label for="folder">Папка</label>
+  <label for="folder">field.folder</label>
   <input id="folder" list="folder-names">
   <datalist id="folder-names"></datalist>
-  <label for="notes">Заметки</label>
+  <label for="notes">field.notes</label>
   <textarea id="notes"></textarea>
   <div class="row">
-    <button class="main">Сохранить</button>
-    <button id="delete" class="danger" type="button" hidden>Удалить</button>
+    <button class="main">action.save</button>
+    <button id="delete" class="danger" type="button" hidden>action.delete</button>
   </div>
   <p id="status" role="status"></p>
 </form>

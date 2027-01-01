@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="ru">
+<html>
 <meta charset="utf-8">
-<title>Сейф: вход на сайт</title>
+<title>login.page_title</title>
 <link rel="stylesheet" href="popup.css">
 <body class="login">
 <p id="site"></p>
 <form id="unlock" hidden>
-  <label for="master">Мастер-пароль</label>
+  <label for="master">master.label</label>
   <input id="master" type="password" autocomplete="off">
-  <button class="main">Открыть</button>
+  <button class="main">action.open</button>
 </form>
 <main id="choice" hidden>
-  <p>Выберите запись</p>
+  <p>login.choose</p>
   <ul id="list"></ul>
 </main>
 <p id="status" role="status"></p>
-<button id="manual" class="link" type="button">Ввести вручную</button>
+<button id="manual" class="link" type="button">login.manual</button>
 <script type="module" src="login.js"></script>
 </body>
 </html>

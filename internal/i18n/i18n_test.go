@@ -5,7 +5,6 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
-	"html"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -24,11 +23,11 @@ var (
 	htmlAttr = regexp.MustCompile(`(?:placeholder|aria-label)="([^"]*)"`)
 	htmlTag  = regexp.MustCompile(`<[^>]*>`)
 	slot     = regexp.MustCompile(`\{\d\}`)
-	spaces   = regexp.MustCompile(`\s+`)
+	keyName  = regexp.MustCompile(`^[a-z]+(\.[a-z0-9_]+)+$`)
 )
 
-// sources собирает все переводимые строки программ, окна и расширений
-// и сообщает о русских строках, которые забыли передать на перевод.
+// sources собирает все ключи из программ, окна и расширений
+// и сообщает о русских строках, которые написали прямо в коде.
 func sources(t *testing.T) map[string]string {
 	found := map[string]string{}
 	root := filepath.Join("..", "..")
@@ -43,11 +42,7 @@ func sources(t *testing.T) map[string]string {
 			}
 			return nil
 		}
-		add := func(s string) {
-			if russian.MatchString(s) {
-				found[s] = rel
-			}
-		}
+		add := func(key string) { found[key] = rel }
 		switch filepath.Ext(path) {
 		case ".go":
 			if !strings.HasSuffix(path, "_test.go") && !strings.Contains(path, "i18n") {
@@ -63,8 +58,8 @@ func sources(t *testing.T) map[string]string {
 				add(m[1])
 			}
 			rest := jsCall.ReplaceAllString(code, "")
-			if m := russian.FindStringIndex(rest); m != nil && d.Name() != "i18n.js" {
-				t.Errorf("%s: строка без перевода: %.80q", rel, rest[m[0]:])
+			if m := russian.FindStringIndex(rest); m != nil {
+				t.Errorf("%s: текст в коде вместо ключа: %.80q", rel, rest[m[0]:])
 			}
 		case ".html":
 			raw, err := os.ReadFile(path)
@@ -72,11 +67,17 @@ func sources(t *testing.T) map[string]string {
 				return err
 			}
 			page := htmlCode.ReplaceAllString(string(raw), "")
-			for _, m := range htmlAttr.FindAllStringSubmatch(page, -1) {
-				add(m[1])
+			if m := russian.FindStringIndex(page); m != nil {
+				t.Errorf("%s: текст в разметке вместо ключа: %.80q", rel, page[m[0]:])
 			}
-			for _, text := range htmlTag.Split(page, -1) {
-				add(spaces.ReplaceAllString(strings.TrimSpace(html.UnescapeString(text)), " "))
+			texts := htmlTag.Split(page, -1)
+			for _, m := range htmlAttr.FindAllStringSubmatch(page, -1) {
+				texts = append(texts, m[1])
+			}
+			for _, text := range texts {
+				if text = strings.TrimSpace(text); keyName.MatchString(text) {
+					add(text)
+				}
 			}
 		}
 		return nil
@@ -116,10 +117,12 @@ func goSources(t *testing.T, path, rel string, add func(string)) {
 				return true
 			}
 			s, _ := strconv.Unquote(n.Value)
-			if russian.MatchString(s) && !marked[n] && !manifest {
-				t.Errorf("%s: строка без перевода: %q", fset.Position(n.Pos()), s)
+			if russian.MatchString(s) {
+				t.Errorf("%s: текст в коде вместо ключа: %q", fset.Position(n.Pos()), s)
 			}
-			add(s)
+			if marked[n] || manifest && keyName.MatchString(s) && !strings.HasSuffix(s, ".json") {
+				add(s)
+			}
 		}
 		return true
 	})
@@ -128,45 +131,34 @@ func goSources(t *testing.T, path, rel string, add func(string)) {
 func TestCatalogsComplete(t *testing.T) {
 	want := sources(t)
 	if len(want) < 200 {
-		t.Fatalf("найдено подозрительно мало строк: %d", len(want))
+		t.Fatalf("найдено подозрительно мало ключей: %d", len(want))
 	}
-	if out := os.Getenv("SEIF_STRINGS"); out != "" { // список строк для переводчика
-		var list []string
-		for s := range want {
-			list = append(list, strconv.Quote(s))
-		}
-		slices.Sort(list)
-		if err := os.WriteFile(out, []byte(strings.Join(list, "\n")), 0o600); err != nil {
-			t.Fatal(err)
-		}
-	}
+	source := Catalog(Source)
 	for _, l := range Languages {
-		if l.Code == Source {
-			continue
-		}
 		got := Catalog(l.Code)
-		for s, where := range want {
-			text, ok := got[s]
+		for key, where := range want {
+			s := source[key]
+			text, ok := got[key]
 			if !ok || text == "" {
-				t.Errorf("%s: нет перевода %q (%s)", l.Code, s, where)
+				t.Errorf("%s: нет текста %q (%s)", l.Code, key, where)
 				continue
 			}
 			a, b := slot.FindAllString(s, -1), slot.FindAllString(text, -1)
 			slices.Sort(a)
 			slices.Sort(b)
 			if !slices.Equal(a, b) {
-				t.Errorf("%s: в переводе %q другие подстановки: %q", l.Code, s, text)
+				t.Errorf("%s: в переводе %q другие подстановки: %q", l.Code, key, text)
 			}
 			if strings.HasSuffix(s, "\n") != strings.HasSuffix(text, "\n") || strings.HasSuffix(s, " ") != strings.HasSuffix(text, " ") {
-				t.Errorf("%s: перевод %q заканчивается иначе: %q", l.Code, s, text)
+				t.Errorf("%s: перевод %q заканчивается иначе: %q", l.Code, key, text)
 			}
-			if l.Code != "uk" && russian.MatchString(text) {
+			if l.Code != Source && l.Code != "uk" && russian.MatchString(text) {
 				t.Errorf("%s: в переводе остались русские буквы: %q", l.Code, text)
 			}
 		}
-		for s := range got {
-			if _, ok := want[s]; !ok {
-				t.Errorf("%s: лишний перевод %q", l.Code, s)
+		for key := range got {
+			if _, ok := want[key]; !ok {
+				t.Errorf("%s: лишний ключ %q", l.Code, key)
 			}
 		}
 	}
@@ -208,8 +200,8 @@ func TestSavedChoice(t *testing.T) {
 
 func TestErrorTranslatesLate(t *testing.T) {
 	defer active.Store(nil)
-	inner := Error("база заблокирована")
-	err := Error("не сохранено: {0}", inner)
+	inner := Error("vault.error.locked")
+	err := Error("error.not_saved", inner)
 	if err.Error() != "не сохранено: база заблокирована" || !errors.Is(err, inner) {
 		t.Fatalf("неверная ошибка: %v", err)
 	}
@@ -217,7 +209,7 @@ func TestErrorTranslatesLate(t *testing.T) {
 	if Lang() != "en" || russian.MatchString(err.Error()) {
 		t.Fatalf("ошибка не переведена: %v", err)
 	}
-	if got := T("Записей: {0}", "{1}"); !strings.HasSuffix(got, "{1}") {
+	if got := T("list.count", "{1}"); !strings.HasSuffix(got, "{1}") {
 		t.Fatalf("подставленное значение изменилось: %q", got)
 	}
 }

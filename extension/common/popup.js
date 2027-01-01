@@ -40,8 +40,8 @@ async function refresh() {
   items = r.items ?? [];
   $('list').replaceChildren(...items.map(row));
   const total = r.total ?? 0;
-  if (!total) say($('query').value || folder !== null ? t('Ничего не найдено') : t('База пустая. Нажмите «Добавить»'));
-  else say(total > items.length ? t('Показано {0} из {1}, уточните поиск', items.length, total) : t('Записей: {0}', total));
+  if (!total) say($('query').value || folder !== null ? t('list.no_match') : t('popup.empty'));
+  else say(total > items.length ? t('list.shown_of', items.length, total) : t('list.count', total));
 }
 
 // drawFolders обновляет выбор папки. Возвращает false, если выбранной папки
@@ -50,8 +50,8 @@ function drawFolders(list) {
   const named = list.some((f) => f.name);
   const all = list.reduce((sum, f) => sum + f.count, 0);
   $('folders').replaceChildren(
-    new Option(t('Все папки ({0})', all), '*'),
-    ...list.map((f) => new Option(`${f.name || t('Без папки')} (${f.count})`, `=${f.name}`)),
+    new Option(t('folder.all', all), '*'),
+    ...list.map((f) => new Option(`${f.name || t('folder.none')} (${f.count})`, `=${f.name}`)),
   );
   $('folders').hidden = !named;
   const found = folder === null || (named && list.some((f) => f.name === folder));
@@ -72,10 +72,10 @@ async function drawAuto() {
     return;
   }
   $('auto').querySelector('span').textContent = on
-    ? t('Автоматический вход на этот сайт включён.')
-    : t('Сайт спрашивает пароль в окошке браузера. Сейф может отвечать сам.');
+    ? t('quick.site_on')
+    : t('quick.offer');
   const button = $('auto').querySelector('button');
-  button.textContent = on ? t('Выключить') : t('Входить автоматически');
+  button.textContent = on ? t('quick.disable') : t('quick.enable');
   // Разрешение Chrome спросит, только если вызвать его сразу по нажатию.
   button.onclick = () => run(async () => {
     await (on ? chrome.permissions.remove(site) : chrome.permissions.request(site));
@@ -115,27 +115,27 @@ function row(it) {
     b.title = title;
     b.addEventListener('click', () => run(action));
   };
-  if (it.match) button(t('Заполнить'), 'main', () => fill(it));
-  button(t('Пароль'), '', () => copyField(it, 'password'), t('Копировать пароль'));
-  button(t('Логин'), '', () => copyField(it, 'username'), t('Копировать логин'));
-  button(t('Изменить'), '', () => openEditor({ id: it.id }));
+  if (it.match) button(t('action.fill'), 'main', () => fill(it));
+  button(t('field.password'), '', () => copyField(it, 'password'), t('action.copy_password'));
+  button(t('field.username'), '', () => copyField(it, 'username'), t('action.copy_username'));
+  button(t('action.edit'), '', () => openEditor({ id: it.id }));
   return li;
 }
 
 async function copyField(it, field) {
   await copy(it.id, field);
-  say(field === 'password' ? t('Пароль скопирован, буфер очистится через 20 с') : t('Логин скопирован, буфер очистится через 20 с'));
+  say(field === 'password' ? t('clipboard.password_copied') : t('clipboard.username_copied'));
 }
 
 async function fill(it) {
   const result = await fillTab(call, tab.id, tabUrl, it.id);
   const text = {
-    both: t('Логин и пароль заполнены'),
-    password: t('Пароль заполнен'),
-    username: t('Заполнен логин. На следующем шаге нажмите «Заполнить» ещё раз'),
-    moved: t('Страница сменилась, откройте окно ещё раз'),
+    both: t('fill.both'),
+    password: t('fill.password_only'),
+    username: t('fill.username_only'),
+    moved: t('ext.page_changed'),
   }[result];
-  say(text ?? t('На странице не нашлось полей входа'), !text || result === 'moved');
+  say(text ?? t('fill.no_fields'), !text || result === 'moved');
 }
 
 $('unlock').addEventListener('submit', (ev) => {
@@ -145,7 +145,7 @@ $('unlock').addEventListener('submit', (ev) => {
   $('master').value = '';
   button.disabled = true;
   button.ariaBusy = 'true';
-  say(t('Проверяю пароль…'));
+  say(t('unlock.checking'));
   run(async () => {
     await call({ op: 'unlock', password });
     show(true);
@@ -175,7 +175,7 @@ $('lock').addEventListener('click', () => run(async () => {
   $('query').value = '';
   folder = null;
   show(false);
-  say(t('База закрыта'));
+  say(t('vault.locked'));
 }));
 
 run(async () => {

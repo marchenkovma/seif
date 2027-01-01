@@ -38,7 +38,7 @@ func find() (tool, error) {
 			return t, nil
 		}
 	}
-	return tool{}, i18n.Error("буфер обмена недоступен: нужна утилита wl-copy, xclip или xsel")
+	return tool{}, i18n.Error("clipboard.error.no_tool")
 }
 
 // Set кладёт текст в буфер обмена.

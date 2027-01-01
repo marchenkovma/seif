@@ -61,7 +61,7 @@ type KDFParams struct {
 // Параметры записываются в файл, так что их можно менять без потери старых баз.
 var DefaultKDF = KDFParams{Time: 3, MemoryKiB: 256 * 1024, Threads: 4}
 
-var errParams = i18n.Error("файл базы повреждён: недопустимые параметры ключа")
+var errParams = i18n.Error("vault.error.key_params")
 
 // Пределы не дают подделанному файлу заставить программу съесть всю память
 // или считать ключ часами.
@@ -80,17 +80,17 @@ func (p KDFParams) validate() error {
 var (
 	// ErrWrongPassword возвращается, когда расшифровать файл не удалось.
 	// AES-GCM не позволяет отличить неверный пароль от испорченного файла.
-	ErrWrongPassword = i18n.Error("неверный мастер-пароль или файл повреждён")
+	ErrWrongPassword = i18n.Error("vault.error.wrong_password")
 	// ErrNotVault — файл не похож на базу Сейфа.
-	ErrNotVault = i18n.Error("Это не файл базы Сейфа")
+	ErrNotVault = i18n.Error("vault.error.not_vault")
 	// ErrExists — при создании базы файл уже существует.
-	ErrExists = i18n.Error("файл базы уже существует")
+	ErrExists = i18n.Error("vault.error.exists")
 	// ErrClosed — хранилище уже закрыто (заблокировано).
-	ErrClosed = i18n.Error("база заблокирована")
+	ErrClosed = i18n.Error("vault.error.locked")
 	// ErrChanged — файл после открытия изменила другая программа.
-	ErrChanged = i18n.Error("файл базы изменила другая программа, откройте базу заново")
+	ErrChanged = i18n.Error("vault.error.changed")
 	// ErrNoPath — база открыта из памяти и доступна только для чтения.
-	ErrNoPath = i18n.Error("база открыта только для чтения")
+	ErrNoPath = i18n.Error("vault.error.read_only")
 )
 
 // Store — открытая база: путь к файлу и ключ шифрования.
@@ -233,7 +233,7 @@ func decrypt(raw, nonce, key []byte) (*Data, error) {
 
 	var d Data
 	if err := json.Unmarshal(plain, &d); err != nil {
-		return nil, i18n.Error("данные базы повреждены: {0}", err)
+		return nil, i18n.Error("vault.error.data", err)
 	}
 	if d.Entries == nil {
 		d.Entries = []Entry{}
@@ -313,7 +313,7 @@ func (s *Store) Save(d *Data) error {
 			return ErrChanged
 		}
 		if err := writeAtomic(s.path+".bak", old); err != nil {
-			return i18n.Error("резервная копия: {0}", err)
+			return i18n.Error("vault.error.backup", err)
 		}
 	case !errors.Is(err, fs.ErrNotExist):
 		return err
@@ -402,7 +402,7 @@ func parseHeader(raw []byte) (p KDFParams, salt, nonce []byte, err error) {
 	}
 	off := len(magic)
 	if v := raw[off]; v != formatVersion {
-		return p, nil, nil, i18n.Error("версия файла {0} не поддерживается этой программой", v)
+		return p, nil, nil, i18n.Error("vault.error.version", v)
 	}
 	off++
 	p.Time = binary.BigEndian.Uint32(raw[off:])

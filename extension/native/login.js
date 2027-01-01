@@ -43,7 +43,7 @@ $('unlock').addEventListener('submit', async (ev) => {
   const password = $('master').value;
   $('master').value = '';
   $('status').classList.remove('error');
-  $('status').textContent = t('Проверяю пароль…');
+  $('status').textContent = t('unlock.checking');
   button.disabled = true;
   button.ariaBusy = 'true';
   try {
@@ -59,7 +59,7 @@ $('unlock').addEventListener('submit', async (ev) => {
 $('manual').addEventListener('click', () => window.close());
 
 if (url) {
-  $('site').textContent = t('Сайт {0} просит логин и пароль', new URL(url).host);
+  $('site').textContent = t('login.site_asks', new URL(url).host);
   try {
     if ((await call({ op: 'status' })).unlocked) await next();
     else {

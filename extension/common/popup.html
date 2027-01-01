@@ -1,28 +1,28 @@
 <!doctype html>
-<html lang="ru">
+<html>
 <meta charset="utf-8">
-<title>Сейф</title>
+<title>app.name</title>
 <link rel="stylesheet" href="popup.css">
 <body>
 <form id="unlock" hidden>
-  <label for="master">Мастер-пароль</label>
+  <label for="master">master.label</label>
   <input id="master" type="password" autocomplete="off">
-  <button class="main">Открыть</button>
+  <button class="main">action.open</button>
 </form>
 <main id="vault" hidden>
   <header>
-    <input id="query" type="search" placeholder="Поиск" aria-label="Поиск" autocomplete="off">
-    <button id="add" type="button">Добавить</button>
-    <button id="lock" type="button">Закрыть базу</button>
+    <input id="query" type="search" placeholder="list.search" aria-label="list.search" autocomplete="off">
+    <button id="add" type="button">action.add</button>
+    <button id="lock" type="button">action.close_vault</button>
   </header>
-  <p id="copy" class="notice" hidden>Есть изменения без копии. <button type="button">Сохранить копию</button></p>
+  <p id="copy" class="notice" hidden>copy.unsaved_changes <button type="button">action.save_copy</button></p>
   <p id="auto" class="notice" hidden><span></span> <button type="button"></button></p>
-  <select id="folders" aria-label="Папка" hidden></select>
+  <select id="folders" aria-label="field.folder" hidden></select>
   <ul id="list"></ul>
 </main>
 <footer>
   <p id="status" role="status"></p>
-  <button id="about" class="link" type="button">О Сейфе</button>
+  <button id="about" class="link" type="button">about.title</button>
 </footer>
 <script type="module" src="popup.js"></script>
 </body>

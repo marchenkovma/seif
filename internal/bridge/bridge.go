@@ -74,7 +74,7 @@ type Response struct {
 // maxItems ограничивает ответ: Chrome принимает от программы не больше 1 МиБ.
 const maxItems = 200
 
-var errNoEntry = i18n.Error("запись не найдена")
+var errNoEntry = i18n.Error("entry.error.not_found")
 
 // Session — состояние между запросами. Вызывать из одной горутины.
 type Session struct {
@@ -131,7 +131,7 @@ func (s *Session) open(master []byte) (*vault.Store, *vault.Data, error) {
 	if s.Path != "" {
 		store, data, err := vault.Open(s.Path, master)
 		if errors.Is(err, fs.ErrNotExist) {
-			err = i18n.Error("нет файла базы {0}", s.Path)
+			err = i18n.Error("vault.error.no_file", s.Path)
 		}
 		return store, data, err
 	}
@@ -151,9 +151,9 @@ func (s *Session) sync() error {
 	switch {
 	case errors.Is(err, vault.ErrWrongPassword):
 		s.Lock()
-		return i18n.Error("У базы сменился мастер-пароль, откройте её заново")
+		return i18n.Error("vault.error.master_changed")
 	case err != nil:
-		return i18n.Error("не удалось прочитать файл базы: {0}", err)
+		return i18n.Error("vault.error.read", err)
 	case d != nil:
 		s.data = d
 	}
@@ -209,7 +209,7 @@ func (s *Session) handle(r Request) (out Response, err error) {
 	switch r.Op {
 	case "fill":
 		if !Match(e.URL, r.TabURL) {
-			return out, i18n.Error("адрес записи не совпадает с открытым сайтом")
+			return out, i18n.Error("fill.error.address")
 		}
 		out.Username, out.Password = e.Username, e.Password
 		return out, nil
@@ -224,7 +224,7 @@ func (s *Session) handle(r Request) (out Response, err error) {
 			return out, errors.New("unknown field")
 		}
 		if v == "" {
-			return out, i18n.Error("поле пустое")
+			return out, i18n.Error("entry.error.empty_field")
 		}
 		if s.Copy == nil {
 			out.Value = v

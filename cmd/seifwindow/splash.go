@@ -54,7 +54,7 @@ func splash(px func(int) int) (stop func()) {
 	font, _, _ := createFont.Call(uintptr(size), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0,
 		uintptr(unsafe.Pointer(wide("Segoe UI"))))
 	brush, _, _ := createSolidBrush.Call(back)
-	text := windows.StringToUTF16(i18n.T("Открываю Сейф…"))
+	text := windows.StringToUTF16(i18n.T("window.opening"))
 
 	var hwnd uintptr
 	find := windows.NewCallback(func(h, _ uintptr) uintptr {

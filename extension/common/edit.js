@@ -20,21 +20,21 @@ async function run(action) {
   try {
     await action();
   } catch (e) {
-    say(e.locked ? t('База закрыта. Откройте её через значок Сейфа и повторите: введённое здесь сохранится') : e.message, true);
+    say(e.locked ? t('editor.vault_locked') : e.message, true);
   }
   busy = false;
 }
 
 function reveal(on) {
   $('password').type = on ? 'text' : 'password';
-  $('show').textContent = on ? t('Скрыть') : t('Показать');
+  $('show').textContent = on ? t('action.hide') : t('action.show');
 }
 
 async function open() {
   const { data } = await call({ op: 'get', entry: id });
   for (const f of FIELDS) $(f).value = data[f];
   updated = data.updated;
-  $('heading').textContent = t('Изменить запись');
+  $('heading').textContent = t('editor.edit_title');
   $('form').hidden = false;
   $('delete').hidden = false;
 }
@@ -45,7 +45,7 @@ $('generate').addEventListener('click', () => run(async () => {
   $('password').value = (await call({ op: 'generate' })).password;
   dirty = true;
   reveal(true);
-  say(t('Новый пароль ещё не сохранён'));
+  say(t('editor.generated_unsaved'));
 }));
 
 $('form').addEventListener('submit', (ev) => {
@@ -55,7 +55,7 @@ $('form').addEventListener('submit', (ev) => {
     for (const f of FIELDS) data[f] = $(f).value;
     await call({ op: 'save', data });
     dirty = false;
-    await finish(t('Сохранено. Вкладку можно закрыть'));
+    await finish(t('editor.saved_close_tab'));
   });
 });
 
@@ -63,18 +63,18 @@ $('form').addEventListener('submit', (ev) => {
 let armed = false;
 function disarm() {
   armed = false;
-  $('delete').textContent = t('Удалить');
+  $('delete').textContent = t('action.delete');
 }
 $('delete').addEventListener('click', () => {
   if (!armed) {
     armed = true;
-    $('delete').textContent = t('Точно удалить?');
+    $('delete').textContent = t('action.delete_confirm');
     return;
   }
   run(async () => {
     await call({ op: 'delete', entry: id });
     dirty = false;
-    await finish(t('Удалено. Вкладку можно закрыть'));
+    await finish(t('editor.deleted_close_tab'));
   });
 });
 
@@ -89,7 +89,7 @@ window.addEventListener('beforeunload', (ev) => { if (dirty) ev.preventDefault()
 if (id) {
   $('form').hidden = true;
   run(open).then(() => {
-    if ($('form').hidden) $('heading').textContent = t('Не удалось открыть запись. Откройте базу через значок Сейфа и нажмите «Изменить» ещё раз');
+    if ($('form').hidden) $('heading').textContent = t('editor.open_failed');
   });
 } else {
   $('url').value = params.get('url') ?? '';

@@ -43,7 +43,7 @@ const edgeArgs = "--disable-breakpad --disable-background-networking --disable-c
 type fatalBox struct{}
 
 func (fatalBox) Write(text []byte) (int, error) {
-	windows.MessageBox(0, wide(i18n.T("Окно не открылось.")+"\n\n"+string(text)), wide(i18n.T("Сейф")), windows.MB_ICONERROR)
+	windows.MessageBox(0, wide(i18n.T("window.error.failed")+"\n\n"+string(text)), wide(i18n.T("app.name")), windows.MB_ICONERROR)
 	return len(text), nil
 }
 
@@ -58,8 +58,8 @@ func init() { runtime.LockOSThread() }
 func main() {
 	settings := filepath.Dir(vault.DefaultPath())
 	i18n.Use(i18n.Detect(settings))
-	path := flag.String("f", vault.DefaultPath(), i18n.T("Файл базы"))
-	lang := flag.String("lang", "", i18n.T("язык: en, ru, de и другие"))
+	path := flag.String("f", vault.DefaultPath(), i18n.T("vault.file"))
+	lang := flag.String("lang", "", i18n.T("cli.flag.lang"))
 	flag.Parse()
 	i18n.Use(*lang)
 	log.SetFlags(0)
@@ -73,10 +73,10 @@ func main() {
 	// а так ведут себя вредоносные программы: антивирус может сработать.
 	dll := filepath.Join(filepath.Dir(exe), "WebView2Loader.dll")
 	if _, err := windows.LoadLibraryEx(dll, 0, windows.LOAD_WITH_ALTERED_SEARCH_PATH); err != nil {
-		log.Fatalf("%s\n%v", i18n.T("Рядом с программой должен лежать файл WebView2Loader.dll."), err)
+		log.Fatalf("%s\n%v", i18n.T("window.error.no_loader"), err)
 	}
 	if v, err := webviewloader.GetInstalledVersion(); err != nil || v == "" {
-		log.Fatal(i18n.T("На компьютере нет Microsoft Edge WebView2 Runtime. Установите его с сайта Microsoft."))
+		log.Fatal(i18n.T("window.error.no_webview"))
 	}
 	os.Setenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", edgeArgs)
 
@@ -87,12 +87,12 @@ func main() {
 		AutoFocus: true,
 		DataPath:  filepath.Join(os.Getenv("LOCALAPPDATA"), "SeifWindow"),
 		WindowOptions: webview2.WindowOptions{
-			Title: i18n.T("Сейф"), Width: uint(px(980)), Height: uint(px(680)), IconId: iconID, Center: true,
+			Title: i18n.T("app.name"), Width: uint(px(980)), Height: uint(px(680)), IconId: iconID, Center: true,
 		},
 	})
 	stop()
 	if w == nil {
-		log.Fatal(i18n.T("Не удалось запустить Microsoft Edge WebView2."))
+		log.Fatal(i18n.T("window.error.webview_start"))
 	}
 	w.SetSize(px(720), px(520), webview2.HintMin)
 
@@ -123,7 +123,7 @@ func main() {
 		i18n.Use(code)
 		// Страница собирается заново, база при этом остаётся открытой.
 		w.Dispatch(func() {
-			w.SetTitle(i18n.T("Сейф"))
+			w.SetTitle(i18n.T("app.name"))
 			w.SetHtml(window.Page(version, key))
 		})
 		return nil

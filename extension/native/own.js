@@ -9,13 +9,13 @@ const $ = (id) => document.getElementById(id);
 async function drawQuick() {
   const [fill] = (await chrome.commands.getAll()).filter((c) => c.name === 'fill');
   $('shortcut').textContent = fill?.shortcut
-    ? t('{0} заполняет форму входа на открытой странице. Изменить сочетание можно здесь: chrome://extensions/shortcuts', fill.shortcut)
-    : t('Сочетание клавиш для заполнения не назначено. Задать его можно здесь: chrome://extensions/shortcuts');
+    ? t('quick.shortcut', fill.shortcut)
+    : t('quick.no_shortcut');
   const fixed = chrome.runtime.getManifest().host_permissions; // не настоящий сайт, см. auth.js
   const origins = ((await chrome.permissions.getAll()).origins ?? []).filter((o) => !fixed.includes(o));
   $('sites-note').textContent = origins.length
-    ? t('Сайты, на которых Сейф сам отвечает на окошко входа браузера:')
-    : t('Сейф может сам отвечать на окошко входа, которое показывает браузер. Закройте это окошко, нажмите на значок Сейфа и выберите «Входить автоматически».');
+    ? t('quick.sites')
+    : t('quick.how_to');
   $('sites').replaceChildren(...origins.map((origin) => {
     const li = document.createElement('li');
     li.className = 'row';
@@ -23,7 +23,7 @@ async function drawQuick() {
     name.textContent = origin.replace(/\/\*$/, '');
     const off = document.createElement('button');
     off.type = 'button';
-    off.textContent = t('Выключить');
+    off.textContent = t('quick.disable');
     off.addEventListener('click', () => chrome.permissions.remove({ origins: [origin] }));
     li.append(name, off);
     return li;
@@ -41,7 +41,7 @@ export async function beforeCreate() {}
 export async function refresh() {
   const r = await call({ op: 'status' });
   $('current').textContent = r.noVault
-    ? t('Базы ещё нет. Она появится здесь: {0}', r.path)
-    : t('База: {0}. Предыдущая версия лежит рядом, в файле с окончанием .bak.', r.path);
+    ? t('setup.no_vault_path', r.path)
+    : t('setup.vault_path', r.path);
   $('create-section').hidden = !r.noVault && !$('create-status').textContent;
 }

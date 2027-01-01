@@ -18,17 +18,17 @@ import (
 // Название и описание, которые видны в Chrome и в магазине.
 var manifest = map[string][2]string{
 	"native": {
-		"Сейф — менеджер паролей",
-		"Заполняет пароли из вашей зашифрованной базы. Нужна программа Сейф на этом компьютере. Без сети.",
+		"app.full_name",
+		"manifest.native.description",
 	},
 	"standalone": {
-		"Сейф (автономный)",
-		"Пароли в зашифрованной базе внутри расширения. Без сети.",
+		"manifest.standalone.name",
+		"manifest.standalone.description",
 	},
 }
 
 // Подпись сочетания клавиш в chrome://extensions/shortcuts.
-const shortcut = "Заполнить форму входа"
+const shortcut = "fill.shortcut_name"
 
 // Подбор языка повторяет i18n.Match.
 const choose = `
@@ -69,19 +69,14 @@ func main() {
 	for _, l := range i18n.Languages {
 		all := i18n.Catalog(l.Code)
 		words := map[string]string{}
-		for source, text := range all {
-			if strings.Contains(used.String(), source) {
-				words[source] = text
+		for key, text := range all {
+			if strings.Contains(used.String(), key) {
+				words[key] = text
 			}
 		}
 		catalogs[l.Code] = words
 
-		message := func(source string) map[string]string {
-			if text, ok := all[source]; ok {
-				source = text
-			}
-			return map[string]string{"message": source}
-		}
+		message := func(key string) map[string]string { return map[string]string{"message": all[key]} }
 		dir := filepath.Join(*out, "_locales", strings.ReplaceAll(l.Code, "-", "_"))
 		check(os.MkdirAll(dir, 0o755))
 		messages := map[string]any{"name": message(names[0]), "description": message(names[1])}

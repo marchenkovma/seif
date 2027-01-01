@@ -37,7 +37,7 @@ func (m *Model) keyImport(msg tea.KeyMsg) tea.Cmd {
 	f := &m.imp
 	switch key := msg.String(); {
 	case key == "ctrl+l":
-		m.lock(i18n.T("Заблокировано"))
+		m.lock(i18n.T("status.locked"))
 		return nil
 	case key == "esc", key == "enter" && f.result != "":
 		m.imp = importForm{}
@@ -61,12 +61,12 @@ func (m *Model) runImport() {
 	// Перетащенный в консоль файл вставляется путём в кавычках.
 	path := strings.Trim(strings.TrimSpace(f.input.Value()), `"'`)
 	if path == "" {
-		f.err = i18n.T("Укажите файл")
+		f.err = i18n.T("import.choose_file")
 		return
 	}
 	file, err := os.Open(path)
 	if err != nil {
-		f.err = i18n.T("Не удалось открыть файл: {0}", err)
+		f.err = i18n.T("import.error.open", err)
 		return
 	}
 	res, err := importer.ParseCSV(file)
@@ -82,36 +82,36 @@ func (m *Model) runImport() {
 	added, dup, warnings := importer.Merge(next, res.Entries)
 	if added > 0 {
 		if err := m.store.Save(next); err != nil {
-			f.err = i18n.T("Не удалось сохранить базу: {0}", err)
+			f.err = i18n.T("import.error.save", err)
 			return
 		}
 		m.data = next
 		m.refresh()
 	}
 	f.warnings = append(res.Warnings, warnings...)
-	f.result = i18n.T("Добавлено: {0}, пропущено повторов: {1}", added, dup)
-	m.setStatus(i18n.T("Теперь удалите CSV: пароли в нём не зашифрованы"), kindWarn, 15*time.Second)
+	f.result = i18n.T("import.added", added, dup)
+	m.setStatus(i18n.T("import.delete_csv"), kindWarn, 15*time.Second)
 }
 
 func (m *Model) viewImport() string {
 	f := &m.imp
-	keys := []keyHint{{"Enter", i18n.T("Импортировать")}, {"Esc", i18n.T("Отмена")}}
+	keys := []keyHint{{"Enter", i18n.T("action.import_run")}, {"Esc", i18n.T("action.cancel")}}
 	if f.result != "" {
-		keys = []keyHint{{"Enter", i18n.T("К списку")}}
+		keys = []keyHint{{"Enter", i18n.T("action.back_to_list")}}
 	}
 	foot := keysBar(keys, m.w)
 	rows := max(1, m.h-2-len(foot)-2)
 	w := max(1, m.w-4)
 
-	lines := []string{sBrand.Render(i18n.T("Импорт паролей")), ""}
+	lines := []string{sBrand.Render(i18n.T("import.title")), ""}
 	if f.result == "" {
-		lines = append(lines, sHi.Render(padRight(i18n.T("Файл CSV"), labelWidth(12, i18n.T("Файл CSV"))))+f.input.View(), "",
-			sDim.Render(i18n.T("Введите путь или перетащите файл в это окно.")), "",
+		lines = append(lines, sHi.Render(padRight(i18n.T("import.csv_file"), labelWidth(12, i18n.T("import.csv_file"))))+f.input.View(), "",
+			sDim.Render(i18n.T("import.enter_path")), "",
 			sFg.Render("Google Chrome"),
-			sDim.Render("  "+i18n.T("chrome://password-manager/settings → «Экспорт паролей» → «Скачать файл»")), "",
+			sDim.Render("  "+i18n.T("import.chrome_steps")), "",
 			sFg.Render("KeePassXC"),
-			sDim.Render("  "+i18n.T("меню «База данных» → «Экспорт» → «Файл CSV»")), "",
-			sDim.Render(i18n.T("Записи с тем же названием, логином и адресом пропускаются.")))
+			sDim.Render("  "+i18n.T("import.keepassxc_steps")), "",
+			sDim.Render(i18n.T("import.duplicates_skipped")))
 	} else {
 		lines = append(lines, sAcc.Render(f.result), "")
 		// Последняя строка нужна для числа не поместившихся предупреждений.
@@ -120,7 +120,7 @@ func (m *Model) viewImport() string {
 			lines = append(lines, sWarn.Render(t))
 		}
 		if n := len(f.warnings) - room; n > 0 {
-			lines = append(lines, sDim.Render(i18n.T("и ещё предупреждений: {0}", n)))
+			lines = append(lines, sDim.Render(i18n.T("import.more_warnings", n)))
 		}
 	}
 	for i := range lines {

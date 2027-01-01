@@ -7,7 +7,7 @@ const CLIP_FOR = 20_000;
 const worker = new Worker('worker.js');
 const waiting = [];
 worker.onmessage = (ev) => waiting.shift()(ev.data);
-worker.onerror = () => waiting.splice(0).forEach((done) => done({ error: t('Ядро не запустилось'), unlocked: false }));
+worker.onerror = () => waiting.splice(0).forEach((done) => done({ error: t('ext.core_failed'), unlocked: false }));
 const ask = (req, bytes = null) => new Promise((done) => {
   waiting.push(done);
   worker.postMessage({ req, file: bytes }, bytes ? [bytes.buffer] : []);
@@ -48,7 +48,7 @@ async function store(r) {
     await saveVault(bytes, true);
   } catch (e) {
     const { unlocked } = await ask({ op: 'rollback' });
-    return { error: t('Не сохранено: {0}', e.message), unlocked };
+    return { error: t('error.not_saved_page', e.message), unlocked };
   }
   const done = await ask({ op: 'commit' });
   return done.error ? done : { ...r, unlocked: true };
@@ -57,7 +57,7 @@ async function store(r) {
 async function handle(req) {
   if (Date.now() - used >= LOCK_AFTER || req.op === 'lock') {
     setTimeout(lock); // сначала уйдёт ответ
-    return req.op === 'lock' ? { unlocked: false } : { error: t('База закрыта'), unlocked: false };
+    return req.op === 'lock' ? { unlocked: false } : { error: t('vault.locked'), unlocked: false };
   }
   if (req.op !== 'status') used = Date.now();
   const r = await ask(req, req.op === 'unlock' ? await load('vault') : null);

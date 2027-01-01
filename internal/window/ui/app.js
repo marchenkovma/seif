@@ -52,7 +52,7 @@ async function run(action, statusId = 'status') {
 
 function revealMaster(on) {
   $('pw1').type = $('pw2').type = on ? 'text' : 'password';
-  $('show-master').textContent = on ? t('Скрыть') : t('Показать');
+  $('show-master').textContent = on ? t('action.hide') : t('action.show');
 }
 $('show-master').addEventListener('click', () => revealMaster($('pw1').type === 'password'));
 
@@ -75,9 +75,9 @@ async function showLock(message = '') {
   $('lock').hidden = false;
   const r = await call({ op: 'status' });
   creating = Boolean(r.noVault);
-  $('path').textContent = creating ? t('Новая база: {0}', r.path) : r.path;
+  $('path').textContent = creating ? t('vault.new_path', r.path) : r.path;
   $('again').hidden = !creating;
-  $('open').textContent = creating ? t('Создать базу') : t('Открыть');
+  $('open').textContent = creating ? t('action.create_vault') : t('action.open');
   say(message, false, 'lock-status');
   $('pw1').focus();
 }
@@ -94,10 +94,10 @@ $('unlock').addEventListener('submit', (ev) => {
   run(async () => {
     const password = $('pw1').value;
     if (creating) {
-      if ([...password].length < MIN_MASTER) throw new Error(t('Нужно не меньше {0} символов', MIN_MASTER));
-      if (password !== $('pw2').value) throw new Error(t('Пароли не совпадают'));
+      if ([...password].length < MIN_MASTER) throw new Error(t('master.too_short', MIN_MASTER));
+      if (password !== $('pw2').value) throw new Error(t('master.mismatch'));
     }
-    say(creating ? t('Создаю базу…') : t('Проверяю пароль…'), false, 'lock-status');
+    say(creating ? t('vault.creating') : t('unlock.checking'), false, 'lock-status');
     $('open').disabled = true;
     $('open').ariaBusy = 'true';
     try {
@@ -116,7 +116,7 @@ $('unlock').addEventListener('submit', (ev) => {
 $('close').addEventListener('click', () => run(async () => {
   if (!mayLeave()) return;
   await call({ op: 'lock' });
-  await showLock(t('База закрыта'));
+  await showLock(t('vault.locked'));
 }));
 
 // ---------- список ----------
@@ -145,8 +145,8 @@ async function refresh() {
   mark();
   const total = r.total ?? 0;
   $('count').textContent = !total
-    ? ($('query').value || folder !== null ? t('Ничего не найдено') : t('База пустая: создайте запись или импортируйте пароли'))
-    : total > items.length ? t('Показано {0} из {1}, уточните поиск', items.length, total) : t('Записей: {0}', total);
+    ? ($('query').value || folder !== null ? t('list.no_match') : t('window.empty'))
+    : total > items.length ? t('list.shown_of', items.length, total) : t('list.count', total);
 }
 
 // drawFolders обновляет выбор папки. Возвращает false, если выбранной папки
@@ -155,8 +155,8 @@ function drawFolders(list) {
   const named = list.filter((f) => f.name);
   const all = list.reduce((sum, f) => sum + f.count, 0);
   $('folders').replaceChildren(
-    new Option(t('Все папки ({0})', all), '*'),
-    ...list.map((f) => new Option(`${f.name || t('Без папки')} (${f.count})`, `=${f.name}`)),
+    new Option(t('folder.all', all), '*'),
+    ...list.map((f) => new Option(`${f.name || t('folder.none')} (${f.count})`, `=${f.name}`)),
   );
   $('folder-names').replaceChildren(...named.map((f) => new Option(f.name)));
   $('folders').hidden = !named.length;
@@ -200,7 +200,7 @@ $('query').addEventListener('keydown', (ev) => {
 function mayLeave() {
   if (!dirty || discard) return true;
   discard = true;
-  say(t('Есть несохранённые изменения. Сохраните их или повторите действие, чтобы отбросить'), true);
+  say(t('editor.unsaved'), true);
   return false;
 }
 
@@ -209,12 +209,12 @@ function setDirty(on) {
   discard = false;
   $('save').disabled = !on;
   armed = false;
-  $('delete').textContent = t('Удалить');
+  $('delete').textContent = t('action.delete');
 }
 
 function reveal(on) {
   $('password').type = on ? 'text' : 'password';
-  $('show').textContent = on ? t('Скрыть') : t('Показать');
+  $('show').textContent = on ? t('action.hide') : t('action.show');
 }
 
 function closeForm() {
@@ -231,7 +231,7 @@ function closeForm() {
 function openForm(entry) {
   current = entry;
   for (const f of FIELDS) $(f).value = entry[f] ?? '';
-  $('heading').textContent = entry.id ? entry.title : t('Новая запись');
+  $('heading').textContent = entry.id ? entry.title : t('editor.new_title');
   $('copies').hidden = $('delete').hidden = !entry.id;
   $('form').hidden = false;
   $('empty').hidden = true;
@@ -248,7 +248,7 @@ async function select(id) {
 
 async function copy(id, field) {
   await call({ op: 'copy', entry: id, field });
-  say(field === 'password' ? t('Пароль скопирован, буфер очистится через 20 с') : t('Логин скопирован, буфер очистится через 20 с'));
+  say(field === 'password' ? t('clipboard.password_copied') : t('clipboard.username_copied'));
 }
 
 $('new').addEventListener('click', () => run(async () => {
@@ -265,7 +265,7 @@ $('generate').addEventListener('click', () => run(async () => {
   $('password').value = (await call({ op: 'generate' })).password;
   setDirty(true);
   reveal(true);
-  say(t('Новый пароль ещё не сохранён'));
+  say(t('editor.generated_unsaved'));
 }));
 
 $('form').addEventListener('submit', (ev) => {
@@ -278,21 +278,21 @@ $('form').addEventListener('submit', (ev) => {
     setDirty(false);
     await refresh();
     openForm((await call({ op: 'get', entry: r.entry })).data);
-    say(t('Сохранено'));
+    say(t('editor.saved'));
   });
 });
 
 $('delete').addEventListener('click', () => run(async () => {
   if (!armed) {
     armed = true;
-    $('delete').textContent = t('Точно удалить?');
+    $('delete').textContent = t('action.delete_confirm');
     return;
   }
   const { title } = current;
   await call({ op: 'delete', entry: current.id });
   closeForm();
   await refresh();
-  say(t('Запись «{0}» удалена', title));
+  say(t('entry.deleted', title));
 }));
 
 // ---------- импорт ----------
@@ -308,8 +308,8 @@ $('import-form').addEventListener('submit', (ev) => {
   ev.preventDefault();
   run(async () => {
     const f = $('csv').files[0];
-    if (!f) throw new Error(t('Выберите файл CSV'));
-    if (f.size > MAX_CSV) throw new Error(t('Файл больше 5 МБ'));
+    if (!f) throw new Error(t('import.choose_csv'));
+    if (f.size > MAX_CSV) throw new Error(t('import.too_large'));
     const csv = await new Promise((resolve, reject) => {
       const r = new FileReader();
       r.onload = () => resolve(r.result.slice(r.result.indexOf(',') + 1)); // base64 из data:
@@ -318,7 +318,7 @@ $('import-form').addEventListener('submit', (ev) => {
     });
     const r = await call({ op: 'import', csv });
     $('import-form').reset();
-    say(t('Добавлено: {0}, пропущено повторов: {1}. Теперь удалите CSV: пароли в нём не зашифрованы.', r.added ?? 0, r.dup ?? 0), false, 'import-status');
+    say(t('import.added_delete_csv', r.added ?? 0, r.dup ?? 0), false, 'import-status');
     $('warnings').replaceChildren(...(r.warnings ?? []).map((w) => {
       const li = document.createElement('li');
       li.textContent = w;
@@ -369,7 +369,7 @@ for (const type of ['keydown', 'pointerdown']) {
 setInterval(async () => {
   if ($('vault').hidden || busy) return;
   const r = await call({ op: 'status' });
-  if (!r.unlocked && !$('vault').hidden && !busy) await showLock(t('База закрыта после 5 минут бездействия'));
+  if (!r.unlocked && !$('vault').hidden && !busy) await showLock(t('vault.locked_idle'));
 }, 2000);
 
 // Вернулись в окно: показать то, что за это время добавили из браузера.

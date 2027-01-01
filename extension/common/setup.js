@@ -32,19 +32,19 @@ own.init({ on, say, refresh });
 
 on('create', 'submit', 'create-status', async () => {
   const password = $('pw1').value;
-  if ([...password].length < MIN_MASTER) throw new Error(t('Нужно не меньше {0} символов', MIN_MASTER));
-  if (password !== $('pw2').value) throw new Error(t('Пароли не совпадают'));
+  if ([...password].length < MIN_MASTER) throw new Error(t('master.too_short', MIN_MASTER));
+  if (password !== $('pw2').value) throw new Error(t('master.mismatch'));
   await own.beforeCreate();
-  say('create-status', t('Создаю базу…'));
+  say('create-status', t('vault.creating'));
   await call({ op: 'create', password });
   $('create').reset();
-  say('create-status', t('База создана и открыта. Можно импортировать CSV или добавить записи через значок Сейфа.'));
+  say('create-status', t('setup.created'));
   await refresh();
 });
 
 on('import', 'submit', 'import-status', async () => {
   const f = $('csv').files[0];
-  if (f.size > MAX_CSV) throw new Error(t('Файл больше 5 МБ'));
+  if (f.size > MAX_CSV) throw new Error(t('import.too_large'));
   const csv = await new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(r.result.slice(r.result.indexOf(',') + 1)); // base64 из data:
@@ -56,10 +56,10 @@ on('import', 'submit', 'import-status', async () => {
   try {
     r = await call({ op: 'import', csv });
   } catch (e) {
-    throw e.locked ? new Error(t('База закрыта. Откройте её через значок Сейфа и повторите импорт')) : e;
+    throw e.locked ? new Error(t('import.vault_locked')) : e;
   }
   $('import').reset();
-  say('import-status', t('Добавлено: {0}, пропущено повторов: {1}. Теперь удалите CSV: пароли в нём не зашифрованы.', r.added ?? 0, r.dup ?? 0));
+  say('import-status', t('import.added_delete_csv', r.added ?? 0, r.dup ?? 0));
   $('warnings').replaceChildren(...(r.warnings ?? []).map((w) => {
     const li = document.createElement('li');
     li.textContent = w;

@@ -18,8 +18,8 @@ function connect() {
   p.onDisconnect.addListener(() => {
     const reason = chrome.runtime.lastError?.message ?? '';
     const error = /not found|forbidden/i.test(reason)
-      ? t('Chrome не находит программу Сейф. Установите её, а если скачали архив, запустите из его папки install.cmd')
-      : t('Соединение с программой Сейф закрыто. {0}', reason);
+      ? t('ext.program_not_found')
+      : t('ext.disconnected', reason);
     if (port === p) port = null;
     for (const done of waiting.values()) done({ error, unlocked: false });
     waiting.clear();

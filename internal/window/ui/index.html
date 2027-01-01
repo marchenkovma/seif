@@ -4,74 +4,74 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{{CSP}}">
 <meta name="seif-key" content="{{KEY}}">
-<title>Сейф</title>
+<title>app.name</title>
 <style>{{CSS}}</style>
 </head>
 <body>
 <main id="lock" hidden>
   <form id="unlock" autocomplete="off">
-    <h1>Сейф</h1>
+    <h1>app.name</h1>
     <p id="path"></p>
-    <label for="pw1">Мастер-пароль</label>
+    <label for="pw1">master.label</label>
     <div class="row">
       <input id="pw1" type="password" autocomplete="off">
-      <button id="show-master" type="button">Показать</button>
+      <button id="show-master" type="button">action.show</button>
     </div>
     <div id="again" hidden>
-      <label for="pw2">Ещё раз</label>
+      <label for="pw2">master.repeat</label>
       <input id="pw2" type="password" autocomplete="off">
-      <p>Не короче 12 символов, удобно взять 4–5 случайных слов. Забытый мастер-пароль восстановить нельзя.</p>
+      <p>master.rules</p>
     </div>
-    <button id="open" class="main">Открыть</button>
+    <button id="open" class="main">action.open</button>
     <p id="lock-status" role="status"></p>
     <div id="lock-foot">
-      <button class="settings link" type="button">Настройки</button>
-      <select class="lang" aria-label="Язык">{{LANGS}}</select>
+      <button class="settings link" type="button">settings.title</button>
+      <select class="lang" aria-label="settings.language">{{LANGS}}</select>
     </div>
   </form>
 </main>
 
 <main id="vault" hidden>
   <header>
-    <input id="query" type="search" placeholder="Поиск: название, логин, адрес, папка" aria-label="Поиск" autocomplete="off">
-    <button id="new" type="button">Новая запись</button>
-    <button id="import" type="button">Импорт</button>
-    <button id="close" type="button">Закрыть базу</button>
-    <button class="settings" type="button">Настройки</button>
+    <input id="query" type="search" placeholder="list.search_hint" aria-label="list.search" autocomplete="off">
+    <button id="new" type="button">editor.new_title</button>
+    <button id="import" type="button">action.import</button>
+    <button id="close" type="button">action.close_vault</button>
+    <button class="settings" type="button">settings.title</button>
   </header>
   <section id="side">
-    <select id="folders" aria-label="Папка" hidden></select>
+    <select id="folders" aria-label="field.folder" hidden></select>
     <ul id="list"></ul>
     <p id="count"></p>
   </section>
   <section id="detail">
-    <p id="empty">Выберите запись слева или создайте новую.</p>
+    <p id="empty">window.choose_or_create</p>
     <form id="form" autocomplete="off" hidden>
       <h2 id="heading"></h2>
       <div id="copies" class="row">
-        <button id="copy-password" class="main" type="button">Копировать пароль</button>
-        <button id="copy-username" type="button">Копировать логин</button>
+        <button id="copy-password" class="main" type="button">action.copy_password</button>
+        <button id="copy-username" type="button">action.copy_username</button>
       </div>
-      <label for="title">Название</label>
+      <label for="title">field.title</label>
       <input id="title">
-      <label for="username">Логин</label>
+      <label for="username">field.username</label>
       <input id="username" autocomplete="off">
-      <label for="password">Пароль</label>
+      <label for="password">field.password</label>
       <div class="row">
         <input id="password" type="password" autocomplete="off">
-        <button id="show" type="button">Показать</button>
-        <button id="generate" type="button">Сгенерировать</button>
+        <button id="show" type="button">action.show</button>
+        <button id="generate" type="button">action.generate</button>
       </div>
-      <label for="url">Адрес сайта</label>
+      <label for="url">field.website</label>
       <input id="url">
-      <label for="folder">Папка</label>
+      <label for="folder">field.folder</label>
       <input id="folder" list="folder-names">
       <datalist id="folder-names"></datalist>
-      <label for="notes">Заметки</label>
+      <label for="notes">field.notes</label>
       <textarea id="notes"></textarea>
       <div class="row">
-        <button id="save" class="main" disabled>Сохранить</button>
-        <button id="delete" class="danger" type="button">Удалить</button>
+        <button id="save" class="main" disabled>action.save</button>
+        <button id="delete" class="danger" type="button">action.delete</button>
       </div>
     </form>
   </section>
@@ -80,27 +80,27 @@
 
 <dialog id="import-dialog" aria-labelledby="import-title">
   <form id="import-form">
-    <h2 id="import-title">Импорт паролей</h2>
-    <p><b>Google Chrome:</b> chrome://password-manager/settings → «Экспорт паролей» → «Скачать файл»</p>
-    <p><b>KeePassXC:</b> меню «База данных» → «Экспорт» → «Файл CSV»</p>
-    <p>Записи с тем же названием, логином и адресом пропускаются.</p>
-    <input id="csv" type="file" accept=".csv,.txt" aria-label="Файл CSV">
+    <h2 id="import-title">import.title</h2>
+    <p><b>Google Chrome:</b> import.chrome_steps</p>
+    <p><b>KeePassXC:</b> import.keepassxc_steps</p>
+    <p>import.duplicates_skipped</p>
+    <input id="csv" type="file" accept=".csv,.txt" aria-label="import.csv_file">
     <p id="import-status" role="status"></p>
     <ul id="warnings"></ul>
     <div class="row">
-      <button class="main">Импортировать</button>
-      <button id="import-close" type="button">Закрыть</button>
+      <button class="main">action.import_run</button>
+      <button id="import-close" type="button">action.close</button>
     </div>
   </form>
 </dialog>
 <dialog id="settings" aria-labelledby="settings-title">
-  <h2 id="settings-title">Настройки</h2>
-  <p class="row"><label for="settings-lang">Язык</label> <select id="settings-lang" class="lang">{{LANGS}}</select></p>
-  <h3>О Сейфе</h3>
-  <p><span>Версия</span> {{VERSION}}</p>
-  <p>Личный менеджер паролей. Все записи лежат в одном зашифрованном файле, сеть для работы не нужна.</p>
-  <p><span>Исходный код:</span> <button id="site" class="link" type="button">github.com/marchenkovma/seif</button></p>
-  <form method="dialog"><button class="main">Закрыть</button></form>
+  <h2 id="settings-title">settings.title</h2>
+  <p class="row"><label for="settings-lang">settings.language</label> <select id="settings-lang" class="lang">{{LANGS}}</select></p>
+  <h3>about.title</h3>
+  <p><span>about.version</span> {{VERSION}}</p>
+  <p>about.description</p>
+  <p><span>about.source</span> <button id="site" class="link" type="button">github.com/marchenkovma/seif</button></p>
+  <form method="dialog"><button class="main">action.close</button></form>
 </dialog>
 <script type="application/json" id="words">{{WORDS}}</script>
 <script>{{JS}}</script>

@@ -1,9 +1,9 @@
 // Package i18n переводит сообщения Сейфа.
 //
-// Ключ перевода — сама русская строка, поэтому в коде видно, что увидит
-// пользователь. Переводы лежат в locales/*.json и общие для программ, окна
-// и расширений. Подстановки пишутся как {0}, {1}: в переводе их порядок
-// может быть другим. Полноту переводов проверяет i18n_test.go.
+// В коде стоят ключи вида "settings.title", а тексты на всех языках, включая
+// русский, лежат в locales/*.json. Они общие для программ, окна и расширений.
+// Подстановки пишутся как {0}, {1}: в переводе их порядок может быть другим.
+// Полноту переводов проверяет i18n_test.go.
 package i18n
 
 import (
@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"sync/atomic"
 )
 
@@ -24,7 +25,8 @@ var files embed.FS
 //go:embed i18n.js
 var Script string
 
-// Source — язык исходных строк.
+// Source — основной язык: на нём пишут новые тексты, с ним тесты сверяют
+// переводы, и он действует, пока не выбран другой.
 const Source = "ru"
 
 // Languages — языки интерфейса: код и название на этом языке.
@@ -46,8 +48,16 @@ type catalog struct {
 	text map[string]string
 }
 
-// Пока язык не выбран, строки остаются русскими.
 var active atomic.Pointer[catalog]
+
+var fallback = sync.OnceValue(func() *catalog { return &catalog{Source, Catalog(Source)} })
+
+func current() *catalog {
+	if c := active.Load(); c != nil {
+		return c
+	}
+	return fallback()
+}
 
 // Match подбирает язык интерфейса к системному: "de_AT.UTF-8" → "de".
 // Для неизвестного языка возвращает английский, для пустой строки — "".
@@ -120,19 +130,11 @@ func Use(tag string) {
 }
 
 // Lang возвращает код выбранного языка.
-func Lang() string {
-	if c := active.Load(); c != nil {
-		return c.lang
-	}
-	return Source
-}
+func Lang() string { return current().lang }
 
-// Catalog возвращает все переводы на этот язык. Для русского он пустой.
+// Catalog возвращает все тексты на этом языке.
 func Catalog(lang string) map[string]string {
 	text := map[string]string{}
-	if lang == Source {
-		return text
-	}
 	raw, err := files.ReadFile("locales/" + lang + ".json")
 	if err == nil {
 		err = json.Unmarshal(raw, &text)
@@ -143,13 +145,11 @@ func Catalog(lang string) map[string]string {
 	return text
 }
 
-// T переводит строку и подставляет значения вместо {0}, {1}…
-func T(source string, args ...any) string {
-	text := source
-	if c := active.Load(); c != nil {
-		if t, ok := c.text[source]; ok {
-			text = t
-		}
+// T возвращает текст по ключу и подставляет значения вместо {0}, {1}…
+func T(key string, args ...any) string {
+	text, ok := current().text[key]
+	if !ok {
+		text = key
 	}
 	if len(args) == 0 {
 		return text
@@ -164,11 +164,11 @@ func T(source string, args ...any) string {
 // failure переводится, когда её показывают, а не когда создают: язык
 // к этому времени уже выбран.
 type failure struct {
-	source string
-	args   []any
+	key  string
+	args []any
 }
 
-func (f *failure) Error() string { return T(f.source, f.args...) }
+func (f *failure) Error() string { return T(f.key, f.args...) }
 
 func (f *failure) Unwrap() []error {
 	var out []error
@@ -182,4 +182,4 @@ func (f *failure) Unwrap() []error {
 
 // Error создаёт ошибку с переводимым текстом. Ошибки среди args видны
 // через errors.Is и errors.As.
-func Error(source string, args ...any) error { return &failure{source, args} }
+func Error(key string, args ...any) error { return &failure{key, args} }

@@ -1,3 +1,5 @@
+/* Пока i18n.js не подставил тексты, в разметке стоят ключи: их не показываем. */
+html:not([lang]) { visibility: hidden; }
 :root { color-scheme: light dark; --line: light-dark(#d5d9de, #3a4048); --dim: light-dark(#5b6470, #9aa4b0); --accent: light-dark(#1f6b52, #2f8a6a); --accent-text: light-dark(#1f6b52, #78d6aa); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

@@ -28,16 +28,16 @@ func main() {
 	// Chrome запускает программу с адресом расширения в первом аргументе.
 	if len(os.Args) > 1 && strings.HasPrefix(os.Args[1], "chrome-extension://") {
 		if err := nativehost.Run(os.Args[1], vault.DefaultPath(), os.Stdin, os.Stdout); err != nil {
-			fmt.Fprintln(os.Stderr, i18n.T("Ошибка: {0}", err))
+			fmt.Fprintln(os.Stderr, i18n.T("error.prefix", err))
 			os.Exit(1)
 		}
 		return
 	}
 
-	path := flag.String("f", vault.DefaultPath(), i18n.T("Файл базы"))
-	lockAfter := flag.Duration("lock", 5*time.Minute, i18n.T("автоблокировка после бездействия, 0 — не блокировать"))
-	clipFor := flag.Duration("clip", 20*time.Second, i18n.T("через сколько очищать буфер обмена (не меньше 5s)"))
-	lang := flag.String("lang", "", i18n.T("язык: en, ru, de и другие"))
+	path := flag.String("f", vault.DefaultPath(), i18n.T("vault.file"))
+	lockAfter := flag.Duration("lock", 5*time.Minute, i18n.T("cli.flag.lock"))
+	clipFor := flag.Duration("clip", 20*time.Second, i18n.T("cli.flag.clip"))
+	lang := flag.String("lang", "", i18n.T("cli.flag.lang"))
 	flag.Usage = usage
 	flag.Parse()
 	i18n.Use(*lang)
@@ -58,22 +58,13 @@ func main() {
 		os.Exit(2)
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, i18n.T("Ошибка: {0}", err))
+		fmt.Fprintln(os.Stderr, i18n.T("error.prefix", err))
 		os.Exit(1)
 	}
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, i18n.T(`Сейф — менеджер паролей.
-
-Запуск:
-  seif [флаги]                  открыть базу (если её нет — создать)
-  seif [флаги] import файл.csv  перенести пароли из CSV в базу
-  seif [флаги] passwd           сменить мастер-пароль
-  seif version                  показать версию
-
-Флаги пишутся до команды:
-`))
+	fmt.Fprint(os.Stderr, i18n.T("cli.usage"))
 	flag.PrintDefaults()
 }
 
@@ -108,14 +99,14 @@ func runImport(path, csvPath string) error {
 	if err != nil {
 		return fmt.Errorf("%s: %w", csvPath, err)
 	}
-	fmt.Fprint(os.Stderr, i18n.T("В файле {0} найдено записей: {1}\n", csvPath, len(res.Entries)))
+	fmt.Fprint(os.Stderr, i18n.T("cli.import.found", csvPath, len(res.Entries)))
 
 	var (
 		s *vault.Store
 		d *vault.Data
 	)
 	if vault.Exists(path) {
-		pw, err := readPassword(i18n.T("Мастер-пароль") + ": ")
+		pw, err := readPassword(i18n.T("master.label") + ": ")
 		if err != nil {
 			return err
 		}
@@ -125,7 +116,7 @@ func runImport(path, csvPath string) error {
 			return err
 		}
 	} else {
-		fmt.Fprint(os.Stderr, i18n.T("Базы {0} ещё нет, создаю новую.\n", path))
+		fmt.Fprint(os.Stderr, i18n.T("cli.import.creating", path))
 		pw, err := readNewMaster()
 		if err != nil {
 			return err
@@ -145,15 +136,15 @@ func runImport(path, csvPath string) error {
 		}
 	}
 	for _, w := range append(res.Warnings, warnings...) {
-		fmt.Fprintln(os.Stderr, i18n.T("  внимание: {0}", w))
+		fmt.Fprintln(os.Stderr, i18n.T("cli.import.warning", w))
 	}
-	fmt.Fprint(os.Stderr, i18n.T("Готово: добавлено {0}, пропущено повторов {1}. Всего в базе: {2}.\n", added, dup, len(d.Entries)))
-	fmt.Fprint(os.Stderr, i18n.T("\nТеперь удалите {0} и другие незашифрованные файлы с паролями: пока они лежат на диске, от шифрования мало толку.\n", csvPath))
+	fmt.Fprint(os.Stderr, i18n.T("cli.import.done", added, dup, len(d.Entries)))
+	fmt.Fprint(os.Stderr, i18n.T("cli.import.delete_csv", csvPath))
 	return nil
 }
 
 func runPasswd(path string) error {
-	pw, err := readPassword(i18n.T("Текущий мастер-пароль") + ": ")
+	pw, err := readPassword(i18n.T("master.current") + ": ")
 	if err != nil {
 		return err
 	}
@@ -171,7 +162,7 @@ func runPasswd(path string) error {
 	if err := s.ChangeMaster(np, d); err != nil {
 		return err
 	}
-	fmt.Fprint(os.Stderr, i18n.T("Мастер-пароль изменён.\nПредыдущая версия базы ({0}.bak) открывается старым паролем.\nЕсли старый пароль мог кто-то узнать, удалите этот файл.\n", path))
+	fmt.Fprint(os.Stderr, i18n.T("cli.passwd.done", path))
 	return nil
 }
 
@@ -180,23 +171,23 @@ func readPassword(prompt string) ([]byte, error) {
 	pw, err := term.ReadPassword(int(os.Stdin.Fd()))
 	fmt.Fprintln(os.Stderr)
 	if err != nil {
-		return nil, i18n.Error("не удалось прочитать пароль: {0}", err)
+		return nil, i18n.Error("master.error.read", err)
 	}
 	return pw, nil
 }
 
 func readNewMaster() ([]byte, error) {
 	for range 3 {
-		a, err := readPassword(i18n.T("Новый мастер-пароль") + ": ")
+		a, err := readPassword(i18n.T("master.new") + ": ")
 		if err != nil {
 			return nil, err
 		}
 		if utf8.RuneCount(a) < vault.MinMasterLen {
 			clear(a)
-			fmt.Fprintln(os.Stderr, i18n.T("Нужно не меньше {0} символов. Удобно взять 4–5 случайных слов.", vault.MinMasterLen))
+			fmt.Fprintln(os.Stderr, i18n.T("master.too_short_hint", vault.MinMasterLen))
 			continue
 		}
-		b, err := readPassword(i18n.T("Ещё раз") + ": ")
+		b, err := readPassword(i18n.T("master.repeat") + ": ")
 		if err != nil {
 			clear(a)
 			return nil, err
@@ -207,7 +198,7 @@ func readNewMaster() ([]byte, error) {
 			return a, nil
 		}
 		clear(a)
-		fmt.Fprintln(os.Stderr, i18n.T("Пароли не совпадают, попробуйте ещё раз."))
+		fmt.Fprintln(os.Stderr, i18n.T("master.mismatch_retry"))
 	}
-	return nil, i18n.Error("мастер-пароль не задан")
+	return nil, i18n.Error("master.error.not_set")
 }

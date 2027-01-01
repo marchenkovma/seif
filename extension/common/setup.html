@@ -1,66 +1,66 @@
 <!doctype html>
-<html lang="ru">
+<html>
 <meta charset="utf-8">
-<title>Сейф: база паролей</title>
+<title>setup.page_title</title>
 <link rel="stylesheet" href="popup.css">
 <body class="page">
-<h1>База паролей</h1>
+<h1>setup.title</h1>
 <p id="current"></p>
 <div class="row">
-  <button id="copy" class="main" type="button" hidden>Сохранить копию</button>
-  <button id="backup" type="button" hidden>Сохранить предыдущую версию</button>
+  <button id="copy" class="main" type="button" hidden>action.save_copy</button>
+  <button id="backup" type="button" hidden>action.save_previous</button>
 </div>
 <p id="status" role="status"></p>
 
 <section id="load-section" hidden>
-  <h2>Загрузить базу из файла</h2>
-  <p>Подойдёт копия Сейфа или notes.dat из программы Сейф. Сам файл не меняется.</p>
+  <h2>setup.load_title</h2>
+  <p>setup.load_info</p>
   <form id="load">
-    <input id="file" type="file" aria-label="Файл базы" required>
-    <button>Загрузить</button>
+    <input id="file" type="file" aria-label="vault.file" required>
+    <button>action.load</button>
     <p id="load-status" role="status"></p>
   </form>
 </section>
 
 <section id="create-section">
-  <h2>Новая база</h2>
+  <h2>vault.new</h2>
   <form id="create">
-    <label for="pw1">Мастер-пароль, не короче 12 символов. Удобно взять 4–5 случайных слов</label>
+    <label for="pw1">master.label_rules</label>
     <input id="pw1" type="password" autocomplete="new-password" required>
-    <label for="pw2">Ещё раз</label>
+    <label for="pw2">master.repeat</label>
     <input id="pw2" type="password" autocomplete="new-password" required>
-    <p>Забытый мастер-пароль восстановить нельзя.</p>
-    <button>Создать базу</button>
+    <p>master.unrecoverable</p>
+    <button>action.create_vault</button>
     <p id="create-status" role="status"></p>
   </form>
 </section>
 
 <section>
-  <h2>Импорт из Chrome и KeePassXC</h2>
+  <h2>import.title_browsers</h2>
   <ul class="steps">
-    <li><b>Google Chrome:</b> chrome://password-manager/settings → «Экспорт паролей» → «Скачать файл»</li>
-    <li><b>KeePassXC:</b> меню «База данных» → «Экспорт» → «Файл CSV»</li>
-    <li><b>Своя таблица:</b> CSV с заголовком название;логин;пароль;адрес;папка;заметки.</li>
+    <li><b>Google Chrome:</b> import.chrome_steps</li>
+    <li><b>KeePassXC:</b> import.keepassxc_steps</li>
+    <li><b>import.own_table</b> import.csv_header</li>
   </ul>
-  <p>Записи с тем же названием, логином и адресом пропускаются.</p>
+  <p>import.duplicates_skipped</p>
   <form id="import">
-    <input id="csv" type="file" accept=".csv,.txt" aria-label="Файл CSV" required>
-    <button>Импортировать</button>
+    <input id="csv" type="file" accept=".csv,.txt" aria-label="import.csv_file" required>
+    <button>action.import_run</button>
     <p id="import-status" role="status"></p>
     <ul id="warnings"></ul>
   </form>
 </section>
 <section id="quick" hidden>
-  <h2>Быстрый вход</h2>
+  <h2>quick.title</h2>
   <p id="shortcut"></p>
   <p id="sites-note"></p>
   <ul id="sites"></ul>
 </section>
 <section id="about">
-  <h2>О Сейфе</h2>
-  <p><span>Версия</span> <span id="version"></span></p>
-  <p>Все записи лежат в зашифрованной базе, сеть не используется.</p>
-  <p><span>Исходный код:</span> <a href="https://github.com/marchenkovma/seif" target="_blank" rel="noopener noreferrer">github.com/marchenkovma/seif</a></p>
+  <h2>about.title</h2>
+  <p><span>about.version</span> <span id="version"></span></p>
+  <p>about.offline</p>
+  <p><span>about.source</span> <a href="https://github.com/marchenkovma/seif" target="_blank" rel="noopener noreferrer">github.com/marchenkovma/seif</a></p>
 </section>
 <script type="module" src="setup.js"></script>
 </body>

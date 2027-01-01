@@ -45,7 +45,7 @@ func (s *Session) edit(r Request) (out Response, err error) {
 		return out, nil
 	case "commit":
 		if s.nextData == nil {
-			return out, i18n.Error("нет изменений для сохранения")
+			return out, i18n.Error("editor.error.no_changes")
 		}
 		if s.nextStore != s.store {
 			s.store.Close()
@@ -55,7 +55,7 @@ func (s *Session) edit(r Request) (out Response, err error) {
 		return out, nil
 	case "create":
 		if utf8.RuneCountInString(r.Password) < vault.MinMasterLen {
-			return out, i18n.Error("мастер-пароль должен быть не короче {0} символов", vault.MinMasterLen)
+			return out, i18n.Error("master.error.too_short", vault.MinMasterLen)
 		}
 		pw := []byte(r.Password)
 		defer clear(pw)
@@ -110,7 +110,7 @@ func (s *Session) edit(r Request) (out Response, err error) {
 		added, dup, warnings := importer.Merge(next, res.Entries)
 		warnings = append(res.Warnings, warnings...)
 		if n := len(warnings) - maxWarnings; n > 0 {
-			warnings = append(warnings[:maxWarnings], i18n.T("и ещё предупреждений: {0}", n))
+			warnings = append(warnings[:maxWarnings], i18n.T("import.more_warnings", n))
 		}
 		if added == 0 {
 			return Response{Dup: dup, Warnings: warnings}, nil // записывать нечего
@@ -125,7 +125,7 @@ func (s *Session) edit(r Request) (out Response, err error) {
 func (s *Session) prepare(store *vault.Store, data *vault.Data) (out Response, err error) {
 	if s.Path != "" {
 		if err := store.Save(data); err != nil {
-			return out, i18n.Error("не сохранено: {0}", err)
+			return out, i18n.Error("error.not_saved", err)
 		}
 		s.data = data
 		return out, nil
@@ -148,7 +148,7 @@ func (s *Session) rollback() {
 // save добавляет или меняет запись и возвращает её ID.
 func save(d *vault.Data, in *Entry) (string, error) {
 	if in == nil || strings.TrimSpace(in.Title) == "" {
-		return "", i18n.Error("укажите название")
+		return "", i18n.Error("entry.error.title_required")
 	}
 	now := time.Now()
 	i := len(d.Entries)
@@ -157,7 +157,7 @@ func save(d *vault.Data, in *Entry) (string, error) {
 	} else if i = d.Index(in.ID); i < 0 {
 		return "", errNoEntry
 	} else if !d.Entries[i].Updated.Equal(in.Updated) {
-		return "", i18n.Error("эту запись тем временем изменили в другом окне. Откройте её заново")
+		return "", i18n.Error("editor.error.changed_elsewhere")
 	}
 	e := &d.Entries[i]
 	e.Title, e.Username, e.Password = strings.TrimSpace(in.Title), strings.TrimSpace(in.Username), in.Password

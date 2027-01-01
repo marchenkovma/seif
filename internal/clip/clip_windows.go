@@ -53,7 +53,7 @@ func Set(text string) (Token, error) {
 	err = func() error {
 		defer procCloseClipboard.Call()
 		if r, _, e := procEmptyClipboard.Call(); r == 0 {
-			return i18n.Error("Не удалось очистить буфер обмена: {0}", e)
+			return i18n.Error("clipboard.error.clear", e)
 		}
 		data := unsafe.Slice((*byte)(unsafe.Pointer(&u16[0])), len(u16)*2)
 		if err := setData(cfUnicodeText, data); err != nil {
@@ -95,7 +95,7 @@ func ClearIf(t Token) error {
 	}
 	defer procCloseClipboard.Call()
 	if r, _, e := procEmptyClipboard.Call(); r == 0 {
-		return i18n.Error("Не удалось очистить буфер обмена: {0}", e)
+		return i18n.Error("clipboard.error.clear", e)
 	}
 	return nil
 }
@@ -108,7 +108,7 @@ func open() error {
 		}
 		time.Sleep(20 * time.Millisecond)
 	}
-	return i18n.Error("буфер обмена занят другой программой, попробуйте ещё раз")
+	return i18n.Error("clipboard.error.busy")
 }
 
 func registerFormat(name string) uintptr {

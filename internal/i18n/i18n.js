@@ -1,17 +1,17 @@
-// Перевод страниц. dictionary — словарь «русская строка → перевод».
+// Перевод страниц. dictionary — словарь «ключ → текст».
 let dictionary = {};
 
-function t(source, ...args) {
-  return (dictionary[source] ?? source).replace(/\{(\d)\}/g, (all, i) => (i in args ? args[i] : all));
+function t(key, ...args) {
+  return (dictionary[key] ?? key).replace(/\{(\d)\}/g, (all, i) => (i in args ? args[i] : all));
 }
 
-// localize переводит готовую разметку: тексты и подписи полей.
+// localize заменяет ключи в разметке текстами: надписи и подписи полей.
 function localize(lang, words) {
   dictionary = words;
   document.documentElement.lang = lang;
   const translate = (text) => {
-    const source = text.trim().replace(/\s+/g, ' ');
-    return source in dictionary ? text.replace(text.trim(), () => dictionary[source]) : text;
+    const key = text.trim();
+    return key in dictionary ? text.replace(key, () => dictionary[key]) : text;
   };
   const texts = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {

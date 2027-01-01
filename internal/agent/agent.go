@@ -37,7 +37,7 @@ func (a *Agent) Do(r bridge.Request) bridge.Response {
 	case a.reqs <- c:
 		return <-c.reply
 	case <-a.done:
-		return bridge.Response{ID: r.ID, Error: i18n.T("программа закрывается")}
+		return bridge.Response{ID: r.ID, Error: i18n.T("error.closing")}
 	}
 }
 

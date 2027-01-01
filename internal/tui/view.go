@@ -38,29 +38,29 @@ func (m *Model) View() string {
 // ---------- экран блокировки ----------
 
 func (m *Model) viewLock() string {
-	lines := []string{sBrand.Render(i18n.T("С Е Й Ф")), ""}
+	lines := []string{sBrand.Render(i18n.T("app.banner")), ""}
 	if m.creating {
-		lines = append(lines, sFg.Render(i18n.T("Новая база")), sDim.Render(ansi.Truncate(m.cfg.Path, 48, "…")))
+		lines = append(lines, sFg.Render(i18n.T("vault.new")), sDim.Render(ansi.Truncate(m.cfg.Path, 48, "…")))
 	} else {
 		lines = append(lines, sDim.Render(fileInfo(m.cfg.Path)))
 	}
-	lw := labelWidth(15, i18n.T("Мастер-пароль"), i18n.T("Ещё раз"))
-	lines = append(lines, "", sDim.Render(padRight(i18n.T("Мастер-пароль"), lw))+m.pw.View())
+	lw := labelWidth(15, i18n.T("master.label"), i18n.T("master.repeat"))
+	lines = append(lines, "", sDim.Render(padRight(i18n.T("master.label"), lw))+m.pw.View())
 	if m.creating {
-		lines = append(lines, sDim.Render(padRight(i18n.T("Ещё раз"), lw))+m.pw2.View())
+		lines = append(lines, sDim.Render(padRight(i18n.T("master.repeat"), lw))+m.pw2.View())
 	}
 	msg, kind := m.lockMsg, m.lockKind
 	if msg == "" && m.creating {
-		msg = i18n.T("Не меньше {0} символов. Забытый мастер-пароль восстановить нельзя.", vault.MinMasterLen)
+		msg = i18n.T("master.rules_min", vault.MinMasterLen)
 	}
 	lines = append(lines, "", kindStyle(kind).Width(46).Render(msg))
 	box := sBox.Padding(1, 3).Render(strings.Join(lines, "\n"))
 
-	keys := []keyHint{{"Enter", i18n.T("Открыть")}}
+	keys := []keyHint{{"Enter", i18n.T("action.open")}}
 	if m.creating {
-		keys = []keyHint{{"Tab", i18n.T("Другое поле")}, {"Enter", i18n.T("Создать базу")}}
+		keys = []keyHint{{"Tab", i18n.T("action.next_field")}, {"Enter", i18n.T("action.create_vault")}}
 	}
-	keys = append(keys, keyHint{"Ctrl+Q", i18n.T("Выход")})
+	keys = append(keys, keyHint{"Ctrl+Q", i18n.T("action.quit")})
 	foot := keysBar(keys, m.w)
 	area := lipgloss.Place(m.w, max(1, m.h-len(foot)), lipgloss.Center, lipgloss.Center, box)
 	return area + "\n" + strings.Join(foot, "\n")
@@ -71,32 +71,32 @@ func fileInfo(path string) string {
 	if err != nil {
 		return filepath.Base(path)
 	}
-	return i18n.T("{0} · {1} · изменён {2}", filepath.Base(path), humanSize(st.Size()), formatTime(st.ModTime()))
+	return i18n.T("backup.info", filepath.Base(path), humanSize(st.Size()), formatTime(st.ModTime()))
 }
 
 func humanSize(n int64) string {
 	switch {
 	case n < 1024:
-		return i18n.T("{0} Б", n)
+		return i18n.T("size.bytes", n)
 	case n < 1024*1024:
-		return i18n.T("{0} КБ", (n+1023)/1024)
+		return i18n.T("size.kb", (n+1023)/1024)
 	}
-	return i18n.T("{0} МБ", fmt.Sprintf("%.1f", float64(n)/1024/1024))
+	return i18n.T("size.mb", fmt.Sprintf("%.1f", float64(n)/1024/1024))
 }
 
 // ---------- список ----------
 
 func (m *Model) listKeys() []keyHint {
-	show := i18n.T("Показать")
+	show := i18n.T("action.show")
 	if m.reveal {
-		show = i18n.T("Скрыть")
+		show = i18n.T("action.hide")
 	}
 	keys := []keyHint{
-		{"Enter", i18n.T("Пароль")}, {"Ctrl+B", i18n.T("Логин")}, {"Ctrl+O", show},
-		{"Ctrl+A", i18n.T("Новая запись")}, {"Ctrl+E", i18n.T("Изменить")}, {"Ctrl+D", i18n.T("Удалить")},
-		{"Ctrl+P", i18n.T("Импорт")}, {"Ctrl+L", i18n.T("Заблокировать")},
+		{"Enter", i18n.T("field.password")}, {"Ctrl+B", i18n.T("field.username")}, {"Ctrl+O", show},
+		{"Ctrl+A", i18n.T("editor.new_title")}, {"Ctrl+E", i18n.T("action.edit")}, {"Ctrl+D", i18n.T("action.delete")},
+		{"Ctrl+P", i18n.T("action.import")}, {"Ctrl+L", i18n.T("action.lock")},
 	}
-	return append(keys, keyHint{"Ctrl+Q", i18n.T("Выход")})
+	return append(keys, keyHint{"Ctrl+Q", i18n.T("action.quit")})
 }
 
 type listLayout struct {
@@ -144,20 +144,20 @@ func (m *Model) header() string {
 	if m.data != nil {
 		n = len(m.data.Entries)
 	}
-	left := sBrand.Render(i18n.T("С Е Й Ф")) + "  " + sDim.Render(i18n.T("{0} · записей: {1}", filepath.Base(m.cfg.Path), n))
+	left := sBrand.Render(i18n.T("app.banner")) + "  " + sDim.Render(i18n.T("list.summary", filepath.Base(m.cfg.Path), n))
 	right := ""
 	if m.cfg.LockAfter > 0 {
 		rest := max(0, m.cfg.LockAfter-m.now().Sub(m.lastKey))
 		s := int(math.Ceil(rest.Seconds()))
-		right = sDim.Render(i18n.T("блокировка через {0}", fmt.Sprintf("%d:%02d", s/60, s%60)))
+		right = sDim.Render(i18n.T("status.locks_in", fmt.Sprintf("%d:%02d", s/60, s%60)))
 	}
 	return spread(left, right, m.w)
 }
 
 func (m *Model) searchLine() string {
-	left := sAcc.Render(i18n.T("Поиск") + " › ")
+	left := sAcc.Render(i18n.T("list.search") + " › ")
 	if m.query == "" {
-		left += sAcc.Render("▌") + sDim.Render(" "+i18n.T("название, логин, адрес или папка"))
+		left += sAcc.Render("▌") + sDim.Render(" "+i18n.T("list.search_fields"))
 	} else {
 		left += sHi.Render(m.query) + sAcc.Render("▌")
 	}
@@ -165,7 +165,7 @@ func (m *Model) searchLine() string {
 	if m.data != nil {
 		total = len(m.data.Entries)
 	}
-	return spread(left, sDim.Render(i18n.T("{0} из {1}", len(m.view), total)), m.w)
+	return spread(left, sDim.Render(i18n.T("list.position", len(m.view), total)), m.w)
 }
 
 func (m *Model) statusLine() string {
@@ -176,7 +176,7 @@ func (m *Model) statusLine() string {
 		if i := m.data.Index(m.confirmID); i >= 0 {
 			title = m.data.Entries[i].Title
 		}
-		s = sWarn.Render(i18n.T("Удалить «{0}»? Y или Д — да, любая другая клавиша — нет", title))
+		s = sWarn.Render(i18n.T("entry.delete_question", title))
 	case m.status != "":
 		s = kindStyle(m.statusKind).Render(m.status)
 	case m.clipTok.Valid():
@@ -184,7 +184,7 @@ func (m *Model) statusLine() string {
 		total := max(1, int(m.cfg.ClipFor.Seconds()))
 		const cells = 10
 		f := min(cells, cells*left/total)
-		s = sAcc.Render("✓ "+i18n.T("{0} в буфере, очистка через {1} с", m.clipWhat, left)+" ") +
+		s = sAcc.Render("✓ "+i18n.T("status.clipboard", m.clipWhat, left)+" ") +
 			sAcc.Render(strings.Repeat("█", f)) + sDim.Render(strings.Repeat("░", cells-f))
 	}
 	return ansi.Truncate(s, m.w, "…")
@@ -204,14 +204,14 @@ func (m *Model) renderList(w, h int) string {
 	switch {
 	case m.data == nil || len(m.data.Entries) == 0:
 		lines = []string{
-			sDim.Render(i18n.T("База пуста.")),
-			sDim.Render(i18n.T("Ctrl+A — добавить запись.")),
-			sDim.Render(i18n.T("Ctrl+P — импорт из Chrome, KeePassXC или CSV.")),
+			sDim.Render(i18n.T("list.empty")),
+			sDim.Render(i18n.T("list.empty_add_hint")),
+			sDim.Render(i18n.T("list.empty_import_hint")),
 		}
 	case len(m.view) == 0:
 		lines = []string{
-			sDim.Render(ansi.Truncate(i18n.T("Ничего не найдено по «{0}».", m.query), inner, "…")),
-			sDim.Render(i18n.T("Esc — сбросить поиск, Ctrl+A — добавить запись.")),
+			sDim.Render(ansi.Truncate(i18n.T("list.no_match_query", m.query), inner, "…")),
+			sDim.Render(i18n.T("list.no_match_hint")),
 		}
 	default:
 		words := vault.Words(m.query)
@@ -252,34 +252,34 @@ func (m *Model) renderDetails(w, h int) string {
 	inner, rows := max(10, w-4), max(1, h-2)
 	e := m.current()
 	if e == nil {
-		return sBox.Width(w - 2).Render(fitLines([]string{sDim.Render(i18n.T("Нет выбранной записи"))}, rows))
+		return sBox.Width(w - 2).Render(fitLines([]string{sDim.Render(i18n.T("entry.none_selected"))}, rows))
 	}
 	lines := []string{sBrand.Render(ansi.Truncate(e.Title, inner, "…")), ""}
-	lw := labelWidth(9, i18n.T("Логин"), i18n.T("Пароль"), i18n.T("Адрес"), i18n.T("Папка"), i18n.T("Изменён"))
+	lw := labelWidth(9, i18n.T("field.username"), i18n.T("field.password"), i18n.T("field.url"), i18n.T("field.folder"), i18n.T("field.updated"))
 	field := func(label, value string, st lipgloss.Style) {
 		if value == "" {
 			value, st = "—", sDim
 		}
 		lines = append(lines, sDim.Render(padRight(label, lw))+st.Render(ansi.Truncate(value, max(1, inner-lw), "…")))
 	}
-	field(i18n.T("Логин"), e.Username, sFg)
+	field(i18n.T("field.username"), e.Username, sFg)
 	if m.reveal {
-		field(i18n.T("Пароль"), e.Password, sWarn)
+		field(i18n.T("field.password"), e.Password, sWarn)
 	} else if e.Password == "" {
-		field(i18n.T("Пароль"), "", sFg)
+		field(i18n.T("field.password"), "", sFg)
 	} else {
-		lines = append(lines, sDim.Render(padRight(i18n.T("Пароль"), lw))+sFg.Render("••••••••••••")+
-			sDim.Render("  "+i18n.T("символов: {0}", len([]rune(e.Password)))))
+		lines = append(lines, sDim.Render(padRight(i18n.T("field.password"), lw))+sFg.Render("••••••••••••")+
+			sDim.Render("  "+i18n.T("editor.length", len([]rune(e.Password)))))
 	}
-	field(i18n.T("Адрес"), e.URL, sFg)
-	field(i18n.T("Папка"), e.Folder, sFg)
+	field(i18n.T("field.url"), e.URL, sFg)
+	field(i18n.T("field.folder"), e.Folder, sFg)
 	updated := ""
 	if !e.Updated.IsZero() {
 		updated = formatTime(e.Updated.Local())
 	}
-	field(i18n.T("Изменён"), updated, sFg)
+	field(i18n.T("field.updated"), updated, sFg)
 	if e.Notes != "" {
-		lines = append(lines, "", sDim.Render(i18n.T("Заметки")))
+		lines = append(lines, "", sDim.Render(i18n.T("field.notes")))
 		lines = append(lines, strings.Split(sFg.Width(inner).Render(e.Notes), "\n")...)
 	}
 	return sBox.Width(w - 2).Render(fitLines(lines, rows))
@@ -295,19 +295,19 @@ func formLabelWidth() int { return labelWidth(10, fieldNames()...) }
 
 func (m *Model) viewForm() string {
 	f := &m.form
-	show := i18n.T("Показать")
+	show := i18n.T("action.show")
 	if f.reveal {
-		show = i18n.T("Скрыть")
+		show = i18n.T("action.hide")
 	}
 	foot := keysBar([]keyHint{
-		{"Tab", i18n.T("Следующее поле")}, {"Shift+Tab", i18n.T("Предыдущее")}, {"Ctrl+G", i18n.T("Сгенерировать")}, {"Ctrl+O", show},
-		{"Enter", i18n.T("Сохранить")}, {"Esc", i18n.T("Отмена")},
+		{"Tab", i18n.T("action.following_field")}, {"Shift+Tab", i18n.T("action.previous_field")}, {"Ctrl+G", i18n.T("action.generate")}, {"Ctrl+O", show},
+		{"Enter", i18n.T("action.save")}, {"Esc", i18n.T("action.cancel")},
 	}, m.w)
 	bodyH := max(3, m.h-2-len(foot))
 
-	title := i18n.T("Новая запись")
+	title := i18n.T("editor.new_title")
 	if f.id != "" {
-		title = i18n.T("Изменить «{0}»", f.orig)
+		title = i18n.T("editor.edit_named", f.orig)
 	}
 	lines := []string{sBrand.Render(ansi.Truncate(title, max(1, m.w-4), "…")), ""}
 	lw := formLabelWidth()
@@ -318,9 +318,9 @@ func (m *Model) viewForm() string {
 		}
 		lines = append(lines, marker+label+f.inputs[i].View())
 		if i == fPass {
-			hint := i18n.T("Ctrl+G — сгенерировать: {0} символов без похожих I, l, 1, O, 0", gen.DefaultLength)
+			hint := i18n.T("editor.generate_hint", gen.DefaultLength)
 			if f.generated {
-				hint = i18n.T("Сгенерирован: {0} символов, около {1} бит", gen.DefaultLength, gen.Bits(gen.DefaultLength))
+				hint = i18n.T("editor.generated_strength", gen.DefaultLength, gen.Bits(gen.DefaultLength))
 			}
 			lines = append(lines, strings.Repeat(" ", lw+2)+sDim.Render(ansi.Truncate(hint, max(1, m.w-6-lw), "…")))
 		}

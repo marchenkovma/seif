@@ -2,7 +2,7 @@
 import { createRequire } from 'module'; import fs from 'fs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
 const S = import.meta.dirname; let fails = 0; const ok = (n, c, x = '') => { if (!c) fails++; console.log(`l ${c ? 'ok  ' : 'FAIL'} ${n} ${x}`); };
-const russian = (p) => p.evaluate(() => { const s = [document.title]; const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (!/SCRIPT|STYLE|OPTION/.test(w.currentNode.parentNode.nodeName)) s.push(w.currentNode.data); for (const e of document.querySelectorAll('[placeholder],[aria-label]')) s.push(e.getAttribute('placeholder') ?? '', e.getAttribute('aria-label') ?? ''); return s.filter((x) => /[а-яё]/i.test(x)).join('|'); });
+const russian = (p) => p.evaluate(() => { const s = [document.title]; const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (!/SCRIPT|STYLE|OPTION/.test(w.currentNode.parentNode.nodeName)) s.push(w.currentNode.data); for (const e of document.querySelectorAll('[placeholder],[aria-label]')) s.push(e.getAttribute('placeholder') ?? '', e.getAttribute('aria-label') ?? ''); return s.filter((x) => /[а-яё]/i.test(x) || /^[a-z]+(\.[a-z0-9_]+)+$/.test(x.trim())).join('|'); });
 const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
 try {
   const b = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] });

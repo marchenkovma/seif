@@ -117,7 +117,7 @@ func tick() tea.Cmd {
 
 // Init запускает таймер и мигание курсора.
 func (m *Model) Init() tea.Cmd {
-	return tea.Batch(textinput.Blink, tick(), tea.SetWindowTitle(i18n.T("Сейф")))
+	return tea.Batch(textinput.Blink, tick(), tea.SetWindowTitle(i18n.T("app.name")))
 }
 
 // Update обрабатывает клавиши и события.
@@ -181,7 +181,7 @@ func (m *Model) Shutdown() {
 
 func (m *Model) onTick(t time.Time) {
 	if m.store != nil && m.cfg.LockAfter > 0 && t.Sub(m.lastKey) >= m.cfg.LockAfter {
-		m.lock(i18n.T("Автоблокировка: {0} без нажатий", humanDuration(m.cfg.LockAfter)))
+		m.lock(i18n.T("status.locked_idle", humanDuration(m.cfg.LockAfter)))
 		return
 	}
 	if m.scr == screenList && m.confirmID == "" && !m.sync() {
@@ -189,7 +189,7 @@ func (m *Model) onTick(t time.Time) {
 	}
 	if m.clipTok.Valid() && !t.Before(m.clipUntil) {
 		m.clearClip()
-		m.setStatus(i18n.T("Буфер обмена очищен"), kindInfo, 4*time.Second)
+		m.setStatus(i18n.T("clipboard.cleared"), kindInfo, 4*time.Second)
 	}
 	if m.status != "" && !m.statusUntil.IsZero() && t.After(m.statusUntil) {
 		m.status = ""
@@ -269,12 +269,12 @@ func (m *Model) keyLock(msg tea.KeyMsg) tea.Cmd {
 func (m *Model) checkNewMaster(both bool) bool {
 	pw := m.pw.Value()
 	if utf8.RuneCountInString(pw) < vault.MinMasterLen {
-		m.lockMsg = i18n.T("Нужно не меньше {0} символов. Удобно взять 4–5 случайных слов.", vault.MinMasterLen)
+		m.lockMsg = i18n.T("master.too_short_hint", vault.MinMasterLen)
 		m.lockKind = kindErr
 		return false
 	}
 	if both && m.pw2.Value() != pw {
-		m.lockMsg, m.lockKind = i18n.T("Пароли не совпадают, введите второй раз заново"), kindErr
+		m.lockMsg, m.lockKind = i18n.T("master.mismatch_retype"), kindErr
 		m.pw2.Reset()
 		m.pw.Blur()
 		m.pw2.Focus()
@@ -285,7 +285,7 @@ func (m *Model) checkNewMaster(both bool) bool {
 
 func (m *Model) submitLock() tea.Cmd {
 	if m.pw.Value() == "" {
-		m.lockMsg, m.lockKind = i18n.T("Введите мастер-пароль"), kindErr
+		m.lockMsg, m.lockKind = i18n.T("unlock.enter_master"), kindErr
 		return nil
 	}
 	if m.creating && !m.checkNewMaster(true) {
@@ -295,7 +295,7 @@ func (m *Model) submitLock() tea.Cmd {
 	m.pw.Reset()
 	m.pw2.Reset()
 	m.busy = true
-	m.lockMsg, m.lockKind = i18n.T("Получаю ключ из мастер-пароля (Argon2id)…"), kindInfo
+	m.lockMsg, m.lockKind = i18n.T("unlock.deriving"), kindInfo
 	path, creating := m.cfg.Path, m.creating
 	return func() tea.Msg {
 		defer clear(master)
@@ -318,7 +318,7 @@ func (m *Model) onOpened(msg openedMsg) {
 	if msg.err != nil {
 		text := msg.err.Error()
 		if errors.Is(msg.err, fs.ErrNotExist) {
-			text = i18n.T("Файл базы не найден: {0}", m.cfg.Path)
+			text = i18n.T("vault.not_found", m.cfg.Path)
 		}
 		m.lockMsg, m.lockKind = text, kindErr
 		m.pw2.Blur()
@@ -331,14 +331,14 @@ func (m *Model) onOpened(msg openedMsg) {
 	m.refresh()
 	switch {
 	case msg.created:
-		m.setStatus(i18n.T("База создана: {0}. Ctrl+A — добавить первую запись", m.cfg.Path), kindOK, 10*time.Second)
+		m.setStatus(i18n.T("vault.created", m.cfg.Path), kindOK, 10*time.Second)
 	case m.cleanEntries() > 0:
 		if m.save() {
-			m.setStatus(i18n.T("Из записей убраны невидимые символы, которые туда попали из-за ошибки с Ctrl"), kindWarn, 8*time.Second)
+			m.setStatus(i18n.T("vault.cleaned_invisible"), kindWarn, 8*time.Second)
 		}
 	default:
 		n := len(m.data.Entries)
-		m.setStatus(i18n.T("База открыта, записей: {0}", n), kindInfo, 4*time.Second)
+		m.setStatus(i18n.T("vault.opened", n), kindInfo, 4*time.Second)
 	}
 }
 
@@ -398,7 +398,7 @@ func (m *Model) keyList(msg tea.KeyMsg) tea.Cmd {
 		if msg.Type == tea.KeyRunes && len(msg.Runes) == 1 && slices.Contains([]rune{'y', 'Y', 'д', 'Д'}, msg.Runes[0]) {
 			m.deleteEntry(id)
 		} else {
-			m.setStatus(i18n.T("Удаление отменено"), kindInfo, 3*time.Second)
+			m.setStatus(i18n.T("entry.delete_cancelled"), kindInfo, 3*time.Second)
 		}
 		return nil
 	}
@@ -432,16 +432,16 @@ func (m *Model) keyList(msg tea.KeyMsg) tea.Cmd {
 		if e := m.current(); e != nil {
 			m.openForm(e)
 		} else {
-			m.setStatus(i18n.T("Нет выбранной записи"), kindErr, 4*time.Second)
+			m.setStatus(i18n.T("entry.none_selected"), kindErr, 4*time.Second)
 		}
 	case "ctrl+d":
 		if e := m.current(); e != nil {
 			m.confirmID = e.ID
 		} else {
-			m.setStatus(i18n.T("Нет выбранной записи"), kindErr, 4*time.Second)
+			m.setStatus(i18n.T("entry.none_selected"), kindErr, 4*time.Second)
 		}
 	case "ctrl+l":
-		m.lock(i18n.T("Заблокировано"))
+		m.lock(i18n.T("status.locked"))
 	case "esc":
 		m.query, m.sel, m.top = "", 0, 0
 		m.refresh()
@@ -472,12 +472,12 @@ func (m *Model) keyList(msg tea.KeyMsg) tea.Cmd {
 func (m *Model) copyField(login bool) {
 	e := m.current()
 	if e == nil {
-		m.setStatus(i18n.T("Нет выбранной записи"), kindErr, 4*time.Second)
+		m.setStatus(i18n.T("entry.none_selected"), kindErr, 4*time.Second)
 		return
 	}
-	value, what, empty := e.Password, i18n.T("Пароль «{0}»", e.Title), i18n.T("У записи «{0}» нет пароля", e.Title)
+	value, what, empty := e.Password, i18n.T("clipboard.password_named", e.Title), i18n.T("entry.no_password", e.Title)
 	if login {
-		value, what, empty = e.Username, i18n.T("Логин «{0}»", e.Title), i18n.T("У записи «{0}» нет логина", e.Title)
+		value, what, empty = e.Username, i18n.T("clipboard.username_named", e.Title), i18n.T("entry.no_username", e.Title)
 	}
 	if value == "" {
 		m.setStatus(empty, kindErr, 4*time.Second)
@@ -499,7 +499,7 @@ func (m *Model) clearClip() {
 		return
 	}
 	if err := clip.ClearIf(m.clipTok); err != nil {
-		m.setStatus(i18n.T("Не удалось очистить буфер обмена: {0}", err), kindErr, 8*time.Second)
+		m.setStatus(i18n.T("clipboard.error.clear", err), kindErr, 8*time.Second)
 	}
 	m.clipTok = clip.Token{}
 	m.clipWhat = ""
@@ -513,7 +513,7 @@ func (m *Model) sync() bool {
 	}
 	d, err := m.store.Reload()
 	if errors.Is(err, vault.ErrWrongPassword) {
-		m.lock(i18n.T("У базы сменился мастер-пароль, откройте её заново"))
+		m.lock(i18n.T("vault.error.master_changed"))
 		return false
 	}
 	if err != nil || d == nil {
@@ -530,13 +530,13 @@ func (m *Model) sync() bool {
 			m.sel = pos
 		}
 	}
-	m.setStatus(i18n.T("База изменена в браузере, список обновлён"), kindInfo, 4*time.Second)
+	m.setStatus(i18n.T("vault.reloaded"), kindInfo, 4*time.Second)
 	return true
 }
 
 func (m *Model) save() bool {
 	if err := m.store.Save(m.data); err != nil {
-		m.setStatus(i18n.T("Не удалось сохранить файл: {0}. Изменение пока только в памяти", err), kindErr, 0)
+		m.setStatus(i18n.T("vault.error.save_memory", err), kindErr, 0)
 		return false
 	}
 	return true
@@ -554,7 +554,7 @@ func (m *Model) deleteEntry(id string) {
 	m.data.Entries = slices.Delete(m.data.Entries, i, i+1)
 	m.refresh()
 	if m.save() {
-		m.setStatus(i18n.T("Запись «{0}» удалена", title), kindWarn, 5*time.Second)
+		m.setStatus(i18n.T("entry.deleted", title), kindWarn, 5*time.Second)
 	}
 }
 
@@ -575,7 +575,7 @@ func (m *Model) selectID(id string) {
 // ---------- форма ----------
 
 func fieldNames() []string {
-	return []string{i18n.T("Название"), i18n.T("Логин"), i18n.T("Пароль"), i18n.T("Адрес"), i18n.T("Папка"), i18n.T("Заметки")}
+	return []string{i18n.T("field.title"), i18n.T("field.username"), i18n.T("field.password"), i18n.T("field.url"), i18n.T("field.folder"), i18n.T("field.notes")}
 }
 
 const (
@@ -665,7 +665,7 @@ func (m *Model) keyForm(msg tea.KeyMsg) tea.Cmd {
 	case "esc":
 		m.form = form{}
 		m.scr = screenList
-		m.setStatus(i18n.T("Изменения не сохранены"), kindInfo, 3*time.Second)
+		m.setStatus(i18n.T("editor.discarded"), kindInfo, 3*time.Second)
 		return nil
 	case "enter":
 		m.saveForm()
@@ -691,7 +691,7 @@ func (m *Model) keyForm(msg tea.KeyMsg) tea.Cmd {
 		f.setReveal(!f.reveal)
 		return nil
 	case "ctrl+l":
-		m.lock(i18n.T("Заблокировано"))
+		m.lock(i18n.T("status.locked"))
 		return nil
 	}
 	before := f.inputs[f.focus].Value()
@@ -710,7 +710,7 @@ func (m *Model) saveForm() {
 	v := func(i int) string { return cleanText(f.inputs[i].Value()) }
 	title := strings.TrimSpace(v(fTitle))
 	if title == "" {
-		f.err = i18n.T("Укажите название записи")
+		f.err = i18n.T("entry.title_required")
 		f.setFocus(fTitle)
 		return
 	}
@@ -730,12 +730,12 @@ func (m *Model) saveForm() {
 	} else {
 		i := m.data.Index(id)
 		if i < 0 {
-			f.err = i18n.T("Запись уже удалена")
+			f.err = i18n.T("entry.already_deleted")
 			return
 		}
 		e := &m.data.Entries[i]
 		if !e.Updated.Equal(f.updated) {
-			f.err = i18n.T("Эту запись тем временем изменили в браузере. Нажмите Esc и откройте её заново")
+			f.err = i18n.T("editor.changed_in_browser")
 			return
 		}
 		e.Title, e.Username, e.Password = title, strings.TrimSpace(v(fUser)), v(fPass)
@@ -748,7 +748,7 @@ func (m *Model) saveForm() {
 	m.refresh()
 	m.selectID(id)
 	if m.save() {
-		m.setStatus(i18n.T("Запись «{0}» сохранена", title), kindOK, 4*time.Second)
+		m.setStatus(i18n.T("entry.saved", title), kindOK, 4*time.Second)
 	}
 }
 
@@ -756,7 +756,7 @@ func (m *Model) saveForm() {
 
 func humanDuration(d time.Duration) string {
 	if d%time.Minute == 0 {
-		return i18n.T("{0} мин", int(d.Minutes()))
+		return i18n.T("duration.minutes", int(d.Minutes()))
 	}
-	return i18n.T("{0} с", int(d.Seconds()))
+	return i18n.T("duration.seconds", int(d.Seconds()))
 }
