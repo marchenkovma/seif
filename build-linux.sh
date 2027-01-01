@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 [ -x "$HOME/.local/go/bin/go" ] && export PATH="$HOME/.local/go/bin:$PATH"
 export VERSION="${1:-$(cat VERSION)}"
 archs="${2:-amd64 arm64}"
-nfpm=github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.49.2
+nfpm=github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.46.3
 root=dist/linux
 rm -rf "$root"
 mkdir -p "$root/work"
