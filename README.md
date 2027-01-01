@@ -6,7 +6,7 @@ A small offline password manager. All passwords are kept in one encrypted file, 
 
 - **Window** for Windows, **console program** for Windows, Linux and macOS, and a **Chrome extension** that fills in sign-in forms. All of them work with the same file at the same time.
 - Import from Google Chrome, KeePassXC and any CSV table.
-- Interface in English, Русский, Українська, Deutsch, Español, Français, Polski, Português, 简体中文 and 日本語. The language follows the system. You can choose another one in the window, on the unlock screen or in “About”. The console program uses the same choice, `-lang de` overrides it for one run. The extension follows the language of Chrome.
+- Interface in English, Русский, Українська, Deutsch, Español, Français, Polski, Português, 简体中文 and 日本語. The language follows the system. You can choose another one in the window, on the unlock screen or in Settings. The console program uses the same choice, `-lang de` overrides it for one run. The extension follows the language of Chrome.
 
 > Seif has not been audited by independent security experts. Keep a copy of your vault, and decide for yourself whether that is acceptable for your passwords.
 
@@ -34,7 +34,7 @@ The extension needs the Seif program on the same computer: the vault and the key
 
 **Shortcut.** Ctrl+Shift+Y (Command+Shift+Y on a Mac) fills in the form on the open page. If the vault is locked or several entries match, the Seif window opens instead. You can change the shortcut at `chrome://extensions/shortcuts`.
 
-**Sign-in window of the browser itself** (HTTP Basic, for example from `.htaccess`). When it appears, press the shortcut or click the Seif icon and choose “Sign in automatically”. Chrome will ask for access to this one site, and from then on Seif answers instead of you: with the vault locked it asks for the master password, with several entries it asks which one to use. A wrong password is sent only once, then the usual Chrome window appears. The list of sites is on the Seif setup page (“About Seif”), where access can be turned off. Chrome itself remembers such a sign-in until the browser is closed, even if the vault is locked.
+**Sign-in window of the browser itself** (HTTP Basic, for example from `.htaccess`). When it appears, press the shortcut or click the Seif icon and choose “Sign in automatically”. Chrome will ask for access to this one site, and from then on Seif answers instead of you: with the vault locked it asks for the master password, with several entries it asks which one to use. A wrong password is sent only once, then the usual Chrome window appears. The list of sites is on the Seif setup page (“About Seif”), where access can be turned off. Chrome itself remembers such a sign-in until the browser is closed, even if the vault is locked. Chrome also lists `seif.invalid` in the extension details: this site does not exist, it is there so that Chrome lets the extension listen for sign-in prompts.
 
 A password is filled into a page only when you click the button or press the shortcut, and only if the website address fully matches the address of the entry. Subdomains do not match, an `https://` entry is not filled in on `http://`, and embedded frames never receive a password.
 

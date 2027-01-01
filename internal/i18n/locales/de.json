@@ -247,6 +247,7 @@
  "файл пустой": "die Datei ist leer",
  "через сколько очищать буфер обмена (не меньше 5s)": "wann die Zwischenablage geleert wird (mindestens 5s)",
  "эту запись тем временем изменили в другом окне. Откройте её заново": "dieser Eintrag wurde inzwischen in einem anderen Fenster geändert. Öffnen Sie ihn erneut",
+ "Настройки": "Einstellungen",
  "Язык": "Sprache",
  "язык: en, ru, de и другие": "Sprache: en, de, fr und andere"
 }

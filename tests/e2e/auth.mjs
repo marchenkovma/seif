@@ -41,7 +41,7 @@ try {
   const inPopup = (expression) => new Promise((r) => { const id = ++n; ws.addEventListener('message', (m) => { const d = JSON.parse(m.data); if (d.id === id) r(d.result?.result?.value); }); ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, userGesture: true, returnByValue: true } })); });
   ok('offer shown', await until(() => inPopup("!document.getElementById('auto').hidden && document.getElementById('auto').textContent.includes('Входить автоматически')")));
   await log(); await inPopup("void document.querySelector('#auto button').click()"); await sleep(1200); keys('tab', 'enter');
-  ok('access granted for this port only', await until(() => s.evaluate(async () => (await chrome.permissions.getAll()).origins.join() === 'http://localhost:8791/*')), JSON.stringify(await s.evaluate(() => chrome.permissions.getAll())));
+  ok('access granted for this port only', await until(() => s.evaluate(async () => (await chrome.permissions.getAll()).origins.filter((o) => !o.includes('seif.invalid')).join() === 'http://localhost:8791/*')), JSON.stringify(await s.evaluate(() => chrome.permissions.getAll())));
   ok('page reloaded and signed in', await welcome(site)); ws.close();
 
   await log(); await visit(site, '/basic2/a'); ok('signed in automatically', await welcome(site)); const sent = await log(); ok('password sent once', sent.join() === 'localhost:8791/basic2/a ivanov:Pw-one#1', sent.join());
@@ -87,6 +87,19 @@ try {
   await send({ op: 'unlock', password: MP }); await s.bringToFront(); await s.click('#sites button'); ok('site removed', await until(async () => (await s.textContent('#sites')) === ''));
   await log(); await visit(site, '/basicq/a'); ok('revoked: nothing sent by the extension', !(await log()).some((l) => l.includes('/basicq')));
   await s.bringToFront(); await s.screenshot({ path: S + '/setup-h.png', fullPage: true });
+
+  // Без доступа к сайтам Chrome не должен записывать расширению ошибок.
+  const x = await ctx.newPage(); await x.goto('chrome://extensions');
+  const found = await x.evaluate(async (id) => {
+    const d = chrome.developerPrivate;
+    await d.updateProfileConfiguration({ inDeveloperMode: true });
+    await d.updateExtensionConfiguration({ extensionId: id, errorCollection: true });
+    await d.reload(id, { failQuietly: true });
+    await new Promise((r) => setTimeout(r, 2500));
+    const e = await d.getExtensionInfo(id);
+    return { state: e.state, errors: [...e.manifestErrors, ...e.runtimeErrors].map((m) => m.message) };
+  }, ID);
+  ok('no errors in chrome://extensions', found.state === 'ENABLED' && !found.errors.length, JSON.stringify(found));
 } catch (e) { ok('no exception', false, e.stack); }
 ok('no page errors', !errs.length, errs.join(' | '));
 await ctx.close(); process.exit(fails ? 1 : 0);

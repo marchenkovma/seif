@@ -22,6 +22,9 @@
     "webRequest",
     "webRequestAuthProvider"
   ],
+  "host_permissions": [
+    "https://seif.invalid/*"
+  ],
   "optional_host_permissions": [
     "http://*/*",
     "https://*/*"

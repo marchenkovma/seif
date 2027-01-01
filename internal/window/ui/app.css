@@ -10,6 +10,7 @@ input, textarea { user-select: text; }
 body { margin: 0; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--fg); }
 h1 { margin: 0; font-size: 26px; }
 h2 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+h3 { margin: 8px 0 0; font-size: 15px; }
 p { margin: 0; }
 input, textarea, select { width: 100%; min-width: 0; padding: 7px 9px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
 /* Глазок Edge ставит курсор в поле; вместо него своя кнопка «Показать». */
@@ -56,10 +57,10 @@ footer { grid-column: 1 / -1; min-height: 34px; padding: 7px 16px; border-top: 1
 
 dialog { width: min(560px, 92vw); padding: 20px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
-#about[open] { display: grid; gap: 12px; justify-items: start; }
+#settings[open] { display: grid; gap: 12px; justify-items: start; }
 #lock-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 select.lang { width: auto; }
-#about .row { align-items: center; }
+#settings .row { align-items: center; }
 #import-form { display: grid; gap: 10px; }
 #warnings { max-height: 180px; margin: 0; padding-left: 18px; overflow-y: auto; color: var(--dim); }
 #warnings:empty { display: none; }

@@ -11,7 +11,8 @@ async function drawQuick() {
   $('shortcut').textContent = fill?.shortcut
     ? t('{0} заполняет форму входа на открытой странице. Изменить сочетание можно здесь: chrome://extensions/shortcuts', fill.shortcut)
     : t('Сочетание клавиш для заполнения не назначено. Задать его можно здесь: chrome://extensions/shortcuts');
-  const { origins = [] } = await chrome.permissions.getAll();
+  const fixed = chrome.runtime.getManifest().host_permissions; // не настоящий сайт, см. auth.js
+  const origins = ((await chrome.permissions.getAll()).origins ?? []).filter((o) => !fixed.includes(o));
   $('sites-note').textContent = origins.length
     ? t('Сайты, на которых Сейф сам отвечает на окошко входа браузера:')
     : t('Сейф может сам отвечать на окошко входа, которое показывает браузер. Закройте это окошко, нажмите на значок Сейфа и выберите «Входить автоматически».');

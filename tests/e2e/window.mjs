@@ -35,14 +35,14 @@ try {
   ok('folder options', (await opts()).join('|') === 'Все папки (3)|Root (1)|Без папки (2)', (await opts()).join('|'));
   await p.selectOption('#folders', '=Root'); ok('folder filter', await has('#count', 'Записей: 1')); await p.click('#new'); ok('new entry gets folder', await p.inputValue('#folder') === 'Root'); ok('datalist', await p.locator('#folder-names option').count() === 1);
   await p.click('#list button >> nth=0'); await has('#heading', 'Wi-Fi'); await p.fill('#folder', 'Дом'); await p.click('#save'); ok('vanished folder resets filter', await has('#count', 'Записей: 3') && (await opts()).includes('Дом (1)'));
-  await p.click('header .about'); ok('about', (await p.textContent('#about')).includes('Версия 1.2.3')); await p.click('#site'); ok('site opens by program', site.join() === 'test-key'); await p.screenshot({ path: S + '/about.png' }); await p.click('#about .main'); ok('keys ok', badKey === 0);
+  await p.click('header .settings'); ok('settings', (await p.textContent('#settings')).includes('Версия 1.2.3')); await p.click('#site'); ok('site opens by program', site.join() === 'test-key'); await p.screenshot({ path: S + '/settings.png' }); await p.click('#settings .main'); ok('keys ok', badKey === 0);
   // Смена языка: программа загружает страницу заново, база остаётся открытой.
   const langs = []; await p.exposeFunction('seifLang', (k, l) => { langs.push(k + ':' + l); });
   const load = async (f) => { await p.goto('about:blank'); await p.setContent(fs.readFileSync(S + f, 'utf8')); };
   await p.click('#list button >> nth=0'); await p.waitForSelector('#form:visible'); await p.fill('#notes', 'черновик');
-  await p.click('header .about'); await p.selectOption('#about-lang', 'en'); ok('language keeps unsaved', await has('#status', 'несохранённые') && !langs.length && await p.inputValue('#notes') === 'черновик' && await p.inputValue('#about-lang') === 'ru');
-  await p.click('header .about'); await p.selectOption('#about-lang', 'en'); await p.waitForTimeout(200); ok('language sent', langs.join() === 'test-key:en', langs.join());
-  await load('/page-en.html'); ok('still open in English', await has('#count', '3') && await p.textContent('#new') === 'New entry' && !await p.isVisible('#lock')); ok('English selected', await p.inputValue('#about-lang') === 'en');
+  await p.click('header .settings'); await p.selectOption('#settings-lang', 'en'); ok('language keeps unsaved', await has('#status', 'несохранённые') && !langs.length && await p.inputValue('#notes') === 'черновик' && await p.inputValue('#settings-lang') === 'ru');
+  await p.click('header .settings'); await p.selectOption('#settings-lang', 'en'); await p.waitForTimeout(200); ok('language sent', langs.join() === 'test-key:en', langs.join());
+  await load('/page-en.html'); ok('still open in English', await has('#count', '3') && await p.textContent('#new') === 'New entry' && !await p.isVisible('#lock')); ok('English selected', await p.inputValue('#settings-lang') === 'en');
   await load('/page.html'); await has('#count', 'Записей: 3');
   await p.click('#close'); ok('closed', await has('#lock-status', 'База закрыта')); await p.screenshot({ path: S + '/window-lock.png' });
   main.p.stdin.end(); await new Promise(r => main.p.on('exit', r)); ok('clipboard cleared on exit', fs.readFileSync(clipf, 'utf8') === '');

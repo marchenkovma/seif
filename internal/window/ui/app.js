@@ -328,9 +328,9 @@ $('import-form').addEventListener('submit', (ev) => {
   }, 'import-status');
 });
 
-// ---------- о программе ----------
+// ---------- настройки ----------
 
-for (const b of document.querySelectorAll('.about')) b.addEventListener('click', () => $('about').showModal());
+for (const b of document.querySelectorAll('button.settings')) b.addEventListener('click', () => $('settings').showModal());
 // Адрес задан в программе: страница может попросить открыть только его.
 $('site').addEventListener('click', () => window.seifSite(key));
 
@@ -339,7 +339,7 @@ for (const s of document.querySelectorAll('.lang')) {
   s.addEventListener('change', () => {
     const lang = s.value;
     s.value = document.documentElement.lang; // новый язык покажет новая страница
-    $('about').close();
+    $('settings').close();
     run(async () => {
       if (!mayLeave()) return;
       await window.seifLang(key, lang).catch((e) => { throw new Error(e?.message ?? e); });

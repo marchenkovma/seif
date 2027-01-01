@@ -25,7 +25,7 @@
     <button id="open" class="main">Открыть</button>
     <p id="lock-status" role="status"></p>
     <div id="lock-foot">
-      <button class="about link" type="button">О Сейфе</button>
+      <button class="settings link" type="button">Настройки</button>
       <select class="lang" aria-label="Язык">{{LANGS}}</select>
     </div>
   </form>
@@ -37,7 +37,7 @@
     <button id="new" type="button">Новая запись</button>
     <button id="import" type="button">Импорт</button>
     <button id="close" type="button">Закрыть базу</button>
-    <button class="about" type="button">О Сейфе</button>
+    <button class="settings" type="button">Настройки</button>
   </header>
   <section id="side">
     <select id="folders" aria-label="Папка" hidden></select>
@@ -93,12 +93,13 @@
     </div>
   </form>
 </dialog>
-<dialog id="about" aria-labelledby="about-title">
-  <h2 id="about-title">Сейф</h2>
+<dialog id="settings" aria-labelledby="settings-title">
+  <h2 id="settings-title">Настройки</h2>
+  <p class="row"><label for="settings-lang">Язык</label> <select id="settings-lang" class="lang">{{LANGS}}</select></p>
+  <h3>О Сейфе</h3>
   <p><span>Версия</span> {{VERSION}}</p>
   <p>Личный менеджер паролей. Все записи лежат в одном зашифрованном файле, сеть для работы не нужна.</p>
   <p><span>Исходный код:</span> <button id="site" class="link" type="button">github.com/marchenkovma/seif</button></p>
-  <p class="row"><label for="about-lang">Язык</label> <select id="about-lang" class="lang">{{LANGS}}</select></p>
   <form method="dialog"><button class="main">Закрыть</button></form>
 </dialog>
 <script type="application/json" id="words">{{WORDS}}</script>

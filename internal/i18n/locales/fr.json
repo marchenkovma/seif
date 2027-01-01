@@ -247,6 +247,7 @@
  "файл пустой": "le fichier est vide",
  "через сколько очищать буфер обмена (не меньше 5s)": "délai avant effacement du presse-papiers (au moins 5s)",
  "эту запись тем временем изменили в другом окне. Откройте её заново": "cette entrée a été modifiée entre-temps dans une autre fenêtre. Rouvrez-la",
+ "Настройки": "Paramètres",
  "Язык": "Langue",
  "язык: en, ru, de и другие": "langue : en, fr, de et autres"
 }

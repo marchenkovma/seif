@@ -4,6 +4,11 @@
 // пользователь выдал кнопкой «Входить автоматически». Доступ выдаётся на
 // адрес вместе с протоколом и портом, поэтому пароль сайта с https://
 // не уйдёт на http://.
+//
+// Слушателей webRequest Chrome принимает, только если расширению доступен хотя
+// бы один сайт, иначе пишет ошибку. Подписаться позже, когда доступ появится,
+// нельзя: событие, которое разбудило worker, пропало бы. Поэтому в manifest.json
+// указан https://seif.invalid — такого сайта не может быть (RFC 2606).
 import { matches, pattern } from './site.js';
 
 const answered = new Set(); // запросы, на которые пароль уже отправлен
@@ -25,23 +30,14 @@ export function startAuth(call) {
     for (const p of pending.values()) if (p.requestId === d.requestId) p.finish(null);
   };
   const { onAuthRequired, onCompleted, onErrorOccurred } = chrome.webRequest;
-  const listen = () => {
-    onAuthRequired.removeListener(ask);
-    onAuthRequired.addListener(ask, pages, ['asyncBlocking']);
-    for (const event of [onCompleted, onErrorOccurred]) {
-      event.removeListener(over);
-      event.addListener(over, pages);
-    }
-  };
-  listen();
+  onAuthRequired.addListener(ask, pages, ['asyncBlocking']);
+  for (const event of [onCompleted, onErrorOccurred]) event.addListener(over, pages);
   chrome.windows.onRemoved.addListener((id) => {
     for (const p of pending.values()) if (p.windowId === id) p.finish(null);
   });
 
-  // Доступ выдали: повторить запрос, на котором появилось окошко. Пока доступа
-  // не было ни к одному сайту, Chrome слушателей не принимал.
+  // Доступ выдали: повторить запрос, на котором появилось окошко.
   chrome.permissions.onAdded.addListener(async () => {
-    listen();
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     const origin = pattern(tab?.url);
     if (origin && await chrome.permissions.contains({ origins: [origin] })) await chrome.tabs.reload(tab.id);

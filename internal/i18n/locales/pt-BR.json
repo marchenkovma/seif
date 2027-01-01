@@ -247,6 +247,7 @@
  "файл пустой": "o arquivo está vazio",
  "через сколько очищать буфер обмена (не меньше 5s)": "quando limpar a área de transferência (no mínimo 5s)",
  "эту запись тем временем изменили в другом окне. Откройте её заново": "este registro foi alterado em outra janela nesse meio-tempo. Abra-o de novo",
+ "Настройки": "Configurações",
  "Язык": "Idioma",
  "язык: en, ru, de и другие": "idioma: en, pt, es e outros"
 }
