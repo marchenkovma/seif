@@ -9,6 +9,7 @@
 ./build-window.sh        # окно для Windows: dist/window
 ./build-ext.sh           # расширение Chrome и seif.exe: dist/chrome
 ./package.sh             # окно, расширение и файлы выпуска: dist/release
+./build-store.sh         # архив расширения для магазина Chrome: dist
 ./build-linux.sh         # пакеты .deb, .rpm и .tar.gz: dist/linux
 ./build-mac.sh           # Seif.app и образ диска (только в macOS): dist/mac
 go build -o seif .       # консольная программа для своей системы

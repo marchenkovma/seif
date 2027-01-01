@@ -9,6 +9,7 @@ import (
 	"flag"
 	"image"
 	"image/color"
+	"image/draw"
 	"image/png"
 	"log"
 	"math"
@@ -76,6 +77,13 @@ func main() {
 	check(err)
 	check(icon.SaveICO(ico))
 	check(ico.Close())
+	// Значок для магазина Chrome: рисунок 96×96 с прозрачными полями.
+	store := image.NewNRGBA(image.Rect(0, 0, 128, 128))
+	draw.Draw(store, image.Rect(16, 16, 112, 112), drawIcon(96), image.Point{}, draw.Src)
+	p, err := os.Create(filepath.Join(*assets, "seif-store.png"))
+	check(err)
+	check(png.Encode(p, store))
+	check(p.Close())
 	for _, s := range []int{16, 32, 256} {
 		p, err := os.Create(filepath.Join(*assets, "seif-"+itoa(s)+".png"))
 		check(err)
