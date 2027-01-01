@@ -37,7 +37,7 @@ Un gestor de contraseñas sin red y sin nube.<br>Todas tus contraseñas están e
 
 ## Descargar
 
-La primera versión está en preparación. Los archivos aparecerán en la página [Releases](https://github.com/marchenkovma/seif/releases).
+Los archivos están en la [última versión](https://github.com/marchenkovma/seif/releases/latest).
 
 | Sistema | Archivo | Nota |
 |---|---|---|

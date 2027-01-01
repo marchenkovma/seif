@@ -37,7 +37,7 @@ Menedżer haseł bez sieci i bez chmury.<br>Wszystkie hasła są w jednym zaszyf
 
 ## Pobierz
 
-Pierwsze wydanie jest w przygotowaniu. Pliki pojawią się na stronie [Releases](https://github.com/marchenkovma/seif/releases).
+Pliki znajdziesz w [najnowszym wydaniu](https://github.com/marchenkovma/seif/releases/latest).
 
 | System | Plik | Uwagi |
 |---|---|---|

@@ -37,7 +37,7 @@ Um gerenciador de senhas sem rede e sem nuvem.<br>Todas as suas senhas ficam em 
 
 ## Baixar
 
-A primeira versão está em preparação. Os arquivos aparecerão na página [Releases](https://github.com/marchenkovma/seif/releases).
+Os arquivos estão na [versão mais recente](https://github.com/marchenkovma/seif/releases/latest).
 
 | Sistema | Arquivo | Observação |
 |---|---|---|

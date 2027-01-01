@@ -4,7 +4,7 @@
 
 ## Installation
 
-The first release is being prepared; its files will be on the [Releases](https://github.com/marchenkovma/seif/releases) page. They are built by [GitHub Actions](https://github.com/marchenkovma/seif/actions) from the code in this repository.
+Get the files from the [latest release](https://github.com/marchenkovma/seif/releases/latest). They are built by [GitHub Actions](https://github.com/marchenkovma/seif/actions) from the code in this repository.
 
 ### Windows 10 and 11
 

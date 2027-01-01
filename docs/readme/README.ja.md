@@ -37,7 +37,7 @@
 
 ## ダウンロード
 
-最初のリリースを準備中です。ファイルは [Releases](https://github.com/marchenkovma/seif/releases) ページで公開します。
+ファイルは[最新リリース](https://github.com/marchenkovma/seif/releases/latest)からダウンロードできます。
 
 | システム | ファイル | 備考 |
 |---|---|---|

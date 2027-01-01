@@ -37,7 +37,7 @@ A password manager with no network and no cloud.<br>All your passwords live in o
 
 ## Download
 
-The first release is being prepared. The files will appear on the [Releases](https://github.com/marchenkovma/seif/releases) page.
+Get the files from the [latest release](https://github.com/marchenkovma/seif/releases/latest).
 
 | System | File | Note |
 |---|---|---|

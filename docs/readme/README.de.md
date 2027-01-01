@@ -37,7 +37,7 @@ Ein Passwortmanager ohne Netz und ohne Cloud.<br>Alle Passwörter liegen in eine
 
 ## Download
 
-Die erste Version wird vorbereitet. Die Dateien erscheinen auf der Seite [Releases](https://github.com/marchenkovma/seif/releases).
+Die Dateien finden Sie in der [neuesten Version](https://github.com/marchenkovma/seif/releases/latest).
 
 | System | Datei | Hinweis |
 |---|---|---|

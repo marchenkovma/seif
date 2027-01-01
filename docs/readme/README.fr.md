@@ -37,7 +37,7 @@ Un gestionnaire de mots de passe sans réseau ni cloud.<br>Tous vos mots de pass
 
 ## Télécharger
 
-La première version est en préparation. Les fichiers paraîtront sur la page [Releases](https://github.com/marchenkovma/seif/releases).
+Les fichiers se trouvent dans la [dernière version](https://github.com/marchenkovma/seif/releases/latest).
 
 | Système | Fichier | Remarque |
 |---|---|---|

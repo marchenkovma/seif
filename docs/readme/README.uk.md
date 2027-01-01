@@ -37,7 +37,7 @@
 
 ## Завантажити
 
-Перший випуск готується. Файли з’являться на сторінці [Releases](https://github.com/marchenkovma/seif/releases).
+Готові файли — на сторінці [останнього випуску](https://github.com/marchenkovma/seif/releases/latest).
 
 | Система | Файл | Примітка |
 |---|---|---|

@@ -37,7 +37,7 @@
 
 ## 下载
 
-首个版本正在准备中，文件将发布在 [Releases](https://github.com/marchenkovma/seif/releases) 页面。
+文件请在[最新版本](https://github.com/marchenkovma/seif/releases/latest)页面下载。
 
 | 系统 | 文件 | 说明 |
 |---|---|---|

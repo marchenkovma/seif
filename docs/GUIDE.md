@@ -4,7 +4,7 @@
 
 ## Установка
 
-Первый выпуск готовится, его файлы появятся на странице [Releases](https://github.com/marchenkovma/seif/releases). Их собирает [GitHub Actions](https://github.com/marchenkovma/seif/actions) из кода этого репозитория.
+Файлы лежат на странице [последнего выпуска](https://github.com/marchenkovma/seif/releases/latest). Их собирает [GitHub Actions](https://github.com/marchenkovma/seif/actions) из кода этого репозитория.
 
 ### Windows 10 и 11
 
