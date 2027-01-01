@@ -1,6 +1,6 @@
 import { createRequire } from 'module'; import fs from 'fs'; import { spawnSync } from 'child_process';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
-const S = import.meta.dirname, ID = 'baogiofdhfdpegpjfaoehlgcpcijlnbj', ext = S + '/ext-d', prof = S + '/prof-d', U = `chrome-extension://${ID}/`, MP = 'длинный мастер пароль';
+const S = import.meta.dirname, ID = 'gmmcfifckelcfdcngcamkcjehdhcecof', ext = S + '/ext-d', prof = S + '/prof-d', U = `chrome-extension://${ID}/`, MP = 'длинный мастер пароль';
 for (const d of [ext, prof]) fs.rmSync(d, { recursive: true, force: true });
 fs.cpSync(process.env.SEIF + '/dist/chrome/extension', ext, { recursive: true });
 const m = JSON.parse(fs.readFileSync(ext + '/manifest.json')); m.host_permissions = ['http://localhost/*']; fs.writeFileSync(ext + '/manifest.json', JSON.stringify(m));
@@ -16,7 +16,7 @@ const has = (p, sel, re) => p.waitForFunction(([s, r]) => new RegExp(r).test(doc
 
 const db = S + '/app3/notes.dat';
 const other = (...reqs) => { const input = Buffer.concat([{ id: 0, op: 'unlock', password: MP }, ...reqs].flatMap(r => { const b = Buffer.from(JSON.stringify(r)), l = Buffer.alloc(4); l.writeUInt32LE(b.length); return [l, b]; }));
-  const o = spawnSync(S + '/app3/seif', ['chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/'], { input }).stdout; const r = []; for (let i = 0; i < o.length;) { const n = o.readUInt32LE(i); r.push(JSON.parse(o.subarray(i + 4, i + 4 + n))); i += 4 + n; } return r.slice(1); };
+  const o = spawnSync(S + '/app3/seif', ['chrome-extension://gmmcfifckelcfdcngcamkcjehdhcecof/'], { input }).stdout; const r = []; for (let i = 0; i < o.length;) { const n = o.readUInt32LE(i); r.push(JSON.parse(o.subarray(i + 4, i + 4 + n))); i += 4 + n; } return r.slice(1); };
 try {
   const site = await ctx.newPage(); await site.goto('http://localhost:8791/login');
   const s = await page('setup.html'); ok('setup says no vault', await has(s, '#current', 'Базы ещё нет.*app3/notes.dat'));

@@ -26,7 +26,7 @@
 1. Откройте [панель разработчика](https://chrome.google.com/webstore/devconsole), примите условия и оплатите регистрацию.
 2. Укажите имя издателя и контактную почту и [подтвердите её](https://developer.chrome.com/docs/webstore/set-up-account).
 3. Нажмите **Add new item** и загрузите архив. **Пока не отправляйте его на проверку.**
-4. Магазин назначит расширению новый идентификатор вместо нашего `baogiofdhfdpegpjfaoehlgcpcijlnbj`. Сделайте шаги из [следующего раздела](#если-магазин-дал-другой-идентификатор).
+4. Сверьте идентификатор расширения с нашим: `gmmcfifckelcfdcngcamkcjehdhcecof`.
 5. Заполните вкладки:
    - **Store Listing:** описание, категория, языки, картинки;
    - **Privacy:** [назначение, объяснение каждого разрешения, данные](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy) и ссылка на политику. Готовые тексты ниже;
@@ -119,15 +119,11 @@ Available in 10 languages: English, Russian, Ukrainian, German, Spanish, French,
 
 **Данные.** Отметьте только **«Данные для аутентификации»** и все три подтверждения внизу.
 
-## Если магазин дал другой идентификатор
+## Идентификатор расширения
 
-Сейф отвечает только расширению со своим идентификатором, поэтому с чужим оно не подключится.
+Магазин назначил `gmmcfifckelcfdcngcamkcjehdhcecof`. Сейф отвечает только расширению с этим идентификатором, поэтому он записан в `internal/nativehost/host.go` и `packaging/windows/by.seif.host.json`.
 
-1. В панели откройте **Package** → **View public key** и [скопируйте ключ](https://developer.chrome.com/docs/extensions/reference/manifest/key) одной строкой в поле `key` файла `extension/manifest.json`.
-2. Замените старый идентификатор в коде. Найти все места: `git grep -l baogiofdhfdpegpjfaoehlgcpcijlnbj`. Главные — `internal/nativehost/host.go` и `packaging/windows/by.seif.host.json`.
-3. Прогоните проверки и выпустите новую версию программы. Только потом публикуйте расширение.
-
-В архив для магазина поле `key` не попадает, `build-store.sh` его убирает.
+Он вычисляется из открытого ключа в поле `key` файла `extension/manifest.json`. Благодаря ключу расширение из папки получает тот же идентификатор, что и из магазина. В архив для магазина `build-store.sh` этот ключ не кладёт.
 
 ## Если расширение будет платным
 

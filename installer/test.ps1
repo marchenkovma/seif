@@ -9,7 +9,7 @@ $setup = "$release\Seif-Setup-$Version.exe"
 $app = "$env:LOCALAPPDATA\Programs\Seif"
 $data = "$env:APPDATA\Seif"
 $key = 'HKCU:\Software\Google\Chrome\NativeMessagingHosts\by.seif.host'
-$origin = 'chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/'
+$origin = 'chrome-extension://gmmcfifckelcfdcngcamkcjehdhcecof/'
 New-Item -ItemType Directory -Force $Shots | Out-Null
 $Shots = Resolve-Path $Shots
 

@@ -2,7 +2,7 @@ import { createRequire } from 'module'; import fs from 'fs'; import { spawn } fr
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
 const S = import.meta.dirname, MP = 'длинный мастер пароль', clipf = S + '/clip-w'; fs.rmSync(clipf, { force: true });
 let fails = 0; const ok = (n, c, x = '') => { if (!c) fails++; console.log(`w ${c ? 'ok  ' : 'FAIL'} ${n} ${x}`); };
-const start = () => { const p = spawn(S + '/app4/seif', ['chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/'], { env: { ...process.env, WAYLAND_DISPLAY: '', PATH: S + '/bin:' + process.env.PATH, FAKECLIP: clipf } }); let buf = Buffer.alloc(0); const wait = new Map();
+const start = () => { const p = spawn(S + '/app4/seif', ['chrome-extension://gmmcfifckelcfdcngcamkcjehdhcecof/'], { env: { ...process.env, WAYLAND_DISPLAY: '', PATH: S + '/bin:' + process.env.PATH, FAKECLIP: clipf } }); let buf = Buffer.alloc(0); const wait = new Map();
   p.stdout.on('data', (d) => { buf = Buffer.concat([buf, d]); while (buf.length >= 4) { const n = buf.readUInt32LE(0); if (buf.length < 4 + n) break; const r = JSON.parse(buf.subarray(4, 4 + n)); buf = buf.subarray(4 + n); wait.get(r.id)?.(r); wait.delete(r.id); } });
   return { p, call: (r) => new Promise((done) => { wait.set(r.id, done); const b = Buffer.from(JSON.stringify(r)), l = Buffer.alloc(4); l.writeUInt32LE(b.length); p.stdin.write(Buffer.concat([l, b])); }) }; };
 const main = start(), other = start(); let oid = 0; const o = (r) => other.call({ ...r, id: ++oid });

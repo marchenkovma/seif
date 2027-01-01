@@ -13,7 +13,7 @@ try {
     await p.fill('#pw1', 'x'); await p.press('#pw1', 'Enter'); await p.click('#list button'); await p.waitForSelector('#view:visible'); ok(`${l} vault`, !await russian(p), await russian(p)); ok(`${l} fits`, !await wide(p)); await p.screenshot({ path: `${S}/lang-${l}.png` }); await p.click('#edit'); await p.waitForSelector('#form:visible'); ok(`${l} form`, !await russian(p) && !await wide(p), await russian(p)); await p.click('#open-settings'); await p.screenshot({ path: `${S}/lang-settings-${l}.png` }); await p.close();
   }
   await b.close();
-  for (const [v, id] of [['chrome', 'baogiofdhfdpegpjfaoehlgcpcijlnbj']]) for (const l of ['en', 'ja']) {
+  for (const [v, id] of [['chrome', 'gmmcfifckelcfdcngcamkcjehdhcecof']]) for (const l of ['en', 'ja']) {
     const ext = `${process.env.SEIF}/dist/${v}/extension`;
     const c = await chromium.launchPersistentContext(`${S}/prof-l-${v}-${l}`, { headless: false, executablePath: process.env.CHROMIUM, env: { ...process.env, LANGUAGE: l }, args: [`--lang=${l}`, `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, '--no-sandbox', '--ozone-platform=x11'] });
     for (const page of ['setup.html', 'edit.html', 'about.html']) { const p = await c.newPage(); await p.goto(`chrome-extension://${id}/${page}`); await p.waitForTimeout(500); ok(`${v} ${l} ${page}`, !await russian(p) && await p.evaluate(() => document.documentElement.lang) === l, await russian(p)); await p.screenshot({ path: `${S}/lang-${v}-${l}-${page}.png`, fullPage: true }); }

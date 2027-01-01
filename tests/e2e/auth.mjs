@@ -3,7 +3,7 @@
 // нажимает keys.py.
 import { createRequire } from 'module'; import fs from 'fs'; import { execFileSync, spawnSync } from 'child_process';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
-const S = import.meta.dirname, ID = 'baogiofdhfdpegpjfaoehlgcpcijlnbj', ext = `${process.env.SEIF}/dist/chrome/extension`, prof = S + '/prof-h', MP = 'test master pass';
+const S = import.meta.dirname, ID = 'gmmcfifckelcfdcngcamkcjehdhcecof', ext = `${process.env.SEIF}/dist/chrome/extension`, prof = S + '/prof-h', MP = 'test master pass';
 let fails = 0; const ok = (n, c, x = '') => { if (!c) fails++; console.log(`h ${c ? 'ok  ' : 'FAIL'} ${n} ${c ? '' : x}`); };
 const sleep = (n) => new Promise((r) => setTimeout(r, n));
 const until = async (f, ms = 8000) => { for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) { const v = await f().catch(() => null); if (v) return v; } return null; };

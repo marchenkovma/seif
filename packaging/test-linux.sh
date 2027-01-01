@@ -26,7 +26,7 @@ python3 - <<'P'
 import json, subprocess, struct
 def ask(**r):
     b = json.dumps(r).encode()
-    p = subprocess.run(['/usr/lib/seif/seif', 'chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/'], input=struct.pack('<I', len(b)) + b, stdout=subprocess.PIPE, check=True)
+    p = subprocess.run(['/usr/lib/seif/seif', 'chrome-extension://gmmcfifckelcfdcngcamkcjehdhcecof/'], input=struct.pack('<I', len(b)) + b, stdout=subprocess.PIPE, check=True)
     return json.loads(p.stdout[4:])
 r = ask(id=1, op='create', password='package test pass')
 assert r['unlocked'] and not r.get('error'), r

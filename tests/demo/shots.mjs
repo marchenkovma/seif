@@ -1,7 +1,7 @@
 import { createRequire } from 'module'; import fs from 'fs'; import { spawn } from 'child_process';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
 const lang = process.argv[2], W = `${process.env.WORK}/${lang}`, OUT = `${process.env.SEIF}/docs/images`, STORE = `${process.env.SEIF}/docs/store`;
-const ID = 'baogiofdhfdpegpjfaoehlgcpcijlnbj', MASTER = 'picture demo pass';
+const ID = 'gmmcfifckelcfdcngcamkcjehdhcecof', MASTER = 'picture demo pass';
 const env = { ...process.env, SEIF_LANG: lang, LANGUAGE: lang, WAYLAND_DISPLAY: '', PATH: `${W}/bin:${process.env.PATH}` };
 
 // Программа seif в роли ядра: тот же протокол, что и с Chrome.

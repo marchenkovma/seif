@@ -18,7 +18,7 @@ import (
 
 // Origin — единственное расширение, которому отвечает программа.
 // Идентификатор задан ключом в extension/manifest.json.
-const Origin = "chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/"
+const Origin = "chrome-extension://gmmcfifckelcfdcngcamkcjehdhcecof/"
 
 const (
 	maxRequest = 8 * 1024 * 1024 // импорт CSV до 5 МиБ в base64

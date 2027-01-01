@@ -11,7 +11,7 @@ STILLS = len(sys.argv) > 2  # сохранить снимок после каж�
 RU = LANG == 'ru'
 W, H, K = 1120, 700, 2  # размер экрана в точках и масштаб
 MASTER = 'demo master password'
-ORIGIN = 'chrome-extension://baogiofdhfdpegpjfaoehlgcpcijlnbj/'
+ORIGIN = 'chrome-extension://gmmcfifckelcfdcngcamkcjehdhcecof/'
 
 x, xt = ctypes.CDLL('libX11.so.6'), ctypes.CDLL('libXtst.so.6')
 x.XOpenDisplay.restype = ctypes.c_void_p

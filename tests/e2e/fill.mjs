@@ -2,7 +2,7 @@ import { createRequire } from 'module'; import fs from 'fs'; import http from 'h
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM + '/')('playwright-core');
 const S = import.meta.dirname, V = 'fill';
 const host = process.argv[3]; // ip for listening
-const ID = 'baogiofdhfdpegpjfaoehlgcpcijlnbj';
+const ID = 'gmmcfifckelcfdcngcamkcjehdhcecof';
 const ext = `${S}/ext-${V}`, prof = `${S}/prof-${V}`, clipf = `${S}/clip-${V}`;
 for (const d of [ext, prof]) fs.rmSync(d, { recursive: true, force: true });
 fs.rmSync(clipf, { force: true });
