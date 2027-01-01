@@ -16,7 +16,7 @@ Ein Passwortmanager ohne Netz und ohne Cloud.<br>Alle Passwörter liegen in eine
 
 <img src="../../docs/images/hero-en.png" width="860" alt="Das Seif-Fenster und die Chrome-Erweiterung">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/video-play.jpg" width="860" alt="Video ansehen (1 Minute, auf Russisch)"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="Video ansehen (1 Minute, auf Russisch)"></a>
 
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Video ansehen (1 Minute, auf Russisch)</a>
 

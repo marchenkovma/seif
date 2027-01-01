@@ -16,7 +16,7 @@ Um gerenciador de senhas sem rede e sem nuvem.<br>Todas as suas senhas ficam em 
 
 <img src="../../docs/images/hero-en.png" width="860" alt="A janela do Seif e a extensão do Chrome">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/video-play.jpg" width="860" alt="Ver o vídeo (1 minuto, em russo)"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="Ver o vídeo (1 minuto, em russo)"></a>
 
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Ver o vídeo (1 minuto, em russo)</a>
 

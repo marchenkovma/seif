@@ -16,7 +16,7 @@
 
 <img src="../../docs/images/hero-en.png" width="860" alt="Seif のウィンドウと Chrome 拡張機能">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/video-play.jpg" width="860" alt="紹介動画を見る（1 分、ロシア語）"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="紹介動画を見る（1 分、ロシア語）"></a>
 
 <a href="https://marchenkovma.github.io/seif/en/?play#video">紹介動画を見る（1 分、ロシア語）</a>
 

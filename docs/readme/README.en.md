@@ -16,7 +16,7 @@ A password manager with no network and no cloud.<br>All your passwords live in o
 
 <img src="../../docs/images/hero-en.png" width="860" alt="The Seif window and the Chrome extension">
 
-<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/video-play.jpg" width="860" alt="Watch the demo (1 minute, in Russian)"></a>
+<a href="https://marchenkovma.github.io/seif/en/?play#video"><img src="../../docs/images/demo.webp" width="860" alt="Watch the demo (1 minute, in Russian)"></a>
 
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Watch the demo (1 minute, in Russian)</a>
 

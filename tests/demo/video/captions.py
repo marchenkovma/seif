@@ -16,3 +16,6 @@ for i, note in enumerate(json.load(open(folder + '/notes.json'))):
                    f"x=(w-tw)/2:y=h-112:alpha='{fade}':enable='between(t,{a},{b})'")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', folder + '/demo.mp4', '-vf', ','.join(filters), '-an',
                 '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], check=True)
+# Для README: GitHub не показывает видео из репозитория, а анимированная картинка играет сама.
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', 'fps=12,scale=1280:-2:flags=lanczos',
+                '-c:v', 'libwebp_anim', '-quality', '72', '-compression_level', '4', '-loop', '0', out.rsplit('.', 1)[0] + '.webp'], check=True)

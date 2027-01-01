@@ -16,7 +16,7 @@
 
 <img src="docs/images/hero-ru.png" width="860" alt="Окно Сейфа и расширение Chrome">
 
-<a href="https://marchenkovma.github.io/seif/?play#video"><img src="docs/images/video-play.jpg" width="860" alt="Посмотреть ролик (1 минута)"></a>
+<a href="https://marchenkovma.github.io/seif/?play#video"><img src="docs/images/demo.webp" width="860" alt="Посмотреть ролик (1 минута)"></a>
 
 <a href="https://marchenkovma.github.io/seif/?play#video">Посмотреть ролик (1 минута)</a>
 
