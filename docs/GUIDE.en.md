@@ -27,6 +27,8 @@ The package installs the window (`seif-window`), the console program (`seif`) an
 
 The app runs on Apple Silicon and Intel. Open `Seif-…-macos.dmg` and drag Seif to Applications.
 
+<img src="images/mac-install.png" width="560" alt="Dragging the Seif icon to the Applications folder">
+
 Seif is not signed with an Apple certificate, so macOS blocks the first launch. You need to allow it once:
 
 1. Open Seif from Applications. In the warning, click **Done**, not “Move to Trash”.
@@ -34,6 +36,10 @@ Seif is not signed with an Apple certificate, so macOS blocks the first launch. 
 3. Choose **Privacy & Security** in the sidebar. Scroll the sidebar down if you do not see it.
 4. Scroll the right side down to **Security**. It says that Seif was blocked. Click **Open Anyway** next to it.
 5. Confirm once more and enter your Mac password. From then on Seif opens as usual.
+
+<img src="images/mac-allow.png" width="720" alt="System Settings: 1 is Privacy &amp; Security in the sidebar, 2 is the Open Anyway button">
+
+The screenshot is from a Mac in Russian: 1 is Privacy & Security, 2 is Open Anyway.
 
 **No Open Anyway button?** It is shown for about an hour after you try to open the app. Open Seif again and return to the settings.
 
