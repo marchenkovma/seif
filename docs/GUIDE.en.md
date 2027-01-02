@@ -10,7 +10,7 @@ Get the files from the [latest release](https://github.com/marchenkovma/seif/rel
 
 - **`Seif-Setup-….exe`**: the installer. It installs Seif for the current user and does not ask for administrator rights. Uninstalling Seif does not delete your passwords.
 - **`Seif-…-portable.zip`**: a folder that works without installation, for example from a USB stick. The vault is kept in the same folder.
-- **`seif-extension-….zip`**: the Chrome extension on its own. Both files above already contain it.
+- **`seif-extension-….zip`**: the Chrome extension for installing without the store. Both files above already contain it.
 
 The window requires Microsoft Edge WebView2 Runtime, which Windows 11 usually already has. The files are not signed yet, so SmartScreen may warn about an unknown publisher.
 
@@ -45,11 +45,21 @@ The extension needs the Seif program on the same computer: the vault and the key
    - **Windows:** leave “Connect to Google Chrome” ticked in the installer, or run `install.cmd` in the portable version. One registry value is added for the current user.
    - **Linux:** the package has already done it. If you unpacked the archive, open Settings → Google Chrome in Seif and click Connect.
    - **macOS:** Settings → Google Chrome → Connect. Move Seif to Applications first.
-2. Open `chrome://extensions`, turn on developer mode, click “Load unpacked” and select the folder:
+2. Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Chrome will keep it up to date.
+
+If you added the extension from a folder before, remove it at `chrome://extensions` first. Your passwords will stay: they are kept in the program. Automatic sign-in will have to be turned on again for your sites.
+
+### Installing without the store
+
+Connect Chrome as described above, but take the extension from a folder instead of the store:
+
+1. Open `chrome://extensions`, turn on developer mode, click “Load unpacked” and select the folder:
    - **Windows:** `%LOCALAPPDATA%\Programs\Seif\extension` (paste this path into the folder window); in the portable version, `extension` next to the program;
    - **Linux:** `/usr/share/seif/extension`;
    - **macOS:** the `Chrome extension` folder from the disk image. Copy it to your Mac first, for example to Documents: Chrome reads it at every start.
-3. After updating Seif, click the reload button on the extension's card.
+2. After updating Seif, click the reload button on the extension's card.
+
+### Filling in and signing in
 
 **Shortcut.** Ctrl+Shift+Y (Command+Shift+Y on a Mac) fills in the form on the open page. If the vault is locked or several entries match, the Seif window opens instead. You can change the shortcut at `chrome://extensions/shortcuts`.
 

@@ -53,8 +53,7 @@
 拡張機能はプログラムを通して動作します。保管庫と鍵はブラウザーではなくプログラムに残ります。
 
 1. Chrome を接続します。Windows ではインストーラーのチェックボックス、Mac では設定から行います。Linux ではパッケージが自動で行います。
-2. `chrome://extensions` を開き、デベロッパーモードをオンにして、パッケージ化されていない拡張機能を読み込みます。
-3. `extension` フォルダーを選びます。場所は[ガイド](../GUIDE.en.md#chrome-extension)をご覧ください。
+2. [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof) から拡張機能をインストールします。ストアを使わずにフォルダーから読み込むこともできます：[手順](../GUIDE.en.md#installing-without-the-store)。
 
 ## コンソール
 

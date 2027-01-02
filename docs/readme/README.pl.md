@@ -53,8 +53,7 @@ Pliki nie są jeszcze podpisane, więc Windows i macOS ostrzegą przed nieznanym
 Rozszerzenie działa przez program: baza i klucz zostają w nim, a nie w przeglądarce.
 
 1. Połącz Chrome: w Windows polem wyboru w instalatorze, na Macu w ustawieniach. W Linuksie robi to pakiet.
-2. Otwórz `chrome://extensions`, włącz tryb dewelopera i załaduj rozpakowane rozszerzenie.
-3. Wybierz folder `extension`. Gdzie się znajduje, podaje [przewodnik](../GUIDE.en.md#chrome-extension).
+2. Zainstaluj rozszerzenie z [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Można je też dodać z folderu, bez sklepu: [jak to zrobić](../GUIDE.en.md#installing-without-the-store).
 
 ## Konsola
 

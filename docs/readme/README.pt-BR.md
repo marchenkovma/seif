@@ -53,8 +53,7 @@ Os arquivos ainda não são assinados, por isso o Windows e o macOS avisarão so
 A extensão funciona por meio do programa: a base e a chave ficam nele, não no navegador.
 
 1. Conecte o Chrome: no Windows, com uma caixa de seleção do instalador; no Mac, nas configurações. No Linux, o pacote faz isso.
-2. Abra `chrome://extensions`, ative o modo do desenvolvedor e carregue a extensão sem compactação.
-3. Escolha a pasta `extension`. O [guia](../GUIDE.en.md#chrome-extension) diz onde ela fica.
+2. Instale a extensão pela [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Também é possível carregá-la de uma pasta, sem a loja: [como fazer](../GUIDE.en.md#installing-without-the-store).
 
 ## Console
 

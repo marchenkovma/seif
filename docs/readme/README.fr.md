@@ -53,8 +53,7 @@ Les fichiers ne sont pas encore signés : Windows et macOS signaleront un dével
 L’extension passe par le programme : la base et la clé y restent, pas dans le navigateur.
 
 1. Connectez Chrome : par une case du programme d’installation sous Windows, depuis les paramètres sur Mac. Sous Linux, le paquet s’en charge.
-2. Ouvrez `chrome://extensions`, activez le mode développeur et chargez l’extension non empaquetée.
-3. Choisissez le dossier `extension`. Le [guide](../GUIDE.en.md#chrome-extension) indique où il se trouve.
+2. Installez l’extension depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Vous pouvez aussi la charger depuis un dossier, sans passer par la boutique : [mode d’emploi](../GUIDE.en.md#installing-without-the-store).
 
 ## Console
 

@@ -53,8 +53,7 @@ Die Dateien sind noch nicht signiert, deshalb warnen Windows und macOS vor einem
 Die Erweiterung arbeitet über das Programm: Datenbank und Schlüssel bleiben dort und nicht im Browser.
 
 1. Chrome verbinden: unter Windows per Häkchen im Installationsprogramm, auf dem Mac in den Einstellungen. Unter Linux erledigt das das Paket.
-2. `chrome://extensions` öffnen, den Entwicklermodus einschalten und die entpackte Erweiterung laden.
-3. Den Ordner `extension` auswählen. Wo er liegt, steht in der [Anleitung](../GUIDE.en.md#chrome-extension).
+2. Die Erweiterung aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof) installieren. Ohne den Store lässt sie sich aus einem Ordner laden: [so geht es](../GUIDE.en.md#installing-without-the-store).
 
 ## Konsole
 

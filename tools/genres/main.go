@@ -47,7 +47,7 @@ func main() {
 	check(rs.SetIcon(winres.Name("APP"), icon))
 	check(rs.SetIcon(winres.ID(2), icon)) // по номеру значок берёт окно (cmd/seifwindow)
 	rs.SetManifest(winres.AppManifest{
-		Description:         "Сейф — менеджер паролей",
+		Description:         "Сейф: менеджер паролей",
 		Compatibility:       winres.Win10AndAbove,
 		ExecutionLevel:      winres.AsInvoker,
 		DPIAwareness:        winres.DPIPerMonitorV2,
@@ -59,7 +59,7 @@ func main() {
 	vi.SetProductVersion(*ver)
 	for k, v := range map[string]string{
 		version.ProductName:      "Сейф",
-		version.FileDescription:  "Сейф — менеджер паролей",
+		version.FileDescription:  "Сейф: менеджер паролей",
 		version.InternalName:     strings.TrimSuffix(*exe, ".exe"),
 		version.OriginalFilename: *exe,
 	} {

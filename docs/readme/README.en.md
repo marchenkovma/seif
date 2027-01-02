@@ -53,8 +53,7 @@ The files are not signed yet, so Windows and macOS will warn about an unknown de
 The extension works through the program: the vault and the key stay there, not in the browser.
 
 1. Connect Chrome: a checkbox in the installer on Windows, the Connect button in Settings on a Mac. On Linux the package does it.
-2. Open `chrome://extensions`, turn on Developer mode and click “Load unpacked”.
-3. Choose the `extension` folder. The [guide](../GUIDE.en.md#chrome-extension) says where it is.
+2. Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). You can also add it from a folder without the store: [how to do it](../GUIDE.en.md#installing-without-the-store).
 
 ## Console
 

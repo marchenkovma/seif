@@ -53,8 +53,7 @@ Los archivos aún no están firmados, por lo que Windows y macOS avisarán de un
 La extensión funciona a través del programa: la base y la clave se quedan en él, no en el navegador.
 
 1. Conecta Chrome: en Windows con una casilla del instalador y en Mac desde los ajustes. En Linux lo hace el paquete.
-2. Abre `chrome://extensions`, activa el modo de desarrollador y carga la extensión descomprimida.
-3. Elige la carpeta `extension`. La [guía](../GUIDE.en.md#chrome-extension) indica dónde está.
+2. Instala la extensión desde [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). También puedes cargarla desde una carpeta, sin la tienda: [cómo hacerlo](../GUIDE.en.md#installing-without-the-store).
 
 ## Consola
 

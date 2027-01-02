@@ -53,8 +53,7 @@
 Розширення працює через програму: база й ключ залишаються в ній, а не в браузері.
 
 1. Підключіть Chrome: у Windows прапорцем в інсталяторі, на Mac кнопкою підключення в налаштуваннях. У Linux це робить пакет.
-2. Відкрийте `chrome://extensions`, увімкніть режим розробника й завантажте розпаковане розширення.
-3. Виберіть папку `extension`. Де вона лежить, написано в [посібнику](../GUIDE.en.md#chrome-extension).
+2. Установіть розширення з [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Без магазину його можна додати з папки: [як це зробити](../GUIDE.en.md#installing-without-the-store).
 
 ## Консоль
 

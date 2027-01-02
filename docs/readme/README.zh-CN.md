@@ -53,8 +53,7 @@
 扩展程序通过本机程序工作：密码库和密钥都留在程序中，而不在浏览器里。
 
 1. 连接 Chrome：Windows 在安装程序中勾选，Mac 在设置中连接，Linux 由软件包自动完成。
-2. 打开 `chrome://extensions`，启用开发者模式，然后加载已解压的扩展程序。
-3. 选择 `extension` 文件夹。它的位置请参阅[使用指南](../GUIDE.en.md#chrome-extension)。
+2. 从 [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof) 安装扩展程序。也可以不通过商店，从文件夹加载：[操作方法](../GUIDE.en.md#installing-without-the-store)。
 
 ## 命令行
 
