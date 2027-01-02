@@ -39,13 +39,13 @@
 
 Контрольная сумма должна совпасть со строкой в `SHA256SUMS.txt`, команды есть в [руководстве](docs/GUIDE.md#проверить-файл).
 
-Начиная с версии 0.15.0 GitHub подтверждает, что файл собран из кода этого репозитория. Нужна программа [GitHub CLI](https://cli.github.com):
+Начиная с версии 0.14.1 GitHub подтверждает, что файл собран из кода этого репозитория. Нужна программа [GitHub CLI](https://cli.github.com):
 
 ```bash
 gh attestation verify файл -R marchenkovma/seif
 ```
 
-В каждом выпуске с 0.15.0 есть и список библиотек с лицензиями: `seif-…-sbom.cdx.json`.
+В каждом выпуске с 0.14.1 есть и список библиотек с лицензиями: `seif-…-sbom.cdx.json`.
 
 ---
 
@@ -88,10 +88,10 @@ More: [guide](docs/GUIDE.en.md#what-seif-does-not-protect-from).
 
 The checksum must match the line in `SHA256SUMS.txt`; the commands are in the [guide](docs/GUIDE.en.md#check-the-file).
 
-From version 0.15.0, GitHub confirms that a file was built from the code in this repository. You need [GitHub CLI](https://cli.github.com):
+From version 0.14.1, GitHub confirms that a file was built from the code in this repository. You need [GitHub CLI](https://cli.github.com):
 
 ```bash
 gh attestation verify file -R marchenkovma/seif
 ```
 
-Each release from 0.15.0 also has a list of libraries and their licences: `seif-…-sbom.cdx.json`.
+Each release from 0.14.1 also has a list of libraries and their licences: `seif-…-sbom.cdx.json`.
