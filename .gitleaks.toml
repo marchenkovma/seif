@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Открытый ключ расширения: из него вычисляется идентификатор, секрета в нём нет"
+paths = ['''^extension/(native/|standalone/)?manifest\.json$''']
+regexTarget = "line"
+regexes = ['''"key": "MII''']

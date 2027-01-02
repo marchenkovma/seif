@@ -28,6 +28,17 @@ go test ./...
 
 Окно в Linux и macOS проверяет `go run ./tests/window`: открывает настоящее окно, создаёт базу в своей временной папке, сохраняет запись, копирует пароль и меняет язык. Проверка пользуется буфером обмена.
 
+Проверки безопасности запускает `.github/workflows/security.yml`, у себя их можно повторить так:
+
+```bash
+tests/security/scan.sh                   # известные уязвимости и опасные места в коде
+tests/security/fuzz.sh 60                # случайно испорченные данные, 60 секунд
+go test ./tests/security                 # в программах нет сетевого кода
+tests/security/network.sh seif окно      # системные вызовы в Linux, нужен strace
+```
+
+Что они подтверждают, написано в [SECURITY.md](../SECURITY.md). Меняете шифрование или формат файла — исправьте `tests/security/format.py` и образец `internal/vault/testdata/python.dat`.
+
 Картинки для README снимает `tests/demo/run.sh`, исходник ролика — `tests/demo/video` (в контейнере, на выдуманных данных). Сам ролик собирает Recordly.
 
 Браузерным сценариям нужны Node 22, `xvfb-run`, `libXtst`, Chromium от Playwright и любой проект, где установлен `playwright-core`.

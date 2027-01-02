@@ -113,9 +113,9 @@ func webAddress(raw string) (string, bool) {
 
 // answer выполняет запрос страницы в фоне, чтобы окно не зависало.
 func answer(w View, a *agent.Agent, r bridge.Request) {
-	text, err := json.Marshal(a.Do(r))
+	text, err := json.Marshal(a.Do(r)) // #nosec G117 -- пароль отдаётся странице по действию пользователя
 	if err != nil {
-		text, _ = json.Marshal(bridge.Response{Error: "cannot encode the reply"})
+		text, _ = json.Marshal(bridge.Response{Error: "cannot encode the reply"}) // #nosec G117 -- здесь только текст ошибки
 	}
 	done := make(chan struct{})
 	w.Dispatch(func() {

@@ -71,7 +71,7 @@ Para buscar, simplemente escribe. Enter copia la contraseña, Ctrl+B el usuario 
 - La base está cifrada con AES-256-GCM. Si cambia un solo byte del archivo, Seif se niega a abrirlo.
 - La base se bloquea tras 5 minutos de inactividad.
 
-Una contraseña maestra olvidada no se puede recuperar. La [guía](../GUIDE.en.md#what-seif-does-not-protect-from) enumera con franqueza de qué no protege Seif.
+Una contraseña maestra olvidada no se puede recuperar. La [guía](../GUIDE.en.md#what-seif-does-not-protect-from) enumera con franqueza de qué no protege Seif. Qué se comprueba automáticamente y cómo verificar los archivos: [seguridad](../../SECURITY.md#english).
 
 ¿Has encontrado una vulnerabilidad? [Comunícala en privado](https://github.com/marchenkovma/seif/security/advisories/new).
 

@@ -71,7 +71,7 @@ Aby wyszukać, po prostu pisz. Enter kopiuje hasło, Ctrl+B login, a F1 pokazuje
 - Baza jest zaszyfrowana AES-256-GCM. Jeśli w pliku zmieni się choć jeden bajt, Seif odmówi jego otwarcia.
 - Po 5 minutach bezczynności baza się blokuje.
 
-Zapomnianego hasła głównego nie da się odzyskać. Przed czym Seif nie chroni, uczciwie wymienia [przewodnik](../GUIDE.en.md#what-seif-does-not-protect-from).
+Zapomnianego hasła głównego nie da się odzyskać. Przed czym Seif nie chroni, uczciwie wymienia [przewodnik](../GUIDE.en.md#what-seif-does-not-protect-from). Co jest sprawdzane automatycznie i jak samodzielnie sprawdzić pliki: [bezpieczeństwo](../../SECURITY.md#english).
 
 Znasz lukę w zabezpieczeniach? [Zgłoś ją prywatnie](https://github.com/marchenkovma/seif/security/advisories/new).
 

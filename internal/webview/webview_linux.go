@@ -127,11 +127,11 @@ func New(o Options) (*Window, error) {
 	w.idle = purego.NewCallback(func(ptr) ptr { w.drain(); return 0 })
 	w.window = gtkWindowNew(0)
 	gtkWindowTitle(w.window, o.Title)
-	gtkWindowSize(w.window, int32(o.Width), int32(o.Height))
-	gtkWindowPosition(w.window, 1) // по центру
+	gtkWindowSize(w.window, int32(o.Width), int32(o.Height)) // #nosec G115 -- размеры окна заданы в коде
+	gtkWindowPosition(w.window, 1)                           // по центру
 	// Страница хранится только в памяти: ни кэша, ни истории на диске.
 	w.view = viewNewContext(contextNew())
-	gtkSizeRequest(w.view, int32(o.MinWidth), int32(o.MinHeight))
+	gtkSizeRequest(w.view, int32(o.MinWidth), int32(o.MinHeight)) // #nosec G115 -- размеры окна заданы в коде
 	w.manager = viewManager(w.view)
 
 	message := purego.NewCallback(func(_, result, _ ptr) ptr {

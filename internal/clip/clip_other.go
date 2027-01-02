@@ -46,7 +46,7 @@ func Set(text string) (Token, error) {
 	if err != nil {
 		return Token{}, err
 	}
-	cmd := exec.Command(t.set[0], t.set[1:]...)
+	cmd := exec.Command(t.set[0], t.set[1:]...) // #nosec G204 -- программы из списка tools, текст идёт через ввод
 	cmd.Stdin = strings.NewReader(text)
 	if err := cmd.Run(); err != nil {
 		return Token{}, err
@@ -63,7 +63,7 @@ func ClearIf(tk Token) error {
 	if err != nil {
 		return err
 	}
-	out, err := exec.Command(t.get[0], t.get[1:]...).Output()
+	out, err := exec.Command(t.get[0], t.get[1:]...).Output() // #nosec G204 -- программы из списка tools
 	if err != nil {
 		return err
 	}
@@ -71,7 +71,7 @@ func ClearIf(tk Token) error {
 	if !bytes.Equal(h[:], tk.hash[:]) {
 		return nil
 	}
-	cmd := exec.Command(t.set[0], t.set[1:]...)
+	cmd := exec.Command(t.set[0], t.set[1:]...) // #nosec G204 -- программы из списка tools, текст идёт через ввод
 	cmd.Stdin = strings.NewReader("")
 	return cmd.Run()
 }

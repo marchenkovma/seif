@@ -77,7 +77,7 @@ func Set(text string) (Token, error) {
 		return Token{}, err
 	}
 	seq, _, _ := procGetClipboardSequenceNumber.Call()
-	return Token{seq: uint32(seq), set: true}, nil
+	return Token{seq: uint32(seq), set: true}, nil // #nosec G115 -- номер в Windows 32-битный (DWORD)
 }
 
 // ClearIf очищает буфер, если в нём всё ещё то, что положил Set.
@@ -85,7 +85,7 @@ func ClearIf(t Token) error {
 	if !t.set {
 		return nil
 	}
-	if seq, _, _ := procGetClipboardSequenceNumber.Call(); uint32(seq) != t.seq {
+	if seq, _, _ := procGetClipboardSequenceNumber.Call(); uint32(seq) != t.seq { // #nosec G115 -- номер в Windows 32-битный (DWORD)
 		return nil // пользователь уже скопировал что-то другое
 	}
 	runtime.LockOSThread()

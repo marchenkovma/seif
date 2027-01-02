@@ -71,7 +71,7 @@ Just type to search. Enter copies the password, Ctrl+B the username, F1 shows al
 - The vault is encrypted with AES-256-GCM. If a single byte of the file has changed, Seif refuses to open it.
 - The vault locks after 5 minutes of inactivity.
 
-A forgotten master password cannot be recovered. What Seif does not protect from is listed honestly in the [guide](../GUIDE.en.md#what-seif-does-not-protect-from).
+A forgotten master password cannot be recovered. What Seif does not protect from is listed honestly in the [guide](../GUIDE.en.md#what-seif-does-not-protect-from). What is checked automatically and how to check the files yourself: [security](../../SECURITY.md#english).
 
 Found a vulnerability? [Report it privately](https://github.com/marchenkovma/seif/security/advisories/new).
 

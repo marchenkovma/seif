@@ -1,0 +1,80 @@
+# Проверки безопасности: при каждой отправке и раз в неделю, потому что
+# новые уязвимости находят и в старом коде. Что они значат — в SECURITY.md.
+name: security
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version: "1.26.x", check-latest: true }
+      - run: tests/security/scan.sh
+
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      # gitleaks v8.30.1
+      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git /repo --redact --no-banner -c /repo/.gitleaks.toml
+
+  fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version: "1.26.x", check-latest: true }
+      - run: tests/security/fuzz.sh 120
+
+  promises:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with: { go-version: "1.26.x", check-latest: true }
+      - name: Шифрование сверяется с отдельной программой на Python
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q argon2-cffi==25.1.0 cryptography==51.0.1
+          SEIF_FORMAT_OUT="$RUNNER_TEMP/go.dat" go test -count=1 -run TestFormatMatchesPython ./internal/vault
+          "$RUNNER_TEMP/py/bin/python" tests/security/format.py read "$RUNNER_TEMP/go.dat"
+      - name: Сейф не обращается к сети
+        run: |
+          go test -count=1 ./tests/security
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends strace xvfb xauth xclip libgtk-3-0t64 libwebkit2gtk-4.1-0 >/dev/null
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/seif" .
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/window" ./tests/window
+          # Ubuntu не даёт WebKit создать свою песочницу; на сеть это не влияет.
+          sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0
+          tests/security/network.sh "$RUNNER_TEMP/seif" "$RUNNER_TEMP/window"
+
+  codeql:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [go, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: matrix.language == 'go'
+        with: { go-version: "1.26.x", check-latest: true }
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with: { languages: "${{ matrix.language }}", queries: security-extended }
+      - if: matrix.language == 'go'
+        run: CGO_ENABLED=0 go build ./...
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7

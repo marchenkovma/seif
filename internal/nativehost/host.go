@@ -68,11 +68,11 @@ func read(in io.Reader) (r bridge.Request, err error) {
 }
 
 func write(out io.Writer, r bridge.Response) error {
-	body, err := json.Marshal(r)
+	body, err := json.Marshal(r) // #nosec G117 -- пароль отдаётся расширению по действию пользователя
 	if err != nil {
 		return err
 	}
-	msg := binary.LittleEndian.AppendUint32(make([]byte, 0, 4+len(body)), uint32(len(body)))
+	msg := binary.LittleEndian.AppendUint32(make([]byte, 0, 4+len(body)), uint32(len(body))) // #nosec G115 -- ответ ограничен maxItems
 	msg = append(msg, body...)
 	defer clear(msg)
 	defer clear(body)

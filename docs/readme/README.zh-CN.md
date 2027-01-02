@@ -71,7 +71,7 @@
 - 密码库使用 AES-256-GCM 加密。文件中只要有一个字节被改动，Seif 就会拒绝打开。
 - 5 分钟无操作后，密码库会自动锁定。
 
-忘记主密码后无法恢复。[使用指南](../GUIDE.en.md#what-seif-does-not-protect-from)如实列出了 Seif 不能防范的情况。
+忘记主密码后无法恢复。[使用指南](../GUIDE.en.md#what-seif-does-not-protect-from)如实列出了 Seif 不能防范的情况。自动检查的内容以及如何自行验证文件，请参阅[安全说明](../../SECURITY.md#english)。
 
 发现漏洞？请[私下报告](https://github.com/marchenkovma/seif/security/advisories/new)。
 

@@ -71,7 +71,7 @@ Zum Suchen einfach tippen. Enter kopiert das Passwort, Strg+B den Benutzernamen,
 - Die Datenbank ist mit AES-256-GCM verschlüsselt. Ist auch nur ein Byte verändert, öffnet Seif die Datei nicht.
 - Nach 5 Minuten ohne Aktivität wird die Datenbank gesperrt.
 
-Ein vergessenes Master-Passwort lässt sich nicht wiederherstellen. Wovor Seif nicht schützt, steht offen in der [Anleitung](../GUIDE.en.md#what-seif-does-not-protect-from).
+Ein vergessenes Master-Passwort lässt sich nicht wiederherstellen. Wovor Seif nicht schützt, steht offen in der [Anleitung](../GUIDE.en.md#what-seif-does-not-protect-from). Was automatisch geprüft wird und wie Sie die Dateien selbst prüfen: [Sicherheit](../../SECURITY.md#english).
 
 Sicherheitslücke gefunden? [Bitte vertraulich melden](https://github.com/marchenkovma/seif/security/advisories/new).
 

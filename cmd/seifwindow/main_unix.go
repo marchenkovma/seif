@@ -62,7 +62,7 @@ func open(address string) {
 	if runtime.GOOS == "darwin" {
 		name = "/usr/bin/open"
 	}
-	cmd := exec.Command(name, address)
+	cmd := exec.Command(name, address) // #nosec G204 -- адрес проверен в window.webAddress, оболочки нет
 	if cmd.Start() == nil {
 		go cmd.Wait()
 	}

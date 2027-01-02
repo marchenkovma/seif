@@ -71,7 +71,7 @@
 - 保管庫は AES-256-GCM で暗号化されています。1 バイトでも変更されていると、Seif はファイルを開きません。
 - 5 分間操作がないと、保管庫はロックされます。
 
-忘れたマスターパスワードは復元できません。Seif が守れないものは[ガイド](../GUIDE.en.md#what-seif-does-not-protect-from)に正直に記載しています。
+忘れたマスターパスワードは復元できません。Seif が守れないものは[ガイド](../GUIDE.en.md#what-seif-does-not-protect-from)に正直に記載しています。自動で確認している内容と、ファイルを自分で検証する方法は[セキュリティ](../../SECURITY.md#english)をご覧ください。
 
 脆弱性を見つけた場合は、[非公開でご報告ください](https://github.com/marchenkovma/seif/security/advisories/new)。
 

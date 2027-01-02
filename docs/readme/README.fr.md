@@ -71,7 +71,7 @@ Pour chercher, tapez simplement. Entrée copie le mot de passe, Ctrl+B l’ident
 - La base est chiffrée avec AES-256-GCM. Si un seul octet du fichier a changé, Seif refuse de l’ouvrir.
 - La base se verrouille après 5 minutes d’inactivité.
 
-Un mot de passe maître oublié est irrécupérable. Le [guide](../GUIDE.en.md#what-seif-does-not-protect-from) énumère franchement ce dont Seif ne protège pas.
+Un mot de passe maître oublié est irrécupérable. Le [guide](../GUIDE.en.md#what-seif-does-not-protect-from) énumère franchement ce dont Seif ne protège pas. Ce qui est vérifié automatiquement et comment vérifier les fichiers vous-même : [sécurité](../../SECURITY.md#english).
 
 Vous avez trouvé une faille ? [Signalez-la en privé](https://github.com/marchenkovma/seif/security/advisories/new).
 

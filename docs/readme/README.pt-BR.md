@@ -71,7 +71,7 @@ Para buscar, é só digitar. Enter copia a senha, Ctrl+B o usuário e F1 mostra 
 - A base é criptografada com AES-256-GCM. Se um único byte do arquivo mudar, o Seif se recusa a abri-lo.
 - A base é bloqueada após 5 minutos de inatividade.
 
-Uma senha mestra esquecida não pode ser recuperada. O [guia](../GUIDE.en.md#what-seif-does-not-protect-from) lista com franqueza do que o Seif não protege.
+Uma senha mestra esquecida não pode ser recuperada. O [guia](../GUIDE.en.md#what-seif-does-not-protect-from) lista com franqueza do que o Seif não protege. O que é verificado automaticamente e como verificar os arquivos: [segurança](../../SECURITY.md#english).
 
 Encontrou uma vulnerabilidade? [Avise em particular](https://github.com/marchenkovma/seif/security/advisories/new).
 

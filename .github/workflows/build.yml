@@ -35,6 +35,8 @@ jobs:
       - run: ./build.sh
       - run: ./package.sh
       - run: ./build-linux.sh
+      - name: Список компонентов с лицензиями
+        run: go run github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@v1.12.0 mod -licenses -json -output "dist/linux/seif-$(cat VERSION)-sbom.cdx.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: unpacked
@@ -123,9 +125,25 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: release, path: release, retention-days: 30 }
 
-  draft:
+  # Подтверждение GitHub, что файлы собраны здесь и из этого кода. Проверить:
+  # gh attestation verify файл -R marchenkovma/seif
+  attest:
     if: github.ref_type == 'tag'
     needs: [test, release]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: release, path: release }
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with: { subject-path: "release/*" }
+
+  draft:
+    if: github.ref_type == 'tag'
+    needs: [test, release, attest]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
