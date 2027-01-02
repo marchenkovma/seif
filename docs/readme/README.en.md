@@ -10,7 +10,7 @@ A password manager with no network and no cloud.<br>All your passwords live in o
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#download">Download</a> · <a href="#chrome-extension">Chrome extension</a> · <a href="#security">Security</a> · <a href="../GUIDE.en.md">Guide</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#quick-start">Quick start</a> · <a href="#download">Download</a> · <a href="#chrome-extension">Chrome extension</a> · <a href="#security">Security</a> · <a href="../GUIDE.en.md">Guide</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <b>English</b> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -21,6 +21,13 @@ A password manager with no network and no cloud.<br>All your passwords live in o
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Watch the demo (1 minute)</a>
 
 </div>
+
+## Quick start
+
+1. **Install Seif.** Download the file from the [latest release](https://github.com/marchenkovma/seif/releases/latest): `Seif-Setup-….exe` for Windows, `Seif-…-macos.dmg` for Mac, `.deb` or `.rpm` for Linux. The system will warn about an unknown developer: what to click on [Windows](../GUIDE.en.md#windows-10-and-11) and on a [Mac](../GUIDE.en.md#macos-12-and-later).
+2. **Create a vault.** Open Seif and choose a master password. Remember it: it cannot be recovered.
+3. **Add the extension.** Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). On a Mac, also click Settings → Connect in Seif and restart Chrome. On Windows and Linux the installation does this.
+4. **Sign in to a site.** Save an entry with the site address, open the site and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> (<kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> on a Mac).
 
 ## What it does
 
@@ -50,10 +57,7 @@ The files are not signed yet, so Windows and macOS will warn about an unknown de
 
 ## Chrome extension
 
-The extension works through the program: the vault and the key stay there, not in the browser.
-
-1. Connect Chrome: a checkbox in the installer on Windows, the Connect button in Settings on a Mac. On Linux the package does it.
-2. Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). You can also add it from a folder without the store: [how to do it](../GUIDE.en.md#installing-without-the-store).
+The extension works through the program: the vault and the key stay there, not in the browser. You can also add the extension from a folder, without the store: [how to do it](../GUIDE.en.md#installing-without-the-store).
 
 ## Console
 

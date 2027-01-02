@@ -10,7 +10,7 @@ Un gestionnaire de mots de passe sans réseau ni cloud.<br>Tous vos mots de pass
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#télécharger">Télécharger</a> · <a href="#extension-chrome">Extension Chrome</a> · <a href="#sécurité">Sécurité</a> · <a href="../GUIDE.en.md">Guide (en anglais)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#démarrage-rapide">Démarrage rapide</a> · <a href="#télécharger">Télécharger</a> · <a href="#extension-chrome">Extension Chrome</a> · <a href="#sécurité">Sécurité</a> · <a href="../GUIDE.en.md">Guide (en anglais)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <b>Français</b> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -21,6 +21,13 @@ Un gestionnaire de mots de passe sans réseau ni cloud.<br>Tous vos mots de pass
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Voir la vidéo (1 minute, en anglais)</a>
 
 </div>
+
+## Démarrage rapide
+
+1. **Installez Seif.** Téléchargez le fichier de la [dernière version](https://github.com/marchenkovma/seif/releases/latest) : `Seif-Setup-….exe` pour Windows, `Seif-…-macos.dmg` pour Mac, `.deb` ou `.rpm` pour Linux. Le système signalera un développeur inconnu : que faire sous [Windows](../GUIDE.en.md#windows-10-and-11) et sur [Mac](../GUIDE.en.md#macos-12-and-later).
+2. **Créez la base.** Ouvrez Seif et choisissez un mot de passe maître. Retenez-le : il est impossible de le récupérer.
+3. **Ajoutez l’extension.** Installez-la depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Sur Mac, cliquez aussi sur « Paramètres » → « Connecter » dans Seif et redémarrez Chrome. Sous Windows et Linux, l’installation s’en charge.
+4. **Connectez-vous à un site.** Enregistrez une entrée avec l’adresse du site, ouvrez-le et appuyez sur <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Y</kbd> (sur Mac, <kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>).
 
 ## Ce que fait Seif
 
@@ -50,10 +57,7 @@ Les fichiers ne sont pas encore signés : Windows et macOS signaleront un dével
 
 ## Extension Chrome
 
-L’extension passe par le programme : la base et la clé y restent, pas dans le navigateur.
-
-1. Connectez Chrome : par une case du programme d’installation sous Windows, depuis les paramètres sur Mac. Sous Linux, le paquet s’en charge.
-2. Installez l’extension depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Vous pouvez aussi la charger depuis un dossier, sans passer par la boutique : [mode d’emploi](../GUIDE.en.md#installing-without-the-store).
+L’extension passe par le programme : la base et la clé y restent, pas dans le navigateur. Vous pouvez aussi charger l’extension depuis un dossier, sans passer par la boutique : [mode d’emploi](../GUIDE.en.md#installing-without-the-store).
 
 ## Console
 

@@ -10,7 +10,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#下载">下载</a> · <a href="#chrome-扩展程序">Chrome 扩展程序</a> · <a href="#安全性">安全性</a> · <a href="../GUIDE.en.md">使用指南（英文）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#快速开始">快速开始</a> · <a href="#下载">下载</a> · <a href="#chrome-扩展程序">Chrome 扩展程序</a> · <a href="#安全性">安全性</a> · <a href="../GUIDE.en.md">使用指南（英文）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <b>简体中文</b> · <a href="README.ja.md">日本語</a></sub>
 
@@ -21,6 +21,13 @@
 <a href="https://marchenkovma.github.io/seif/en/?play#video">观看演示视频（1 分钟，英语）</a>
 
 </div>
+
+## 快速开始
+
+1. **安装 Seif。** 从[最新版本](https://github.com/marchenkovma/seif/releases/latest)页面下载文件：Windows 选 `Seif-Setup-….exe`，Mac 选 `Seif-…-macos.dmg`，Linux 选 `.deb` 或 `.rpm`。系统会提示开发者未知，处理方法见 [Windows](../GUIDE.en.md#windows-10-and-11) 和 [Mac](../GUIDE.en.md#macos-12-and-later) 说明。
+2. **创建密码库。** 打开 Seif 并设置主密码。请牢记：主密码无法找回。
+3. **添加扩展程序。** 从 [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof) 安装。在 Mac 上，还需在 Seif 中点击“设置”→“连接”，然后重启 Chrome。Windows 和 Linux 在安装时会自动完成。
+4. **登录网站。** 保存一条带网址的记录，打开该网站，按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>（Mac 上按 <kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>）。
 
 ## 主要功能
 
@@ -50,10 +57,7 @@
 
 ## Chrome 扩展程序
 
-扩展程序通过本机程序工作：密码库和密钥都留在程序中，而不在浏览器里。
-
-1. 连接 Chrome：Windows 在安装程序中勾选，Mac 在设置中连接，Linux 由软件包自动完成。
-2. 从 [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof) 安装扩展程序。也可以不通过商店，从文件夹加载：[操作方法](../GUIDE.en.md#installing-without-the-store)。
+扩展程序通过本机程序工作：密码库和密钥都留在程序中，而不在浏览器里。 也可以不通过商店，从文件夹加载扩展程序：[操作方法](../GUIDE.en.md#installing-without-the-store)。
 
 ## 命令行
 

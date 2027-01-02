@@ -10,7 +10,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#ダウンロード">ダウンロード</a> · <a href="#chrome-拡張機能">Chrome 拡張機能</a> · <a href="#セキュリティ">セキュリティ</a> · <a href="../GUIDE.en.md">ガイド（英語）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#クイックスタート">クイックスタート</a> · <a href="#ダウンロード">ダウンロード</a> · <a href="#chrome-拡張機能">Chrome 拡張機能</a> · <a href="#セキュリティ">セキュリティ</a> · <a href="../GUIDE.en.md">ガイド（英語）</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <b>日本語</b></sub>
 
@@ -21,6 +21,13 @@
 <a href="https://marchenkovma.github.io/seif/en/?play#video">紹介動画を見る（1 分、英語）</a>
 
 </div>
+
+## クイックスタート
+
+1. **Seif をインストールします。** [最新リリース](https://github.com/marchenkovma/seif/releases/latest)からファイルをダウンロードします。Windows は `Seif-Setup-….exe`、Mac は `Seif-…-macos.dmg`、Linux は `.deb` または `.rpm` です。開発元が不明という警告が出ます。対処方法は [Windows](../GUIDE.en.md#windows-10-and-11) と [Mac](../GUIDE.en.md#macos-12-and-later) の説明をご覧ください。
+2. **保管庫を作成します。** Seif を開き、マスターパスワードを決めます。忘れると復元できません。
+3. **拡張機能を追加します。** [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof) からインストールします。Mac では、さらに Seif の「設定」→「接続」を押し、Chrome を再起動します。Windows と Linux ではインストール時に設定されます。
+4. **サイトにログインします。** サイトのアドレスを入れた項目を保存し、サイトを開いて <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>（Mac では <kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>）を押します。
 
 ## できること
 
@@ -50,10 +57,7 @@
 
 ## Chrome 拡張機能
 
-拡張機能はプログラムを通して動作します。保管庫と鍵はブラウザーではなくプログラムに残ります。
-
-1. Chrome を接続します。Windows ではインストーラーのチェックボックス、Mac では設定から行います。Linux ではパッケージが自動で行います。
-2. [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof) から拡張機能をインストールします。ストアを使わずにフォルダーから読み込むこともできます：[手順](../GUIDE.en.md#installing-without-the-store)。
+拡張機能はプログラムを通して動作します。保管庫と鍵はブラウザーではなくプログラムに残ります。 ストアを使わずに、フォルダーから拡張機能を読み込むこともできます：[手順](../GUIDE.en.md#installing-without-the-store)。
 
 ## コンソール
 

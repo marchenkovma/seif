@@ -10,7 +10,7 @@ Um gerenciador de senhas sem rede e sem nuvem.<br>Todas as suas senhas ficam em 
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#baixar">Baixar</a> · <a href="#extensão-do-chrome">Extensão do Chrome</a> · <a href="#segurança">Segurança</a> · <a href="../GUIDE.en.md">Guia (em inglês)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#início-rápido">Início rápido</a> · <a href="#baixar">Baixar</a> · <a href="#extensão-do-chrome">Extensão do Chrome</a> · <a href="#segurança">Segurança</a> · <a href="../GUIDE.en.md">Guia (em inglês)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <b>Português (Brasil)</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -21,6 +21,13 @@ Um gerenciador de senhas sem rede e sem nuvem.<br>Todas as suas senhas ficam em 
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Ver o vídeo (1 minuto, em inglês)</a>
 
 </div>
+
+## Início rápido
+
+1. **Instale o Seif.** Baixe o arquivo da [versão mais recente](https://github.com/marchenkovma/seif/releases/latest): `Seif-Setup-….exe` para Windows, `Seif-…-macos.dmg` para Mac, `.deb` ou `.rpm` para Linux. O sistema avisará sobre um desenvolvedor desconhecido: o que clicar no [Windows](../GUIDE.en.md#windows-10-and-11) e no [Mac](../GUIDE.en.md#macos-12-and-later).
+2. **Crie a base.** Abra o Seif e escolha uma senha mestra. Lembre-se dela: não é possível recuperá-la.
+3. **Adicione a extensão.** Instale-a pela [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). No Mac, clique também em “Configurações” → “Conectar” no Seif e reinicie o Chrome. No Windows e no Linux, a instalação faz isso.
+4. **Entre em um site.** Salve uma entrada com o endereço do site, abra-o e pressione <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> (no Mac, <kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>).
 
 ## O que ele faz
 
@@ -50,10 +57,7 @@ Os arquivos ainda não são assinados, por isso o Windows e o macOS avisarão so
 
 ## Extensão do Chrome
 
-A extensão funciona por meio do programa: a base e a chave ficam nele, não no navegador.
-
-1. Conecte o Chrome: no Windows, com uma caixa de seleção do instalador; no Mac, nas configurações. No Linux, o pacote faz isso.
-2. Instale a extensão pela [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Também é possível carregá-la de uma pasta, sem a loja: [como fazer](../GUIDE.en.md#installing-without-the-store).
+A extensão funciona por meio do programa: a base e a chave ficam nele, não no navegador. Também é possível carregar a extensão de uma pasta, sem a loja: [como fazer](../GUIDE.en.md#installing-without-the-store).
 
 ## Console
 

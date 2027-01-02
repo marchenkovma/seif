@@ -10,7 +10,7 @@ Menedżer haseł bez sieci i bez chmury.<br>Wszystkie hasła są w jednym zaszyf
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#pobierz">Pobierz</a> · <a href="#rozszerzenie-chrome">Rozszerzenie Chrome</a> · <a href="#bezpieczeństwo">Bezpieczeństwo</a> · <a href="../GUIDE.en.md">Przewodnik (ang.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#szybki-start">Szybki start</a> · <a href="#pobierz">Pobierz</a> · <a href="#rozszerzenie-chrome">Rozszerzenie Chrome</a> · <a href="#bezpieczeństwo">Bezpieczeństwo</a> · <a href="../GUIDE.en.md">Przewodnik (ang.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <a href="README.uk.md">Українська</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Polski</b> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -21,6 +21,13 @@ Menedżer haseł bez sieci i bez chmury.<br>Wszystkie hasła są w jednym zaszyf
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Zobacz film (1 minuta, po angielsku)</a>
 
 </div>
+
+## Szybki start
+
+1. **Zainstaluj Seif.** Pobierz plik z [najnowszego wydania](https://github.com/marchenkovma/seif/releases/latest): `Seif-Setup-….exe` dla Windows, `Seif-…-macos.dmg` dla Maca, `.deb` lub `.rpm` dla Linuksa. System ostrzeże przed nieznanym deweloperem: co kliknąć w [Windows](../GUIDE.en.md#windows-10-and-11) i na [Macu](../GUIDE.en.md#macos-12-and-later).
+2. **Utwórz bazę.** Otwórz Seif i wymyśl hasło główne. Zapamiętaj je: nie da się go odzyskać.
+3. **Dodaj rozszerzenie.** Zainstaluj je z [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Na Macu kliknij jeszcze w Seif „Ustawienia” → „Połącz” i uruchom ponownie Chrome. W Windows i Linuksie robi to instalacja.
+4. **Zaloguj się na stronie.** Zapisz wpis z adresem strony, otwórz ją i naciśnij <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> (na Macu <kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>).
 
 ## Co potrafi
 
@@ -50,10 +57,7 @@ Pliki nie są jeszcze podpisane, więc Windows i macOS ostrzegą przed nieznanym
 
 ## Rozszerzenie Chrome
 
-Rozszerzenie działa przez program: baza i klucz zostają w nim, a nie w przeglądarce.
-
-1. Połącz Chrome: w Windows polem wyboru w instalatorze, na Macu w ustawieniach. W Linuksie robi to pakiet.
-2. Zainstaluj rozszerzenie z [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Można je też dodać z folderu, bez sklepu: [jak to zrobić](../GUIDE.en.md#installing-without-the-store).
+Rozszerzenie działa przez program: baza i klucz zostają w nim, a nie w przeglądarce. Rozszerzenie można też dodać z folderu, bez sklepu: [jak to zrobić](../GUIDE.en.md#installing-without-the-store).
 
 ## Konsola
 

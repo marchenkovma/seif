@@ -12,7 +12,7 @@ Get the files from the [latest release](https://github.com/marchenkovma/seif/rel
 - **`Seif-…-portable.zip`**: a folder that works without installation, for example from a USB stick. The vault is kept in the same folder.
 - **`seif-extension-….zip`**: the Chrome extension for installing without the store. Both files above already contain it.
 
-The window requires Microsoft Edge WebView2 Runtime, which Windows 11 usually already has. The files are not signed yet, so SmartScreen may warn about an unknown publisher.
+The window requires Microsoft Edge WebView2 Runtime, which Windows 11 usually already has. The files are not signed yet, so you may see a blue window saying “Windows protected your PC”: click “More info”, then “Run anyway”.
 
 ### Linux
 
@@ -25,7 +25,21 @@ The package installs the window (`seif-window`), the console program (`seif`) an
 
 ### macOS 12 and later
 
-Open `Seif-…-macos.dmg` and drag Seif to Applications. The app runs on Apple Silicon and Intel. It is not signed with an Apple certificate, so macOS blocks the first launch: open System Settings → Privacy & Security and click Open Anyway.
+The app runs on Apple Silicon and Intel. Open `Seif-…-macos.dmg` and drag Seif to Applications.
+
+Seif is not signed with an Apple certificate, so macOS blocks the first launch. You need to allow it once:
+
+1. Open Seif from Applications. In the warning, click **Done**, not “Move to Trash”.
+2. Open the Apple menu in the top left corner of the screen → **System Settings**.
+3. Choose **Privacy & Security** in the sidebar. Scroll the sidebar down if you do not see it.
+4. Scroll the right side down to **Security**. It says that Seif was blocked. Click **Open Anyway** next to it.
+5. Confirm once more and enter your Mac password. From then on Seif opens as usual.
+
+**No Open Anyway button?** It is shown for about an hour after you try to open the app. Open Seif again and return to the settings.
+
+**On macOS 12** this section is called Security & Privacy, and the button is on the General tab.
+
+Button names differ slightly between macOS versions. Apple's instructions: [open an app from an unknown developer](https://support.apple.com/guide/mac-help/mh40616/mac).
 
 ### Check the file
 

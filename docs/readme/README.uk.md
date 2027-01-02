@@ -10,7 +10,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-1f6b52)](../../LICENSE)
 ![Windows, Linux, macOS](https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-1f6b52)
 
-<a href="#завантажити">Завантажити</a> · <a href="#розширення-chrome">Розширення Chrome</a> · <a href="#захист">Захист</a> · <a href="../GUIDE.en.md">Посібник (англ.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
+<a href="#швидкий-старт">Швидкий старт</a> · <a href="#завантажити">Завантажити</a> · <a href="#розширення-chrome">Розширення Chrome</a> · <a href="#захист">Захист</a> · <a href="../GUIDE.en.md">Посібник (англ.)</a> · <a href="https://marchenkovma.github.io/seif/en/">marchenkovma.github.io/seif</a>
 
 <sub><a href="../../README.md">Русский</a> · <a href="README.en.md">English</a> · <b>Українська</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub>
 
@@ -21,6 +21,13 @@
 <a href="https://marchenkovma.github.io/seif/en/?play#video">Переглянути ролик (1 хвилина, англійською)</a>
 
 </div>
+
+## Швидкий старт
+
+1. **Установіть Seif.** Завантажте файл зі сторінки [останнього випуску](https://github.com/marchenkovma/seif/releases/latest): для Windows `Seif-Setup-….exe`, для Mac `Seif-…-macos.dmg`, для Linux `.deb` або `.rpm`. Система попередить про невідомого розробника: що натиснути у [Windows](../GUIDE.en.md#windows-10-and-11) і на [Mac](../GUIDE.en.md#macos-12-and-later).
+2. **Створіть базу.** Відкрийте Seif і придумайте майстер-пароль. Запам’ятайте його: відновити неможливо.
+3. **Додайте розширення.** Установіть його з [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). На Mac ще натисніть у Seif «Налаштування» → «Підключити» і перезапустіть Chrome. У Windows і Linux це робить встановлення.
+4. **Увійдіть на сайт.** Збережіть запис з адресою сайту, відкрийте його й натисніть <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd> (на Mac <kbd>Command</kbd>+<kbd>Shift</kbd>+<kbd>Y</kbd>).
 
 ## Що вміє
 
@@ -50,10 +57,7 @@
 
 ## Розширення Chrome
 
-Розширення працює через програму: база й ключ залишаються в ній, а не в браузері.
-
-1. Підключіть Chrome: у Windows прапорцем в інсталяторі, на Mac кнопкою підключення в налаштуваннях. У Linux це робить пакет.
-2. Установіть розширення з [Chrome Web Store](https://chromewebstore.google.com/detail/gmmcfifckelcfdcngcamkcjehdhcecof). Без магазину його можна додати з папки: [як це зробити](../GUIDE.en.md#installing-without-the-store).
+Розширення працює через програму: база й ключ залишаються в ній, а не в браузері. Без магазину розширення можна додати з папки: [як це зробити](../GUIDE.en.md#installing-without-the-store).
 
 ## Консоль
 
