@@ -25,16 +25,18 @@ if arch -x86_64 /usr/bin/true 2>/dev/null; then
   [ "$(arch -x86_64 "$app/seif" version)" = "seif $version" ]; ok "версия для Intel запускается"
 fi
 
-cat > "$shots/../name.swift" <<'S'
-import Foundation
-print(FileManager.default.displayName(atPath: "/Applications/Seif.app"))
-S
-for l in ru en; do
-  name="$(swift "$shots/../name.swift" -AppleLanguages "($l)")"; name="${name%.app}"
-  echo "имя для языка $l: $name"
-  case "$l" in ru) [ "$name" = "Сейф" ] ;; *) [ "$name" = "Seif" ] ;; esac
+# Имя спрашиваем у самого Finder: утилиты без переводов всегда получают английское.
+defaults write -g AppleLanguages -array ru en
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/Seif.app
+killall lsd Finder || true
+name=""
+for _ in $(seq 10); do
+  sleep 3
+  name="$(osascript -e 'tell application "Finder" to get displayed name of (POSIX file "/Applications/Seif.app" as alias)' || true)"
+  [ "${name%.app}" = "Сейф" ] && break
 done
-rm "$shots/../name.swift"; ok "имя в Finder на языке системы"
+[ "${name%.app}" = "Сейф" ] || { echo "НЕ ПРОШЛО: в Finder имя «$name»"; exit 1; }
+ok "в Finder на русском программа называется «Сейф»"
 
 open -a /Applications/Seif.app
 sleep 8
