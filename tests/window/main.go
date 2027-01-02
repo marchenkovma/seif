@@ -43,7 +43,15 @@ const script = `(async () => {
       $('copy-password').click(); await until('пароль в буфере', () => $('status').textContent.startsWith('Пароль скопирован'));
       $('visit').click(); await new Promise((r) => setTimeout(r, 300));
       $('open-settings').click(); $('connect').click(); await until('отказ от подключения', () => $('chrome-status').textContent === 'проверка отказа');
-      $('settings').close(); await testShot('ru');
+      $('settings').close();
+      // WebKit растягивал окошки на всю высоту окна, а строки в них разъезжались.
+      for (const [id, most] of [['settings', 460], ['about', 300], ['import-dialog', 400]]) {
+        $(id).showModal(); await new Promise((r) => setTimeout(r, 300));
+        const height = Math.round($(id).getBoundingClientRect().height);
+        await testShot(id); $(id).close();
+        if (height > most) throw new Error('окошко ' + id + ' растянуто: ' + height + ' px');
+      }
+      await testShot('ru');
       const s = $('settings-lang'); s.value = 'de'; s.dispatchEvent(new Event('change'));
       return;
     }

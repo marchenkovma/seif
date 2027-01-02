@@ -11,9 +11,9 @@
 
 [Setup]
 AppId={{6E0B2C53-6F0B-4B8E-9B0E-3E5D6C1A7F42}
-AppName=Seif
+AppName={cm:AppTitle}
 AppVersion={#Version}
-AppVerName=Seif {#Version}
+AppVerName={cm:AppTitle} {#Version}
 AppPublisher=Maksim Marchenkov
 AppPublisherURL={#Site}
 AppSupportURL={#Site}/issues
@@ -49,6 +49,8 @@ Name: "zh"; MessagesFile: "installer\ChineseSimplified.isl"
 Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
 
 [CustomMessages]
+; Имя в меню «Пуск», на рабочем столе и в списке программ.
+AppTitle=Seif
 ConnectChrome=Connect to Google Chrome (for the Seif extension)
 MoveChrome=Connect Chrome to this copy of Seif. Now it uses %1
 ExtensionHelp=How to add the Chrome extension (opens the website)
@@ -56,6 +58,7 @@ ExtensionURL={#Site}/blob/main/docs/GUIDE.en.md#chrome-extension
 CloseSeif=Seif is running. Close its window and Google Chrome, then try again.
 VaultKept=Your passwords were not deleted. The vault is still in this folder:
 
+ru.AppTitle=Сейф
 ru.ConnectChrome=Подключить к Google Chrome (для расширения Сейфа)
 ru.MoveChrome=Подключить Chrome к этой копии Сейфа. Сейчас он работает с %1
 ru.ExtensionHelp=Как добавить расширение Chrome (откроется сайт)
@@ -115,25 +118,30 @@ ja.VaultKept=パスワードは削除されていません。保管庫は次の�
 Name: "chrome"; Description: "{cm:ConnectChrome}"; Check: not OtherCopy
 ; Chrome уже подключён к другой копии: молча переключать его на другую базу нельзя.
 Name: "movechrome"; Description: "{cm:MoveChrome,{code:ChromeFolder}}"; Flags: unchecked; Check: OtherCopy
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
 
 [InstallDelete]
 ; Файлы расширения, которых в новой версии может не быть.
 Type: filesandordirs; Name: "{app}\extension"
+; Ярлыки прежних версий и другого языка, чтобы не было двух сразу.
+Type: files; Name: "{autoprograms}\Seif.lnk"
+Type: files; Name: "{autoprograms}\Сейф.lnk"
+Type: files; Name: "{autodesktop}\Seif.lnk"; Tasks: desktopicon
+Type: files; Name: "{autodesktop}\Сейф.lnk"; Tasks: desktopicon
 
 [Files]
 Source: "dist\release\app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
 [Icons]
-Name: "{autoprograms}\Seif"; Filename: "{app}\seif-window.exe"
-Name: "{autodesktop}\Seif"; Filename: "{app}\seif-window.exe"; Tasks: desktopicon
+Name: "{autoprograms}\{cm:AppTitle}"; Filename: "{app}\seif-window.exe"
+Name: "{autodesktop}\{cm:AppTitle}"; Filename: "{app}\seif-window.exe"; Tasks: desktopicon
 
 [Registry]
 ; Удаляет это значение код ниже: к тому времени оно может указывать на другую копию.
 Root: HKCU; Subkey: "{#HostKey}"; ValueType: string; ValueData: "{app}\by.seif.host.json"; Tasks: chrome movechrome
 
 [Run]
-Filename: "{app}\seif-window.exe"; Description: "{cm:LaunchProgram,Seif}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\seif-window.exe"; Description: "{cm:LaunchProgram,{cm:AppTitle}}"; Flags: nowait postinstall skipifsilent
 Filename: "{cm:ExtensionURL}"; Description: "{cm:ExtensionHelp}"; Flags: shellexec nowait postinstall skipifsilent unchecked
 
 [UninstallDelete]

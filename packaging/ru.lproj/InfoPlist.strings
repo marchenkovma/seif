@@ -1,0 +1,3 @@
+/* Имя в Finder, Spotlight, Launchpad и Dock, если macOS на русском. */
+CFBundleName = "Сейф";
+CFBundleDisplayName = "Сейф";

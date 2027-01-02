@@ -25,6 +25,8 @@ done
 iconutil -c icns -o "$app/Contents/Resources/seif.icns" "$root/seif.iconset"
 sed "s/VERSION/$version/" packaging/Info.plist > "$app/Contents/Info.plist"
 plutil -lint "$app/Contents/Info.plist"
+cp -R packaging/ru.lproj "$app/Contents/Resources/"
+plutil -lint "$app/Contents/Resources/ru.lproj/InfoPlist.strings"
 cp LICENSE "$app/Contents/Resources/LICENSE.txt"
 go run ./tools/notices -os darwin -o "$app/Contents/Resources/THIRD-PARTY-NOTICES.txt"
 cp -R dist/chrome/extension "$root/image/Chrome extension"

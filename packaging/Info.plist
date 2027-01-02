@@ -5,6 +5,7 @@
   <key>CFBundleIdentifier</key><string>by.seif.app</string>
   <key>CFBundleName</key><string>Seif</string>
   <key>CFBundleDisplayName</key><string>Seif</string>
+  <key>LSHasLocalizedDisplayName</key><true/>
   <key>CFBundleExecutable</key><string>seif-window</string>
   <key>CFBundleIconFile</key><string>seif</string>
   <key>CFBundlePackageType</key><string>APPL</string>

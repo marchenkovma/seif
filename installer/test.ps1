@@ -61,7 +61,9 @@ foreach ($f in 'seif.exe', 'seif-window.exe', 'WebView2Loader.dll', 'by.seif.hos
   Check "есть $f" (Test-Path "$app\$f")
 }
 Check 'метки portable нет' (-not (Test-Path "$app\portable"))
-Check 'ярлык в меню «Пуск»' (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Seif.lnk")
+$menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs"
+$desktop = [Environment]::GetFolderPath('Desktop')
+Check 'ярлыки в меню «Пуск» и на рабочем столе' ((Test-Path "$menu\Seif.lnk") -and (Test-Path "$desktop\Seif.lnk"))
 Check 'Chrome подключён' ((Host-Path) -eq "$app\by.seif.host.json")
 Check 'версия' ((& "$app\seif.exe" version) -eq "seif $Version")
 
@@ -75,10 +77,13 @@ $code = Uninstall
 Check "запущенный Сейф не удаляется (код $code)" (Test-Path "$app\seif-window.exe")
 Install   # обновление поверх открытого окна
 $w.Refresh(); Check 'обновление закрыло окно' $w.HasExited
+Install '/LANG=ru'
+Check 'по-русски ярлыки называются «Сейф», старых нет' ((Test-Path "$menu\Сейф.lnk") -and (Test-Path "$desktop\Сейф.lnk") -and -not (Test-Path "$menu\Seif.lnk") -and -not (Test-Path "$desktop\Seif.lnk"))
 Check 'после обновления Chrome подключён' ((Host-Path) -eq "$app\by.seif.host.json")
 
 $null = Uninstall
 Check 'программа удалена' (-not (Test-Path $app))
+Check 'ярлыки удалены' (-not (Test-Path "$menu\Сейф.lnk") -and -not (Test-Path "$desktop\Сейф.lnk"))
 Check 'связь с Chrome удалена' (-not (Host-Path))
 Check 'база не тронута' ((Get-FileHash "$data\notes.dat").Hash -eq $hash)
 

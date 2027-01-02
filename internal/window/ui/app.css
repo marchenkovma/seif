@@ -96,7 +96,8 @@ footer { min-height: 34px; padding: 7px 16px; border-top: 1px solid var(--line);
 dialog { width: min(560px, 92vw); padding: 20px; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#settings[open], #about[open] { display: grid; gap: 16px; }
+/* Не grid: WebKit в macOS растягивает такую сетку на всю высоту окна. */
+#settings > * + *, #about > * + * { margin-top: 16px; }
 #settings section { display: grid; gap: 8px; }
 #settings section + section { padding-top: 16px; border-top: 1px solid var(--line); }
 #settings h3 { margin: 0; }
